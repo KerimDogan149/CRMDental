@@ -1,0 +1,343 @@
+@model CRMDental.Web.Models.AppointmentRequestIndexViewModel
+@{
+    ViewData["Title"] = "Randevu Talepleri";
+
+    var requests = Model.Requests.ToList();
+    var total = Model.TotalCount;
+    var unreadCount = Model.UnreadCount;
+    var calledCount = Model.CalledCount;
+    var waitingCount = Model.WaitingCount;
+
+    bool isFiltered = !string.IsNullOrWhiteSpace(Model.SearchName) ||
+                      !string.IsNullOrWhiteSpace(Model.SearchPhone) ||
+                      !string.IsNullOrWhiteSpace(Model.SearchTreatment) ||
+                      Model.FilterRead != "all" ||
+                      Model.FilterCalled != "all";
+}
+
+<div class="adm-page-head">
+    <div>
+        <h1 class="adm-title">Randevu Talepleri</h1>
+    </div>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="adm-alert" role="status">
+        <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+        <div>@TempData["SuccessMessage"]</div>
+    </div>
+}
+
+@if (total > 0)
+{
+    <div class="adm-stats">
+        <div class="adm-stat">
+            <span class="adm-stat-icon"><i class="bi bi-inbox" aria-hidden="true"></i></span>
+            <div>
+                <div class="adm-stat-value">@total</div>
+                <div class="adm-stat-label">Toplam talep</div>
+            </div>
+        </div>
+        <div class="adm-stat adm-stat--new">
+            <span class="adm-stat-icon"><i class="bi bi-envelope" aria-hidden="true"></i></span>
+            <div>
+                <div class="adm-stat-value">@unreadCount</div>
+                <div class="adm-stat-label">Okunmamış</div>
+            </div>
+        </div>
+        <div class="adm-stat adm-stat--wait">
+            <span class="adm-stat-icon"><i class="bi bi-telephone" aria-hidden="true"></i></span>
+            <div>
+                <div class="adm-stat-value" data-stat="waiting">@waitingCount</div>
+                <div class="adm-stat-label">Aranmayı bekliyor</div>
+            </div>
+        </div>
+        <div class="adm-stat adm-stat--ok">
+            <span class="adm-stat-icon"><i class="bi bi-telephone-fill" aria-hidden="true"></i></span>
+            <div>
+                <div class="adm-stat-value" data-stat="called">@calledCount</div>
+                <div class="adm-stat-label">Arandı</div>
+            </div>
+        </div>
+    </div>
+}
+
+<div class="adm-card">
+    @if (total > 0)
+    {
+        <form class="adm-toolbar" method="get" action="/Admin/AppointmentRequests">
+            <div class="adm-search" style="flex: 1 1 200px; max-width: 250px;">
+                <i class="bi bi-person" aria-hidden="true"></i>
+                <label for="searchName" class="adm-sr-only">İsim ara</label>
+                <input type="search" id="searchName" name="searchName" value="@Model.SearchName" placeholder="İsim ara…" autocomplete="off" />
+            </div>
+            
+            <div class="adm-search" style="flex: 1 1 200px; max-width: 250px;">
+                <i class="bi bi-telephone" aria-hidden="true"></i>
+                <label for="searchPhone" class="adm-sr-only">Telefon ara</label>
+                <input type="search" id="searchPhone" name="searchPhone" value="@Model.SearchPhone" placeholder="Telefon ara…" autocomplete="off" />
+            </div>
+
+            <div class="adm-search" style="flex: 1 1 200px; max-width: 250px; position: relative;">
+                <i class="bi bi-bandaid" aria-hidden="true"></i>
+                <label for="searchTreatment" class="adm-sr-only">Tedavi seç</label>
+                <select id="searchTreatment" name="searchTreatment">
+                    <option value="">Tüm Tedaviler</option>
+                    <option value="Genel Muayene" selected="@(Model.SearchTreatment?.StartsWith("Genel Muayene") == true ? "selected" : null)">Genel muayene / Emin değilim</option>
+                    <option value="İmplant Tedavisi" selected="@(Model.SearchTreatment == "İmplant Tedavisi" ? "selected" : null)">İmplant Tedavisi</option>
+                    <option value="Gülüş Tasarımı" selected="@(Model.SearchTreatment == "Gülüş Tasarımı" ? "selected" : null)">Gülüş Tasarımı</option>
+                    <option value="Ortodonti" selected="@(Model.SearchTreatment == "Ortodonti" ? "selected" : null)">Ortodonti</option>
+                    <option value="Diş Beyazlatma" selected="@(Model.SearchTreatment == "Diş Beyazlatma" ? "selected" : null)">Diş Beyazlatma</option>
+                    <option value="Kanal Tedavisi" selected="@(Model.SearchTreatment == "Kanal Tedavisi" ? "selected" : null)">Kanal Tedavisi</option>
+                    <option value="Dolgu" selected="@(Model.SearchTreatment == "Dolgu" ? "selected" : null)">Dolgu</option>
+                    <option value="Diş Çekimi" selected="@(Model.SearchTreatment == "Diş Çekimi" ? "selected" : null)">Diş Çekimi</option>
+                    <option value="Ağız ve Çene Cerrahisi" selected="@(Model.SearchTreatment == "Ağız ve Çene Cerrahisi" ? "selected" : null)">Ağız ve Çene Cerrahisi</option>
+                    <option value="Çocuk Diş Hekimliği" selected="@(Model.SearchTreatment == "Çocuk Diş Hekimliği" ? "selected" : null)">Çocuk Diş Hekimliği</option>
+                </select>
+                <i class="bi bi-chevron-down" style="position: absolute; right: 0.8rem; left: auto; pointer-events: none;" aria-hidden="true"></i>
+            </div>
+
+            <div class="adm-search" style="flex: 1 1 200px; max-width: 250px; position: relative;">
+                <i class="bi bi-envelope" aria-hidden="true"></i>
+                <label for="filterRead" class="adm-sr-only">Okunma Durumu</label>
+                <select id="filterRead" name="filterRead">
+                    <option value="all" selected="@(Model.FilterRead == "all" ? "selected" : null)">Okunma: Tümü</option>
+                    <option value="unread" selected="@(Model.FilterRead == "unread" ? "selected" : null)">Okunmamış</option>
+                    <option value="read" selected="@(Model.FilterRead == "read" ? "selected" : null)">Okunmuş</option>
+                </select>
+                <i class="bi bi-chevron-down" style="position: absolute; right: 0.8rem; left: auto; pointer-events: none;" aria-hidden="true"></i>
+            </div>
+
+            <div class="adm-search" style="flex: 1 1 200px; max-width: 250px; position: relative;">
+                <i class="bi bi-telephone" aria-hidden="true"></i>
+                <label for="filterCalled" class="adm-sr-only">Arama Durumu</label>
+                <select id="filterCalled" name="filterCalled">
+                    <option value="all" selected="@(Model.FilterCalled == "all" ? "selected" : null)">Arama: Tümü</option>
+                    <option value="waiting" selected="@(Model.FilterCalled == "waiting" ? "selected" : null)">Aranmadı</option>
+                    <option value="called" selected="@(Model.FilterCalled == "called" ? "selected" : null)">Arandı</option>
+                </select>
+                <i class="bi bi-chevron-down" style="position: absolute; right: 0.8rem; left: auto; pointer-events: none;" aria-hidden="true"></i>
+            </div>
+
+            <div style="display: flex; gap: 0.5rem; margin-right: auto;">
+                <button type="submit" class="adm-btn adm-btn--primary">
+                    <i class="bi bi-funnel" aria-hidden="true"></i> Filtrele
+                </button>
+                @if (isFiltered)
+                {
+                    <a href="/Admin/AppointmentRequests" class="adm-btn adm-btn--danger" style="text-decoration: none;">
+                        <i class="bi bi-x-circle" aria-hidden="true"></i> Temizle
+                    </a>
+                }
+            </div>
+        </form>
+    }
+
+    @if (requests.Count > 0)
+    {
+        <div class="adm-table-wrap">
+            <table class="adm-table" id="requestsTable">
+                <caption>Gelen randevu taleplerinin listesi</caption>
+                <thead>
+                    <tr>
+                        <th scope="col" style="padding: 0;">
+                            <div style="display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.1rem;">
+                                <span class="adm-dot" style="visibility: hidden;"></span>
+                                <i class="bi bi-person-circle" style="visibility: hidden;"></i>
+                                Ad Soyad
+                            </div>
+                        </th>
+                        <th scope="col">Telefon</th>
+                        <th scope="col">Tedavi</th>
+                        <th scope="col">Gönderim</th>
+                        <th scope="col" class="adm-cell-center">Durum</th>
+                        <th scope="col" class="adm-cell-center">Arama</th>
+                        <th scope="col" class="adm-cell-center">İşlem</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in requests)
+                    {
+                        var createdIso = item.CreatedAt.ToString("s", System.Globalization.CultureInfo.InvariantCulture);
+
+                        <tr class="@(item.IsRead ? "" : "adm-row--unread")"
+                            data-read="@item.IsRead.ToString().ToLowerInvariant()"
+                            data-called="@item.IsCalled.ToString().ToLowerInvariant()">
+
+                            <td class="adm-cell-name" data-label="Ad Soyad">
+                                <span class="adm-name">
+                                    @if (!item.IsRead)
+                                    {
+                                        <span class="adm-dot" aria-hidden="true"></span>
+                                    }
+                                    else
+                                    {
+                                        <span class="adm-dot" style="visibility: hidden;" aria-hidden="true"></span>
+                                    }
+                                    <i class="bi bi-person-circle" style="opacity: 0.5;" aria-hidden="true"></i>
+                                    @item.FullName
+                                </span>
+                            </td>
+
+                            <td data-label="Telefon">
+                                <a href="tel:@item.Phone" class="adm-phone-link">@item.Phone</a>
+                            </td>
+
+                            <td data-label="Tedavi" class="adm-cell-muted">
+                                @(string.IsNullOrEmpty(item.Treatment) ? "—" : item.Treatment)
+                            </td>
+
+                            <td data-label="Gönderim" class="adm-cell-muted">
+                                <time class="adm-time" datetime="@createdIso">
+                                    @item.CreatedAt.ToString("dd.MM.yyyy")
+                                    <small>@item.CreatedAt.ToString("HH:mm")</small>
+                                </time>
+                            </td>
+
+                            <td data-label="Durum" class="adm-cell-center">
+                                @if (item.IsRead)
+                                {
+                                    <span class="adm-badge adm-badge--read">
+                                        <i class="bi bi-envelope-open" aria-hidden="true"></i> Okundu
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="adm-badge adm-badge--new">
+                                        <i class="bi bi-envelope-fill" aria-hidden="true"></i> Okunmamış
+                                    </span>
+                                }
+                            </td>
+
+                            <td data-label="Arama" class="adm-cell-center">
+                                @if (item.IsCalled)
+                                {
+                                    <span class="adm-badge adm-badge--ok call-status-badge">
+                                        <i class="bi bi-telephone-fill" aria-hidden="true"></i> Arandı
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="adm-badge adm-badge--wait call-status-badge">
+                                        <i class="bi bi-clock" aria-hidden="true"></i> Bekliyor
+                                    </span>
+                                }
+                            </td>
+
+                            <td class="adm-cell-center" data-label="İşlem">
+                                <span class="adm-actions" style="justify-content: center;">
+                                    <button type="button" class="adm-icon-btn btn-toggle-call"
+                                            data-id="@item.Id"
+                                            aria-pressed="@item.IsCalled.ToString().ToLowerInvariant()"
+                                            aria-label="@item.FullName için arama durumunu değiştir">
+                                        <i class="bi @(item.IsCalled ? "bi-telephone-fill" : "bi-telephone")" aria-hidden="true"></i>
+                                    </button>
+
+                                    <a href="/Admin/AppointmentRequests/Details/@item.Id" class="adm-btn adm-btn--primary">
+                                        <i class="bi bi-eye" aria-hidden="true"></i> İncele
+                                    </a>
+                                </span>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+
+    @if (Model.TotalPages > 1)
+    {
+        int maxPagesToShow = 5;
+        int startPage = Math.Max(1, Model.CurrentPage - maxPagesToShow / 2);
+        int endPage = Math.Min(Model.TotalPages, startPage + maxPagesToShow - 1);
+        
+        if (endPage - startPage + 1 < maxPagesToShow)
+        {
+            startPage = Math.Max(1, endPage - maxPagesToShow + 1);
+        }
+
+        <div class="adm-pagination" style="display: flex; gap: 0.5rem; justify-content: center; align-items: center; padding: 1.5rem 0; border-top: 1px solid var(--clr-border);">
+            
+            @if (Model.CurrentPage > 1)
+            {
+                <a href="?page=@(Model.CurrentPage - 1)&searchName=@Uri.EscapeDataString(Model.SearchName ?? "")&searchPhone=@Uri.EscapeDataString(Model.SearchPhone ?? "")&searchTreatment=@Uri.EscapeDataString(Model.SearchTreatment ?? "")&filterRead=@Model.FilterRead&filterCalled=@Model.FilterCalled" 
+                   class="adm-btn" title="Önceki Sayfa">
+                    <i class="bi bi-chevron-left" aria-hidden="true"></i>
+                </a>
+            }
+
+            @if (startPage > 1)
+            {
+                <a href="?page=1&searchName=@Uri.EscapeDataString(Model.SearchName ?? "")&searchPhone=@Uri.EscapeDataString(Model.SearchPhone ?? "")&searchTreatment=@Uri.EscapeDataString(Model.SearchTreatment ?? "")&filterRead=@Model.FilterRead&filterCalled=@Model.FilterCalled" class="adm-btn" style="min-width: 40px; justify-content: center;">1</a>
+                @if (startPage > 2)
+                {
+                    <span style="color: var(--clr-text-muted); padding: 0 0.25rem;">&hellip;</span>
+                }
+            }
+
+            @for (int i = startPage; i <= endPage; i++)
+            {
+                <a href="?page=@i&searchName=@Uri.EscapeDataString(Model.SearchName ?? "")&searchPhone=@Uri.EscapeDataString(Model.SearchPhone ?? "")&searchTreatment=@Uri.EscapeDataString(Model.SearchTreatment ?? "")&filterRead=@Model.FilterRead&filterCalled=@Model.FilterCalled" 
+                   class="adm-btn @(i == Model.CurrentPage ? "adm-btn--primary" : "")" 
+                   style="min-width: 40px; padding: 0.5rem; justify-content: center;">
+                    @i
+                </a>
+            }
+
+            @if (endPage < Model.TotalPages)
+            {
+                @if (endPage < Model.TotalPages - 1)
+                {
+                    <span style="color: var(--clr-text-muted); padding: 0 0.25rem;">&hellip;</span>
+                }
+                <a href="?page=@Model.TotalPages&searchName=@Uri.EscapeDataString(Model.SearchName ?? "")&searchPhone=@Uri.EscapeDataString(Model.SearchPhone ?? "")&searchTreatment=@Uri.EscapeDataString(Model.SearchTreatment ?? "")&filterRead=@Model.FilterRead&filterCalled=@Model.FilterCalled" class="adm-btn" style="min-width: 40px; justify-content: center;">@Model.TotalPages</a>
+            }
+
+            @if (Model.CurrentPage < Model.TotalPages)
+            {
+                <a href="?page=@(Model.CurrentPage + 1)&searchName=@Uri.EscapeDataString(Model.SearchName ?? "")&searchPhone=@Uri.EscapeDataString(Model.SearchPhone ?? "")&searchTreatment=@Uri.EscapeDataString(Model.SearchTreatment ?? "")&filterRead=@Model.FilterRead&filterCalled=@Model.FilterCalled" 
+                   class="adm-btn" title="Sonraki Sayfa">
+                    <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                </a>
+            }
+
+        </div>
+    }
+
+    @if (total == 0)
+    {
+        <div class="adm-empty">
+            <i class="bi bi-inbox" aria-hidden="true"></i>
+            <h3>Henüz randevu talebi yok</h3>
+            <p>Site üzerindeki randevu formu doldurulduğunda talepler burada listelenir.</p>
+        </div>
+    }
+    else if (requests.Count == 0)
+    {
+        <div class="adm-empty" id="noResults">
+            <i class="bi bi-search" aria-hidden="true"></i>
+            <h3>Sonuç bulunamadı</h3>
+            <p>Arama veya filtre kriterlerine uyan talep yok. Filtreyi temizleyip tekrar deneyin.</p>
+            <a href="/Admin/AppointmentRequests" class="adm-btn" style="margin-top: 1rem;">Tümünü Göster</a>
+        </div>
+    }
+</div>
+
+@* Emitted so the toggle request can send a CSRF token. The action does not
+   validate one yet — see the note in the controller. *@
+@Html.AntiForgeryToken()
+
+<div class="adm-toast-region" id="toastRegion" aria-live="polite" aria-atomic="false"></div>
+
+@section Scripts {
+    <script src="~/js/admin-requests.js" asp-append-version="true"></script>
+    <script>
+        AdminRequests.initList();
+    </script>
+}
+
+
+
+
+

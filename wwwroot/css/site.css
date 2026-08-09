@@ -1,0 +1,2005 @@
+/* ==========================================================================
+   CSS VARIABLES & THEME (CLINICAL LUXURY - LIGHT)
+   ========================================================================== */
+:root {
+    /* Colors */
+    --clr-accent: #0aa2c0;
+    /* Dental Cyan/Turquoise - for fills/icons, NOT for text (2.89:1 on white) */
+    --clr-accent-dark: #088b9c;
+    --clr-accent-text: #067d8d;
+    /* Text-safe accent: 4.64:1 on light surfaces (WCAG AA) */
+
+    --clr-primary: #ffffff;
+    /* Clean White for backgrounds */
+    --clr-secondary: #f0f8ff;
+    /* Very light blue for alternate sections */
+
+    --clr-background: #ffffff;
+    --clr-surface: #f8fafc;
+    --clr-border: #e2e8f0;
+
+    --clr-text-main: #1e293b;
+    /* Deep navy for main text */
+    --clr-text-muted: #64748b;
+    --clr-text-light: #f8fafc;
+
+    /* Typography */
+    --font-main: 'Outfit', sans-serif;
+    --font-serif: 'Playfair Display', serif;
+
+    /* Spacing */
+    --space-xs: 0.5rem;
+    --space-sm: 1rem;
+    --space-md: 1.5rem;
+    --space-lg: 2rem;
+    --space-xl: 3rem;
+    --space-2xl: 5rem;
+
+    /* Effects */
+    --radius-sm: 0.375rem;
+    --radius-md: 0.5rem;
+    --radius-lg: 1rem;
+    --radius-full: 9999px;
+
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+
+    /* Enumerate the animated properties instead of `all`: transitioning `all`
+       forces the browser to watch every property and can animate layout ones. */
+    --transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease,
+        transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+/* ==========================================================================
+   RESET & BASE STYLES
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-main);
+    color: var(--clr-text-main);
+    background-color: var(--clr-background);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    /* Safety net against sideways scroll from decorative overflow.
+       `clip` rather than `hidden` so position: sticky keeps working. */
+    overflow-x: clip;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    /* Grows with the viewport instead of hugging the edge on phones */
+    padding: 0 clamp(1rem, 4vw, 2rem);
+}
+
+.font-italic {
+    font-style: italic;
+}
+
+.text-accent {
+    color: var(--clr-accent-text) !important;
+}
+
+/* --------------------------------------------------------------------------
+   GLOBAL FOCUS & SKIP LINK
+   Every interactive element needs a visible keyboard focus indicator, not just
+   the service cards. :focus-visible keeps it off mouse clicks.
+   -------------------------------------------------------------------------- */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 3px solid var(--clr-accent-text);
+    outline-offset: 3px;
+    border-radius: var(--radius-sm);
+}
+
+.skip-link {
+    position: absolute;
+    left: var(--space-sm);
+    top: -100px;
+    z-index: 2000;
+    background-color: var(--clr-accent-text);
+    color: #ffffff;
+    font-weight: 600;
+    padding: 0.75rem 1.25rem;
+    border-radius: 0 0 var(--radius-md) var(--radius-md);
+    transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+    top: 0;
+    color: #ffffff;
+}
+
+/* The header is absolutely positioned (it scrolls away), so anchors only need
+   a little breathing room — 100px left an obvious dead gap above each section. */
+[id] {
+    scroll-margin-top: 1.5rem;
+}
+
+/* Screen-reader-only helper for icon-only controls */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* ==========================================================================
+   BUTTONS
+   ========================================================================== */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    padding: 0.7rem 1.6rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+    line-height: 1.2;
+    border-radius: var(--radius-sm);
+    transition: var(--transition);
+    cursor: pointer;
+    border: none;
+    letter-spacing: 0.5px;
+}
+
+.btn-accent-pill {
+    background-color: var(--clr-accent);
+    color: white;
+    border-radius: var(--radius-full);
+    padding: 0.85rem 2rem;
+    font-size: 0.85rem;
+    box-shadow: var(--shadow-md);
+}
+
+/* --clr-accent-dark (#088b9c) was almost indistinguishable from the resting
+   --clr-accent (#0aa2c0), so the hover barely registered. Darker tone + a
+   real shadow lift makes the state change readable. */
+.btn-accent-pill:hover {
+    background-color: var(--clr-accent-text);
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px -6px rgba(6, 125, 141, 0.45);
+    color: white;
+}
+
+/* Press feedback: the button settles back down under the finger/cursor */
+.btn-accent-pill:active {
+    transform: translateY(0);
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-gray-pill {
+    background-color: #d1e0e5;
+    /* One tone darker blue-gray */
+    color: var(--clr-text-main);
+    border: none;
+    border-radius: var(--radius-full);
+    padding: 0.85rem 2rem;
+    font-size: 0.85rem;
+    transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: var(--shadow-sm);
+}
+
+.btn-gray-pill:hover {
+    background-color: #b8c9d0;
+    /* Darker on hover */
+    color: var(--clr-text-main);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-lg);
+}
+
+.btn-gray-pill:active {
+    transform: translateY(0);
+    box-shadow: var(--shadow-sm);
+}
+
+/* ==========================================================================
+   HEADER / NAVBAR (LUXURY LIGHT)
+   ========================================================================== */
+.luxury-header {
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    border-bottom: 1px solid var(--clr-border);
+    box-shadow: var(--shadow-sm);
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 90px;
+}
+
+.brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    /* Measured 142x38 — below the 44px tap floor */
+    min-height: 44px;
+    color: var(--clr-text-main);
+}
+
+.brand-icon {
+    font-size: 1.8rem;
+    color: var(--clr-accent);
+}
+
+.logo-text-wrapper {
+    display: flex;
+    flex-direction: column;
+}
+
+.logo-text {
+    font-size: 1.4rem;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    line-height: 1;
+    color: var(--clr-text-main);
+}
+
+.logo-subtitle {
+    font-size: 0.75rem; /* was 0.6rem (9.6px) — under the 12px legibility floor */
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    color: var(--clr-text-muted);
+    margin-top: 4px;
+}
+
+.main-nav .nav-links {
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-link {
+    display: inline-flex;
+    align-items: center;
+    /* Measured 32px tall — brought up to the 44px tap floor */
+    min-height: 44px;
+    font-weight: 600;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    color: var(--clr-text-muted);
+    padding: 0.5rem 0;
+    transition: var(--transition);
+    position: relative;
+}
+
+/* The underline belongs to HOVER, not to the current page. Previously the
+   active link carried a permanent accent underline, which read as a stuck
+   hover state. Now: current page = darker text only; hover = accent + a
+   underline that wipes in. The two can no longer be confused. */
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--clr-accent-text);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.2s ease;
+}
+
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+.nav-link:hover {
+    color: var(--clr-accent-text);
+}
+
+/* Current page — a quiet weight/colour shift, no accent, no underline */
+.nav-link.active {
+    color: var(--clr-text-main);
+    font-weight: 700;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+}
+
+.header-phone {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    gap: 0.5rem;
+    color: var(--clr-text-main);
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: var(--transition);
+}
+
+.header-phone i {
+    color: var(--clr-accent);
+    font-size: 1.1rem;
+}
+
+.header-phone:hover {
+    color: var(--clr-accent-text);
+}
+
+.header-phone:hover i {
+    transform: scale(1.1);
+}
+
+.header-phone i {
+    transition: transform 0.2s ease;
+}
+
+.nav-toggle:active {
+    background-color: var(--clr-border);
+}
+
+/* ==========================================================================
+   HERO SECTION (SPLIT - LIGHT)
+   ========================================================================== */
+.luxury-hero {
+    position: relative;
+    display: flex;
+    min-height: 100vh;
+    /* svh tracks the visible viewport, so the hero does not jump when mobile
+       browsers collapse their URL bar. Falls back to the 100vh above. */
+    min-height: 100svh;
+    background-color: #f4fbfa;
+    /* Apply dot pattern and gradient to the whole section to prevent gaps */
+    background-image:
+        radial-gradient(rgba(10, 162, 192, 0.12) 1.5px, transparent 1.5px),
+        linear-gradient(135deg, #f4fbfa 0%, #ffffff 80%);
+    background-size: 28px 28px, 100% 100%;
+    padding-top: 90px;
+    /* Header height */
+    overflow: hidden;
+}
+
+.hero-split-left {
+    width: 55%;
+    /* Fixed width to overlap properly */
+    display: flex;
+    align-items: center;
+    padding: var(--space-2xl) 5% var(--space-2xl) 8%;
+    position: relative;
+    z-index: 2;
+}
+
+/* Decorative Blobs */
+@keyframes dynamic-glow-1 {
+    0% {
+        transform: scale(1) translate(0, 0);
+        opacity: 0.6;
+    }
+
+    33% {
+        transform: scale(1.2) translate(3%, -3%);
+        opacity: 1;
+    }
+
+    66% {
+        transform: scale(0.9) translate(-3%, 3%);
+        opacity: 0.8;
+    }
+
+    100% {
+        transform: scale(1) translate(0, 0);
+        opacity: 0.6;
+    }
+}
+
+@keyframes dynamic-glow-2 {
+    0% {
+        transform: scale(1) translate(0, 0);
+        opacity: 0.6;
+    }
+
+    33% {
+        transform: scale(1.1) translate(-4%, 4%);
+        opacity: 1;
+    }
+
+    66% {
+        transform: scale(1.3) translate(4%, -4%);
+        opacity: 0.9;
+    }
+
+    100% {
+        transform: scale(1) translate(0, 0);
+        opacity: 0.6;
+    }
+}
+
+.hero-decor-blob-1 {
+    position: absolute;
+    top: -15%;
+    left: -10%;
+    width: 650px;
+    height: 650px;
+    background: radial-gradient(circle, rgba(10, 162, 192, 0.25) 0%, rgba(255, 255, 255, 0) 65%);
+    border-radius: 50%;
+    z-index: -1;
+    animation: dynamic-glow-1 12s ease-in-out infinite;
+}
+
+.hero-decor-blob-2 {
+    position: absolute;
+    bottom: -15%;
+    right: 5%;
+    width: 450px;
+    height: 450px;
+    background: radial-gradient(circle, rgba(20, 184, 166, 0.2) 0%, rgba(255, 255, 255, 0) 60%);
+    border-radius: 50%;
+    z-index: -1;
+    animation: dynamic-glow-2 15s ease-in-out infinite alternate;
+}
+
+.hero-split-right {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 52%;
+    /* Overlaps with left side */
+    height: 100%;
+    z-index: 1;
+    clip-path: polygon(15% 0, 100% 0, 100% 100%, 0 100%);
+    /* Clean diagonal cut on the image */
+}
+
+.hero-content {
+    max-width: 650px;
+    margin-top: -8vh;
+    /* Visually push the text up to balance with the header */
+}
+
+.hero-kicker {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: var(--clr-text-muted);
+    margin-bottom: var(--space-md);
+}
+
+.hero-title {
+    font-family: var(--font-serif);
+    /* Fluid: scales continuously between 320px and desktop instead of
+       snapping at each breakpoint. */
+    font-size: clamp(2.1rem, 6.5vw, 4.5rem);
+    line-height: 1.15;
+    color: var(--clr-text-main);
+    margin-bottom: var(--space-lg);
+    font-weight: 400;
+    /* Long Turkish compounds must not spill out of the column */
+    overflow-wrap: break-word;
+}
+
+.hero-description {
+    font-size: clamp(1rem, 1.6vw, 1.15rem);
+    color: var(--clr-text-muted);
+    margin-bottom: var(--space-xl);
+    line-height: 1.75;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: var(--space-md);
+    margin-bottom: var(--space-xl);
+}
+
+/* NOTE: a second `.hero-split-right { flex: 1; position: relative; }` block used
+   to sit here. It won the cascade over the absolute/clip-path rule above and
+   silently flattened the diagonal hero overlap. Removed. */
+
+.hero-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+/* Curved Divider */
+.hero-curve-divider {
+    position: absolute;
+    bottom: -2px;
+    /* Prevent gap */
+    left: 0;
+    width: 100%;
+    z-index: 10;
+}
+
+.hero-curve-divider svg {
+    display: block;
+    width: 100%;
+    height: 120px;
+}
+
+/* Fill curve with the same color as the services background to blend perfectly */
+.hero-curve-divider path {
+    fill: var(--clr-surface);
+}
+
+.scroll-down-btn {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 45px;
+    height: 45px;
+    background-color: var(--clr-primary);
+    color: var(--clr-accent);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    cursor: pointer;
+    box-shadow: var(--shadow-md);
+    transition: var(--transition);
+}
+
+.scroll-down-btn:hover {
+    background-color: var(--clr-accent);
+    color: white;
+    transform: translateX(-50%) translateY(5px);
+}
+
+/* ==========================================================================
+   SERVICES SECTION
+   ========================================================================== */
+/* The parallax photo that used to live here sat under a 95%-opaque overlay:
+   a ~1920px download for ~5% visible effect, plus `background-attachment: fixed`
+   which janks on mobile. Replaced with the flat surface tone it resolved to. */
+.services-section {
+    padding: 5rem 0 4rem 0;
+    position: relative;
+    background-color: var(--clr-surface);
+    z-index: 0;
+}
+
+.services-kicker {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--clr-accent-text);
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.section-title {
+    font-family: var(--font-serif);
+    font-size: clamp(1.8rem, 4vw, 2.75rem);
+    color: var(--clr-text-main);
+    text-align: center;
+    margin-bottom: clamp(2rem, 5vw, 3rem);
+    font-weight: 400;
+    overflow-wrap: break-word;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+    gap: 2.5rem; /* Spacious premium gap */
+}
+
+.service-card {
+    background-color: white;
+    padding: 3rem 2.5rem;
+    text-align: left;
+    border-radius: var(--radius-lg);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.03); /* Soft floating shadow */
+    position: relative;
+    overflow: hidden;
+    transition: color 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), background-color 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), width 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    color: inherit;
+}
+
+/* Keyboard users need a visible focus indicator on the card link */
+.service-card:focus-visible {
+    outline: 3px solid var(--clr-accent-text);
+    outline-offset: 3px;
+}
+
+.service-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 4px;
+    background-color: var(--clr-accent);
+    transition: color 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), background-color 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), width 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    transform: translateX(-50%);
+}
+
+.service-card:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 25px 60px rgba(13, 148, 136, 0.15);
+}
+
+.service-card:hover::after {
+    width: 100%;
+}
+
+
+
+.service-title {
+    font-family: var(--font-serif);
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: var(--clr-text-main);
+    margin-bottom: 1rem;
+}
+
+.service-desc {
+    font-size: 0.95rem;
+    color: var(--clr-text-muted);
+    line-height: 1.7;
+    /* Push the CTA to a shared baseline so every card aligns */
+    flex-grow: 1;
+}
+
+.service-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.15rem;
+    margin-top: 1.5rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--clr-accent-text);
+}
+
+.service-cta i {
+    font-size: 1.25rem;
+    transition: transform 0.3s ease;
+}
+
+.service-card:hover .service-cta i {
+    transform: translateX(4px);
+}
+
+/* ==========================================================================
+   FOOTER
+   ========================================================================== */
+.main-footer {
+    position: relative;
+    background-color: var(--clr-text-main);
+    color: var(--clr-text-light);
+    /* Same accent dot field as the hero, so the footer reads as part of the
+       same surface rather than a plain dark slab bolted on the end. */
+    background-image: radial-gradient(rgba(10, 162, 192, 0.14) 1.5px, transparent 1.5px);
+    background-size: 28px 28px;
+}
+
+/* Hairline of accent across the very top edge */
+.main-footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, var(--clr-accent) 0%, #14b8a6 50%, var(--clr-accent) 100%);
+}
+
+/* --- Closing CTA band --- */
+.footer-cta {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    background-color: rgba(10, 162, 192, 0.07);
+}
+
+.footer-cta-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+    padding-top: var(--space-xl);
+    padding-bottom: var(--space-xl);
+}
+
+.footer-cta h3 {
+    font-family: var(--font-serif);
+    font-size: 1.9rem;
+    font-weight: 400;
+    color: #ffffff;
+    margin-bottom: 0.35rem;
+}
+
+.footer-cta p {
+    color: rgba(255, 255, 255, 0.72);
+    margin: 0;
+}
+
+/* --- Main columns --- */
+.footer-container {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr 1.3fr;
+    gap: var(--space-xl);
+    padding-top: var(--space-2xl);
+    padding-bottom: var(--space-xl);
+}
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: var(--space-sm);
+}
+
+.footer-logo > i {
+    font-size: 1.8rem;
+    color: var(--clr-accent);
+}
+
+.footer-logo .logo-text,
+.footer-logo .logo-subtitle {
+    color: #ffffff;
+}
+
+.footer-logo .logo-subtitle {
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.footer-brand p {
+    color: rgba(255, 255, 255, 0.72);
+    line-height: 1.7;
+    max-width: 38ch;
+    margin-bottom: var(--space-md);
+}
+
+.footer-social {
+    display: flex;
+    gap: 0.6rem;
+}
+
+.footer-social a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* 44x44 touch target */
+    width: 44px;
+    height: 44px;
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.8);
+    background-color: rgba(255, 255, 255, 0.07);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: var(--radius-full);
+    transition: var(--transition);
+}
+
+.footer-social a:hover {
+    color: #ffffff;
+    background-color: var(--clr-accent);
+    border-color: var(--clr-accent);
+    transform: translateY(-3px);
+}
+
+.footer-links h4,
+.footer-contact h4 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin-bottom: var(--space-md);
+    color: #ffffff;
+}
+
+.footer-links ul,
+.footer-contact ul {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+}
+
+.footer-links a {
+    display: inline-block;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 0.95rem;
+    transition: var(--transition);
+}
+
+.footer-links a:hover {
+    color: var(--clr-accent);
+    /* translate instead of padding: padding shifts layout, transform does not */
+    transform: translateX(5px);
+}
+
+.footer-contact li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.footer-contact li i {
+    color: var(--clr-accent);
+    font-size: 0.95rem;
+    flex-shrink: 0;
+    margin-top: 0.3rem;
+}
+
+.footer-contact a {
+    color: rgba(255, 255, 255, 0.72);
+    transition: var(--transition);
+}
+
+.footer-contact a:hover {
+    color: var(--clr-accent);
+}
+
+/* --- Bottom bar --- */
+.footer-bottom {
+    background-color: #0f172a;
+    padding: var(--space-md) 0;
+    color: rgba(255, 255, 255, 0.55);
+    font-size: 0.875rem;
+}
+
+.footer-bottom-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+}
+
+.footer-bottom p {
+    margin: 0;
+}
+
+.footer-top-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    min-height: 44px;
+    color: rgba(255, 255, 255, 0.55);
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.footer-top-link i {
+    font-size: 1.3rem;
+    transition: transform 0.2s ease;
+}
+
+.footer-top-link:hover {
+    color: var(--clr-accent);
+}
+
+.footer-top-link:hover i {
+    transform: translateY(-3px);
+}
+
+@media (max-width: 992px) {
+    .footer-container {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-lg);
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 768px) {
+    .footer-container {
+        grid-template-columns: 1fr;
+        padding-top: var(--space-xl);
+    }
+
+    .footer-cta-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .footer-cta h3 {
+        font-size: 1.5rem;
+    }
+
+    .footer-bottom-inner {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+/* ==========================================================================
+   ABOUT SECTION (3-COLUMN LAYOUT)
+   ========================================================================== */
+.about-section-three-col {
+    padding: 8rem 0;
+    background-color: #ffffff; /* White background as in the image */
+}
+
+.about-three-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.2fr; /* Left (text), Mid (img), Right (card) */
+    gap: 3rem;
+    align-items: center;
+}
+
+/* The kicker/title/description now use the shared .section-header-center
+   pattern, so the bespoke .about-kicker-blue / .about-title-blue /
+   .about-desc-text rules that used to live here were removed. */
+
+.text-blue-accent {
+    color: var(--clr-accent-text);
+}
+
+/* Left Column */
+
+.about-check-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 2rem 0;
+}
+
+.about-check-list li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 0.75rem;
+    font-size: 0.95rem;
+    color: #374151;
+    font-weight: 500;
+}
+
+.about-check-list li i {
+    color: var(--clr-accent);
+    font-size: 1.2rem;
+}
+
+.btn-solid-blue {
+    display: inline-block;
+    background-color: var(--clr-accent);
+    color: white;
+    padding: 0.85rem 2rem;
+    border-radius: 8px; /* Slightly rounded */
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.btn-solid-blue:hover {
+    background-color: var(--clr-accent-dark);
+    color: white;
+}
+
+/* Mid Column */
+.about-mid-img {
+    width: 100%;
+    height: 100%;
+    min-height: 500px;
+    object-fit: cover;
+    border-radius: 20px;
+}
+
+/* Right Column */
+.features-card-bg {
+    background-color: #f0f9fa; /* matches image light turquoise tint */
+    padding: 3rem 2.5rem;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.feature-row {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+}
+
+.feature-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--clr-accent);
+    font-size: 1.5rem;
+    flex-shrink: 0;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+}
+
+.feature-text-group h4 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 0.25rem;
+}
+
+.feature-text-group p {
+    font-size: 0.9rem;
+    color: #4b5563;
+    line-height: 1.5;
+    margin: 0;
+}
+
+
+/* ==========================================================================
+   TEAM SECTION
+   ========================================================================== */
+.team-section {
+    padding: 8rem 0;
+    background-color: #f0f9fa; /* Matches the site's light turquoise tint */
+    text-align: center;
+}
+
+.team-kicker {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--clr-accent-text);
+    margin-bottom: 1rem;
+}
+
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+    gap: 2.5rem;
+    text-align: left;
+    margin-top: 3.5rem;
+}
+
+.team-card {
+    background-color: white;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+    transition: color 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), background-color 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.4s cubic-bezier(0.165, 0.84, 0.44, 1), width 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    position: relative;
+}
+
+.team-card:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 25px 60px rgba(13, 148, 136, 0.15); /* Turquoise tinted shadow */
+}
+
+/* Elegant bottom accent line on hover */
+.team-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background-color: var(--clr-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+    z-index: 2;
+}
+
+.team-card:hover::after {
+    transform: scaleX(1);
+}
+
+.team-img-wrap {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+}
+
+.team-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.team-card:hover .team-img-wrap img {
+    transform: scale(1.08);
+}
+
+/* Trust badge: credentials build confidence on medical/professional cards */
+.team-badge {
+    position: absolute;
+    left: 1rem;
+    bottom: 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(4px);
+    color: var(--clr-accent-text);
+    font-size: 0.75rem; /* was 0.7rem (11.2px) — under the 12px legibility floor */
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+    padding: 0.4rem 0.75rem;
+    border-radius: var(--radius-full);
+    box-shadow: var(--shadow-sm);
+}
+
+.team-badge i {
+    font-size: 0.85rem;
+}
+
+.team-info {
+    padding: 1.5rem 1.5rem 1.75rem 1.5rem;
+    text-align: center;
+}
+
+.team-name {
+    font-family: var(--font-serif);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--clr-text-main);
+    margin-bottom: 0.35rem;
+}
+
+.team-role {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--clr-accent-text);
+}
+
+.team-bio {
+    margin-top: 0.85rem;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: var(--clr-text-muted);
+}
+
+/* ==========================================================================
+   CONTACT SECTION (STANDALONE GRID)
+   ========================================================================== */
+.contact-section-standalone {
+    padding: 8rem 0;
+    background-color: #fafbfc;
+}
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+    gap: 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.contact-box {
+    background: #ffffff;
+    padding: 3rem 2rem;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.04);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.contact-box:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 50px rgba(13, 148, 136, 0.1);
+}
+
+.contact-icon {
+    width: 60px;
+    height: 60px;
+    background: rgba(13, 148, 136, 0.1);
+    color: var(--clr-accent);
+    font-size: 1.5rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem auto;
+    transition: background 0.4s ease, color 0.4s ease;
+}
+
+.contact-box:hover .contact-icon {
+    background: var(--clr-accent);
+    color: white;
+}
+
+.contact-box h4 {
+    font-size: 1.2rem;
+    color: #0f172a;
+    margin-bottom: 0.8rem;
+    font-weight: 700;
+}
+
+.contact-box p {
+    color: #64748b;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.contact-box a {
+    /* Measured 19px tall — tel:/mailto: links are the whole point of these
+       cards, so they get a proper tap area. */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    color: var(--clr-accent-text);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+.contact-box a:hover {
+    color: #0f172a;
+}
+
+/* --------------------------------------------------------------------------
+   KONUM / HARİTA KARTI
+   Matches the .contact-box card language (20px radius, soft floating shadow).
+   -------------------------------------------------------------------------- */
+.map-card {
+    max-width: 1100px;
+    margin: 2rem auto 0 auto;
+    background: #ffffff;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.04);
+}
+
+.map-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    flex-wrap: wrap;
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid var(--clr-border);
+}
+
+.map-bar-address {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.map-bar-address i {
+    font-size: 1.5rem;
+    color: var(--clr-accent-text);
+    flex-shrink: 0;
+}
+
+.map-bar-address h4 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 0.15rem;
+}
+
+.map-bar-address p {
+    font-size: 0.95rem;
+    color: var(--clr-text-muted);
+    margin: 0;
+}
+
+.btn-directions {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    /* 48px tall — clears the 44px touch-target floor */
+    min-height: 48px;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #ffffff;
+    background-color: var(--clr-accent-text);
+    border-radius: var(--radius-full);
+    white-space: nowrap;
+    transition: var(--transition);
+}
+
+.btn-directions:hover {
+    background-color: #056776;
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+/* aspect-ratio reserves the height before the iframe loads, so the sections
+   below it do not jump once Google Maps paints (CLS). */
+.map-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 7;
+    background-color: var(--clr-surface);
+}
+
+.map-frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+}
+
+@media (max-width: 768px) {
+    .map-bar {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 1.25rem;
+    }
+
+    .btn-directions {
+        width: 100%;
+    }
+
+    /* Taller ratio keeps the map usable on narrow screens */
+    .map-frame {
+        aspect-ratio: 4 / 3;
+    }
+}
+
+/* ==========================================================================
+   SHARED CENTERED SECTION HEADER
+   Used by the contact section; previously had no styles at all and rendered
+   at browser defaults.
+   ========================================================================== */
+.section-header-center {
+    max-width: 720px;
+    margin: 0 auto 3.5rem auto;
+    text-align: center;
+}
+
+.section-kicker {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--clr-accent-text);
+    margin-bottom: 1rem;
+}
+
+.section-header-center .section-title {
+    margin-bottom: 1rem;
+}
+
+.section-desc {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--clr-text-muted);
+    margin: 0;
+}
+
+/* ==========================================================================
+   APPOINTMENT / BOOKING SECTION
+   Every "RANDEVU AL" CTA on the page targets #appointment.
+   ========================================================================== */
+.appointment-section {
+    padding: 6rem 0;
+    background-color: #ffffff;
+}
+
+.appointment-shell {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 3.5rem;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+    background-color: var(--clr-surface);
+    border: 1px solid var(--clr-border);
+    border-radius: 24px;
+    padding: 3rem;
+}
+
+.appointment-intro .section-kicker {
+    text-align: left;
+}
+
+.appointment-intro h2 {
+    font-family: var(--font-serif);
+    font-size: 2.4rem;
+    font-weight: 400;
+    line-height: 1.2;
+    color: var(--clr-text-main);
+    margin-bottom: 1rem;
+}
+
+.appointment-intro p {
+    color: var(--clr-text-muted);
+    line-height: 1.7;
+    margin-bottom: var(--space-lg);
+}
+
+.appointment-assurances {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.appointment-assurances li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--clr-text-main);
+}
+
+.appointment-assurances i {
+    color: var(--clr-accent-text);
+    font-size: 1.15rem;
+    flex-shrink: 0;
+}
+
+.appointment-form {
+    background-color: #ffffff;
+    border-radius: var(--radius-lg);
+    padding: 2.25rem;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.05);
+}
+
+/* Feedback sits inside the form, next to the fields it refers to — not stranded
+   at the top of the page where the user has to hunt for it. */
+.form-alert {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    margin-bottom: 1.5rem;
+    padding: 0.85rem 1rem;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    border-radius: var(--radius-md);
+    border: 1px solid transparent;
+}
+
+.form-alert i {
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+}
+
+.form-alert-success {
+    background-color: #ecfdf5;
+    border-color: #a7f3d0;
+    color: #065f46;
+}
+
+.form-alert-error {
+    background-color: #fef2f2;
+    border-color: #fecaca;
+    color: #991b1b;
+}
+
+.form-row {
+    margin-bottom: 1.25rem;
+}
+
+/* Labels stay visible above the field — placeholders alone disappear on focus
+   and leave the user with no way to recall what the field was for. */
+.form-row label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--clr-text-main);
+    margin-bottom: 0.4rem;
+}
+
+.form-row .required-mark {
+    color: #b91c1c;
+    margin-left: 0.15rem;
+}
+
+.form-field {
+    width: 100%;
+    /* 48px tall: comfortably past the 44px touch-target floor */
+    min-height: 48px;
+    padding: 0.75rem 1rem;
+    font-family: inherit;
+    font-size: 1rem; /* 16px stops iOS Safari zooming on focus */
+    color: var(--clr-text-main);
+    background-color: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: var(--radius-md);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-field::placeholder {
+    color: #94a3b8;
+}
+
+.form-field:hover {
+    border-color: #94a3b8;
+}
+
+.form-field:focus {
+    outline: none;
+    border-color: var(--clr-accent-text);
+    box-shadow: 0 0 0 3px rgba(6, 125, 141, 0.18);
+}
+
+textarea.form-field {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.select-wrapper {
+    position: relative;
+}
+
+.select-wrapper select.form-field {
+    appearance: none;
+    padding-right: 2.75rem;
+    cursor: pointer;
+}
+
+.select-wrapper .select-chevron {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    color: var(--clr-text-muted);
+}
+
+.form-hint {
+    display: block;
+    margin-top: 0.35rem;
+    font-size: 0.85rem;
+    color: var(--clr-text-muted);
+}
+
+.btn-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    width: 100%;
+    min-height: 52px;
+    margin-top: 0.5rem;
+    padding: 0.9rem 2rem;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    color: #ffffff;
+    background-color: var(--clr-accent-text);
+    border: none;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-submit:hover {
+    background-color: #056776;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.form-privacy {
+    margin-top: 1rem;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--clr-text-muted);
+    text-align: center;
+}
+
+@media (max-width: 992px) {
+    .appointment-shell {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+        padding: 2rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .appointment-section {
+        padding: 4rem 0;
+    }
+
+    .appointment-shell {
+        padding: 1.5rem;
+        border-radius: var(--radius-lg);
+    }
+
+    .appointment-form {
+        padding: 1.5rem;
+    }
+
+    .appointment-intro h2 {
+        font-size: 1.9rem;
+    }
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN
+   ========================================================================== */
+@media (max-width: 992px) {
+    /* The hero stacks here. The image column must leave absolute
+       positioning, otherwise it stays pinned top-right and covers the
+       headline instead of sitting below it. */
+    .luxury-hero {
+        flex-direction: column;
+        min-height: 0;
+        padding-bottom: 0;
+    }
+
+    .hero-split-left {
+        width: 100%;
+        /* Matches the .container gutter so the headline lines up with every
+           section below it */
+        padding: 3.5rem clamp(1rem, 4vw, 2rem) 3rem;
+    }
+
+    .hero-split-left::after {
+        display: none;
+    }
+
+    .hero-content {
+        max-width: 100%;
+        /* the -8vh desktop nudge leaves a gap under the header on mobile */
+        margin-top: 0;
+    }
+
+    .hero-split-right {
+        position: static;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 10;
+        clip-path: none;
+    }
+
+    /* The curve overlaps the stacked image; it only makes sense on the
+       side-by-side desktop composition. */
+    .hero-curve-divider {
+        display: none;
+    }
+
+    .about-three-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+
+    .about-mid-img {
+        min-height: 0;
+        aspect-ratio: 4 / 3;
+    }
+}
+
+@media (max-width: 768px) {
+    /* The desktop nav and the header phone number collapse into the drawer.
+       The booking CTA and the hamburger both STAY visible — hiding every
+       header action was leaving mobile users with no way to navigate or book. */
+    .main-nav,
+    .header-phone {
+        display: none;
+    }
+
+    /* NOTE: `.nav-toggle { display: inline-flex }` deliberately lives with the
+       drawer block further down, not here. The drawer's base
+       `.nav-toggle { display: none }` is declared later in the file at equal
+       specificity, so a show-rule placed here loses the cascade and the
+       hamburger never appears. */
+
+    .header-actions {
+        gap: 0.75rem;
+    }
+
+    .header-container {
+        height: 72px;
+    }
+
+    .luxury-hero {
+        padding-top: 72px;
+    }
+
+    /* Full-width stacked CTAs; side-by-side pills get too narrow to read */
+    .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+    }
+
+    /* Comfortable tap rows in the footer link lists */
+    .footer-links a,
+    .footer-contact a {
+        min-height: 44px;
+        display: flex;
+        align-items: center;
+    }
+
+    .footer-links ul,
+    .footer-contact ul {
+        gap: 0.25rem;
+    }
+
+    .services-section,
+    .about-section-three-col,
+    .team-section,
+    .contact-section-standalone {
+        padding: 4rem 0;
+    }
+
+    .service-card,
+    .features-card-bg {
+        padding: 2rem 1.5rem;
+    }
+
+    .appointment-section {
+        padding: 4rem 0;
+    }
+
+    .main-footer .footer-cta-inner .btn {
+        width: 100%;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   SMALL PHONES (<=560px)
+   At 375px the logo lockup + full "RANDEVU AL" pill + hamburger measured
+   ~400px against ~343px of usable width, so the header overflowed. The CTA
+   collapses to a circular icon button and the logo tightens.
+   -------------------------------------------------------------------------- */
+@media (max-width: 560px) {
+    .brand-icon {
+        font-size: 1.5rem;
+    }
+
+    .logo-text {
+        font-size: 1.05rem;
+        letter-spacing: 0.5px;
+    }
+
+    .logo-subtitle {
+        display: none;
+    }
+
+    .header-cta {
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        border-radius: 50%;
+    }
+
+    /* Label stays in the accessible name — the button is never unlabelled */
+    .header-cta-text {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+    }
+
+    .header-cta i {
+        font-size: 1.15rem;
+    }
+
+    .map-bar-address {
+        align-items: flex-start;
+    }
+
+    .team-info,
+    .contact-box {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+    }
+
+    .appointment-form,
+    .appointment-shell {
+        padding: 1.25rem;
+    }
+
+    .footer-social a {
+        width: 46px;
+        height: 46px;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   MOBILE NAVIGATION DRAWER
+   -------------------------------------------------------------------------- */
+.nav-toggle {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    /* 44x44 minimum touch target */
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    background: transparent;
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius-md);
+    color: var(--clr-text-main);
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+/* Paired with the base rule directly above so the cascade order is obvious
+   and cannot be silently reversed by a later block. */
+@media (max-width: 768px) {
+    .nav-toggle {
+        display: inline-flex;
+    }
+}
+
+.nav-toggle:hover {
+    background-color: var(--clr-surface);
+}
+
+.nav-toggle .bi-x-lg {
+    display: none;
+}
+
+.nav-toggle[aria-expanded="true"] .bi-list {
+    display: none;
+}
+
+.nav-toggle[aria-expanded="true"] .bi-x-lg {
+    display: block;
+}
+
+.mobile-nav {
+    position: fixed;
+    inset: 0;
+    z-index: 1500;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--clr-background);
+    /* Respects notches / home indicator on iOS */
+    padding:
+        calc(1.25rem + env(safe-area-inset-top))
+        calc(clamp(1rem, 4vw, 2rem) + env(safe-area-inset-right))
+        calc(var(--space-lg) + env(safe-area-inset-bottom))
+        calc(clamp(1rem, 4vw, 2rem) + env(safe-area-inset-left));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    /* Hidden by default; [hidden] is honoured for assistive tech too */
+    transform: translateX(100%);
+    transition: transform 0.25s ease;
+}
+
+.mobile-nav[data-open="true"] {
+    transform: translateX(0);
+}
+
+.mobile-nav-header {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: var(--space-lg);
+}
+
+.mobile-nav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    margin-bottom: var(--space-lg);
+}
+
+.mobile-nav-links a {
+    display: block;
+    /* Comfortable 48px+ row, well clear of the 44px floor */
+    padding: 0.9rem 0.75rem;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    color: var(--clr-text-main);
+    border-radius: var(--radius-md);
+    transition: var(--transition);
+}
+
+.mobile-nav-links a:hover,
+.mobile-nav-links a:active {
+    background-color: var(--clr-surface);
+    color: var(--clr-accent-text);
+}
+
+.mobile-nav-links a[aria-current="page"] {
+    color: var(--clr-accent-text);
+    background-color: var(--clr-surface);
+}
+
+.mobile-nav-footer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+    margin-top: auto;
+    padding-top: var(--space-lg);
+    border-top: 1px solid var(--clr-border);
+}
+
+.mobile-nav-phone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 48px;
+    font-weight: 600;
+    color: var(--clr-text-main);
+}
+
+.mobile-nav-phone i {
+    color: var(--clr-accent-text);
+}
+
+/* Prevent the page behind the drawer from scrolling */
+body.nav-open {
+    overflow: hidden;
+}
+
+/* ==========================================================================
+   REDUCED MOTION
+   Respect the OS-level "reduce motion" setting: parallax and looping
+   background animations are a known trigger for motion sensitivity.
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .service-card:hover,
+    .team-card:hover {
+        transform: none;
+    }
+
+    /* The drawer must still be able to leave the screen when motion is reduced */
+    .mobile-nav {
+        transition: none;
+    }
+
+    .team-card:hover .team-img-wrap img,
+    .service-card:hover .service-cta i {
+        transform: none;
+    }
+}

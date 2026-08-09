@@ -1,0 +1,432 @@
+@{
+    ViewData["Title"] = "Ana Sayfa";
+}
+
+<!-- HERO SECTION -->
+<section class="luxury-hero">
+    <div class="hero-split-left">
+        <!-- Decorative Elements -->
+        <div class="hero-decor-blob-1"></div>
+        <div class="hero-decor-blob-2"></div>
+        
+        <div class="hero-content">
+            <span class="hero-kicker">PROFESYONEL DİŞ HEKİMLİĞİ / KUSURSUZ GÜLÜŞLER</span>
+            
+            
+            <h1 class="hero-title">
+                Gülüşünüzü Güzelleştiriyor,<br>
+                <span class="text-accent font-italic">Hayatınızı Değiştiriyoruz.</span>
+            </h1>
+            
+            <p class="hero-description">
+                Sadece diş sağlığınızı değil, özgüveninizi de yeniliyoruz.<br>
+                Uzman hekimlerimizle hayalinizdeki kusursuz estetiği keşfedin.
+            </p>
+            
+            <div class="hero-buttons">
+                <a href="#appointment" class="btn btn-accent-pill">
+                    RANDEVUNUZU OLUŞTURUN
+                    <i class="bi bi-arrow-right-short"></i>
+                </a>
+                <a href="#services" class="btn btn-gray-pill">
+                    TEDAVİLERİMİZ
+                    <i class="bi bi-arrow-right-short"></i>
+                </a>
+            </div>
+            
+        </div>
+    </div>
+    
+    <div class="hero-split-right">
+        <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=1200&q=80"
+             alt="Kliniğimizde tedavi sonrası gülümseyen hasta" class="hero-img"
+             width="1200" height="800" fetchpriority="high" decoding="async">
+    </div>
+    
+    <!-- Curved SVG Divider -->
+    <div class="hero-curve-divider">
+        <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+            <path d="M0,60 C480,120 960,120 1440,60 L1440,120 L0,120 Z" fill="#ffffff"></path>
+        </svg>
+    </div>
+</section>
+
+<!-- SERVICES SECTION -->
+<section id="services" class="services-section">
+    <div class="container">
+        <span class="services-kicker">TEDAVİLERİMİZ</span>
+        <h2 class="section-title">
+            Diş Sağlığı Tedavilerimiz
+        </h2>
+
+        <div class="services-grid">
+
+            <a href="#appointment" class="service-card">
+                <h3 class="service-title">Kanal Tedavisi</h3>
+                <p class="service-desc">İleri teknoloji endodontik cihazlar kullanılarak, enfekte olmuş veya hasar görmüş dişleriniz mikro cerrahi hassasiyetiyle kurtarılır.</p>
+                <span class="service-cta">Randevu Al <i class="bi bi-arrow-right-short" aria-hidden="true"></i></span>
+            </a>
+
+            <a href="#appointment" class="service-card">
+                <h3 class="service-title">Estetik Diş Hekimliği</h3>
+                <p class="service-desc">Yüz hatlarınıza özel dijital gülüş tasarımı, zirkonyum ve e-max restorasyonlar ile doğal ve kusursuz bir estetik inşa ediyoruz.</p>
+                <span class="service-cta">Randevu Al <i class="bi bi-arrow-right-short" aria-hidden="true"></i></span>
+            </a>
+
+            <a href="#appointment" class="service-card">
+                <h3 class="service-title">İmplant Tedavisi</h3>
+                <p class="service-desc">Çene kemiği ile tam uyumlu premium titanyum implantlar sayesinde eksik dişleriniz, doğal görünümü ve maksimum fonksiyonuyla yenilenir.</p>
+                <span class="service-cta">Randevu Al <i class="bi bi-arrow-right-short" aria-hidden="true"></i></span>
+            </a>
+
+            <a href="#appointment" class="service-card">
+                <h3 class="service-title">Ortodonti</h3>
+                <p class="service-desc">Şeffaf plak (Invisalign) teknolojisi ve modern braket sistemleriyle, estetik kaygı yaşamadan diş dizilimindeki bozukluklar kalıcı olarak düzeltilir.</p>
+                <span class="service-cta">Randevu Al <i class="bi bi-arrow-right-short" aria-hidden="true"></i></span>
+            </a>
+
+            <a href="#appointment" class="service-card">
+                <h3 class="service-title">Çocuk Diş Hekimliği</h3>
+                <p class="service-desc">Pedodonti uzmanlarımız tarafından, çocukların psikolojik gelişimleri gözetilerek koruyucu ve tedavi edici diş hekimliği uygulamaları sunulmaktadır.</p>
+                <span class="service-cta">Randevu Al <i class="bi bi-arrow-right-short" aria-hidden="true"></i></span>
+            </a>
+
+            <a href="#appointment" class="service-card">
+                <h3 class="service-title">Ağız ve Çene Cerrahisi</h3>
+                <p class="service-desc">Gömülü yirmi yaş diş çekimleri, kist operasyonları ve implant öncesi ileri kemik cerrahisi işlemleri uzman cerrahlarımızca gerçekleştirilir.</p>
+                <span class="service-cta">Randevu Al <i class="bi bi-arrow-right-short" aria-hidden="true"></i></span>
+            </a>
+        </div>
+        
+
+    </div>
+</section>
+
+<!-- ABOUT SECTION -->
+<section id="about" class="about-section-three-col">
+    <div class="container">
+        <!-- Centered header, consistent with the Services / Team / Contact sections -->
+        <div class="section-header-center">
+            <span class="section-kicker">HAKKIMIZDA</span>
+            <h2 class="section-title">Neden Bizi Tercih Etmelisiniz?</h2>
+            <p class="section-desc">
+                Modern diş hekimliğinin sunduğu en güncel teşhis ve tedavi protokolleriyle ağız sağlığınızı uluslararası standartlarda koruyoruz. Alanında uzman hekim kadromuz eşliğinde, size özel planlanmış, konforlu ve tamamen güvenilir bir klinik deneyimi sunuyoruz.
+            </p>
+        </div>
+
+        <div class="about-three-grid">
+            <!-- Left Column: Highlights and CTA -->
+            <div class="about-col-left">
+                <ul class="about-check-list">
+                    <li><i class="bi bi-check-circle-fill"></i> Akademik Uzman Kadro</li>
+                    <li><i class="bi bi-check-circle-fill"></i> İleri Dijital Teknoloji</li>
+                    <li><i class="bi bi-check-circle-fill"></i> Kişiye Özel Tedavi Planı</li>
+                    <li><i class="bi bi-check-circle-fill"></i> Hasta Odaklı Yaklaşım</li>
+                </ul>
+                <a href="#contact" class="btn-solid-blue">Daha Fazla Bilgi Edinin</a>
+            </div>
+
+            <!-- Middle Column: Image -->
+            <div class="about-col-mid">
+                <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?auto=format&fit=crop&w=600&q=80"
+                     alt="Klinik tedavi odamızdan bir görünüm" class="about-mid-img"
+                     width="600" height="700" loading="lazy" decoding="async">
+            </div>
+
+            <!-- Right Column: Features Card -->
+            <div class="about-col-right">
+                <div class="features-card-bg">
+                    <div class="feature-row">
+                        <div class="feature-icon"><i class="bi bi-stars"></i></div>
+                        <div class="feature-text-group">
+                            <h4>3D Dijital Gülüş Tasarımı</h4>
+                            <p>Tedavinize başlamadan önce, yüz hatlarınıza en uygun gülüşün dijital simülasyonunu görerek karar verirsiniz.</p>
+                        </div>
+                    </div>
+                    <div class="feature-row">
+                        <div class="feature-icon"><i class="bi bi-heart"></i></div>
+                        <div class="feature-text-group">
+                            <h4>Ağrısız Klinik Deneyimi</h4>
+                            <p>Gelişmiş anestezi yöntemleri ve hasta konforunu merkeze alan yaklaşımımızla dişçi korkusuna son veriyoruz.</p>
+                        </div>
+                    </div>
+                    <div class="feature-row">
+                        <div class="feature-icon"><i class="bi bi-shield-check"></i></div>
+                        <div class="feature-text-group">
+                            <h4>Üst Düzey Sterilizasyon</h4>
+                            <p>Akıllı sterilizasyon cihazlarımızla, sağlığınız için uluslararası standartların ötesinde kusursuz bir hijyen sağlıyoruz.</p>
+                        </div>
+                    </div>
+                    <div class="feature-row">
+                        <div class="feature-icon"><i class="bi bi-clock-history"></i></div>
+                        <div class="feature-text-group">
+                            <h4>Uzun Vadeli Takip Garantisi</h4>
+                            <p>Uyguladığımız implant ve estetik restorasyonları kayıt altına alıyor, düzenli kontrollerle uzun yıllar arkasında duruyoruz.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TEAM SECTION -->
+<section id="team" class="team-section">
+    <div class="container">
+        <span class="team-kicker">EKİBİMİZ</span>
+        <h2 class="section-title">
+            Alanında Uzman Hekim Kadromuz
+        </h2>
+
+
+        <div class="team-grid">
+
+            <div class="team-card">
+                <div class="team-img-wrap">
+                    <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Dr. Elif Yıldız" width="400" height="500" loading="lazy">
+                    <span class="team-badge"><i class="bi bi-patch-check-fill"></i> Uzman Hekim</span>
+                </div>
+                <div class="team-info">
+                    <h3 class="team-name">Dr. Elif Yıldız</h3>
+                    <span class="team-role">Estetik Diş Hekimliği</span>
+                    <p class="team-bio">Dijital gülüş tasarımı ve estetik restorasyonda 10+ yıllık klinik deneyim.</p>
+                </div>
+            </div>
+
+            <div class="team-card">
+                <div class="team-img-wrap">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Dr. Kerem Aydın" width="400" height="500" loading="lazy">
+                    <span class="team-badge"><i class="bi bi-patch-check-fill"></i> Uzman Hekim</span>
+                </div>
+                <div class="team-info">
+                    <h3 class="team-name">Dr. Kerem Aydın</h3>
+                    <span class="team-role">İmplantoloji Uzmanı</span>
+                    <p class="team-bio">Premium titanyum implant sistemlerinde uzmanlaşmış akademik kadro üyesi.</p>
+                </div>
+            </div>
+
+            <div class="team-card">
+                <div class="team-img-wrap">
+                    <img src="https://randomuser.me/api/portraits/women/65.jpg" alt="Dr. Selin Kaya" width="400" height="500" loading="lazy">
+                    <span class="team-badge"><i class="bi bi-patch-check-fill"></i> Uzman Hekim</span>
+                </div>
+                <div class="team-info">
+                    <h3 class="team-name">Dr. Selin Kaya</h3>
+                    <span class="team-role">Ortodonti Uzmanı</span>
+                    <p class="team-bio">Şeffaf plak ve modern braket sistemleriyle kişiye özel tedavi planlaması.</p>
+                </div>
+            </div>
+
+            <div class="team-card">
+                <div class="team-img-wrap">
+                    <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="Dr. Mert Demir" width="400" height="500" loading="lazy">
+                    <span class="team-badge"><i class="bi bi-patch-check-fill"></i> Uzman Hekim</span>
+                </div>
+                <div class="team-info">
+                    <h3 class="team-name">Dr. Mert Demir</h3>
+                    <span class="team-role">Ağız ve Çene Cerrahisi</span>
+                    <p class="team-bio">İleri kemik cerrahisi ve gömülü diş operasyonlarında geniş vaka tecrübesi.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- APPOINTMENT SECTION -->
+<section id="appointment" class="appointment-section">
+    <div class="container">
+        <div class="appointment-shell">
+            <div class="appointment-intro">
+                <span class="section-kicker">RANDEVU</span>
+                <h2>Ücretsiz Ön Görüşme<br>Randevunuzu Oluşturun</h2>
+                <p>
+                    Formu doldurun, ekibimiz aynı gün içinde sizi arayarak size en uygun
+                    tarih ve hekim için yardımcı olsun.
+                </p>
+                <ul class="appointment-assurances">
+                    <li><i class="bi bi-clock-history" aria-hidden="true"></i> Aynı gün içinde geri dönüş</li>
+                    <li><i class="bi bi-cash-coin" aria-hidden="true"></i> Ön görüşme ücretsiz</li>
+                    <li><i class="bi bi-lock" aria-hidden="true"></i> Bilgileriniz KVKK gereğince gizli tutulur</li>
+                </ul>
+            </div>
+
+            <form class="appointment-form" method="post" asp-controller="Home" asp-action="Appointment">
+                @if (TempData["AppointmentSuccess"] != null)
+                {
+                    <p class="form-alert form-alert-success" role="status">
+                        <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+                        @TempData["AppointmentSuccess"]
+                    </p>
+                }
+                @if (TempData["AppointmentError"] != null)
+                {
+                    <p class="form-alert form-alert-error" role="alert">
+                        <i class="bi bi-exclamation-triangle-fill" aria-hidden="true"></i>
+                        @TempData["AppointmentError"]
+                    </p>
+                }
+
+                <div class="form-row">
+                    <label for="FullName">Adınız Soyadınız <span class="required-mark" aria-hidden="true">*</span></label>
+                    <input type="text" id="FullName" name="FullName" class="form-field"
+                           autocomplete="name" placeholder="Örn: Ahmet Yılmaz" required>
+                </div>
+
+                <div class="form-row">
+                    <label for="Phone">Telefon Numaranız <span class="required-mark" aria-hidden="true">*</span></label>
+                    <input type="tel" id="Phone" name="Phone" class="form-field"
+                           autocomplete="tel" inputmode="tel" placeholder="05XX XXX XX XX"
+                           aria-describedby="phoneHint" required minlength="15" maxlength="15"
+                           oninvalid="this.setCustomValidity('Lütfen telefon numaranız kısmını doldurunuz')"
+                           oninput="this.setCustomValidity('')">
+                    <span class="form-hint" id="phoneHint">Sizi bu numaradan arayacağız.</span>
+                </div>
+
+                <div class="form-row">
+                    <label for="Treatment">İlgilendiğiniz Tedavi</label>
+                    <div class="select-wrapper">
+                        <select id="Treatment" name="Treatment" class="form-field">
+                            <option value="Genel Muayene / Emin Değilim">Genel muayene / Emin değilim</option>
+                            <option value="İmplant Tedavisi">İmplant Tedavisi</option>
+                            <option value="Gülüş Tasarımı">Gülüş Tasarımı</option>
+                            <option value="Ortodonti">Ortodonti</option>
+                            <option value="Diş Beyazlatma">Diş Beyazlatma</option>
+                            <option value="Kanal Tedavisi">Kanal Tedavisi</option>
+                            <option value="Dolgu">Dolgu</option>
+                            <option value="Diş Çekimi">Diş Çekimi</option>
+                            <option value="Ağız ve Çene Cerrahisi">Ağız ve Çene Cerrahisi</option>
+                            <option value="Çocuk Diş Hekimliği">Çocuk Diş Hekimliği</option>
+                        </select>
+                        <i class="bi bi-chevron-down select-chevron" aria-hidden="true"></i>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <label for="Message">Eklemek istedikleriniz</label>
+                    <textarea id="Message" name="Message" class="form-field" rows="3"
+                              placeholder="Belirtmek istediğiniz özel bir durum var mı?"></textarea>
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    Randevu Talebi Gönder
+                    <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                </button>
+
+                <p class="form-privacy">
+                    Formu göndererek yalnızca randevunuz için sizinle iletişime geçilmesini onaylarsınız.
+                </p>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section id="contact" class="contact-section-standalone">
+    <div class="container">
+        <div class="section-header-center">
+            <span class="section-kicker">İLETİŞİM</span>
+            <h2 class="section-title">Bize Ulaşın</h2>
+            <p class="section-desc">Sağlıklı ve estetik bir gülüşe adım atmak için aşağıdaki bilgilerden kliniğimize ulaşabilirsiniz.</p>
+        </div>
+        
+        <div class="contact-grid">
+            <div class="contact-box">
+                <div class="contact-icon"><i class="bi bi-geo-alt"></i></div>
+                <h4>Adres</h4>
+                <p>Valikonağı Caddesi, No: 123 Nişantaşı<br>Şişli / İstanbul</p>
+            </div>
+            
+            <div class="contact-box">
+                <div class="contact-icon"><i class="bi bi-telephone"></i></div>
+                <h4>Telefon</h4>
+                <p><a href="tel:+902125550000">+90 212 555 00 00</a></p>
+            </div>
+            
+            <div class="contact-box">
+                <div class="contact-icon"><i class="bi bi-envelope"></i></div>
+                <h4>E-Posta</h4>
+                <p><a href="mailto:info@crmdental.com">info@crmdental.com</a></p>
+            </div>
+            
+            <div class="contact-box">
+                <div class="contact-icon"><i class="bi bi-clock"></i></div>
+                <h4>Çalışma Saatleri</h4>
+                <p>Pzt - Cmt: 09:00 - 19:00<br>Pazar: Kapalı</p>
+            </div>
+        </div>
+
+        <!-- KONUM / HARİTA -->
+        <div class="map-card">
+            <div class="map-bar">
+                <div class="map-bar-address">
+                    <i class="bi bi-geo-alt-fill" aria-hidden="true"></i>
+                    <div>
+                        <h4>Kliniğimizin Konumu</h4>
+                        <p>Valikonağı Caddesi No: 123, Nişantaşı — Şişli / İstanbul</p>
+                    </div>
+                </div>
+                <a class="btn-directions"
+                   href="https://www.google.com/maps/dir/?api=1&destination=Valikona%C4%9F%C4%B1%20Caddesi%20No%3A123%20Ni%C5%9Fanta%C5%9F%C4%B1%2C%20%C5%9Ei%C5%9Fli/%C4%B0stanbul"
+                   target="_blank" rel="noopener noreferrer">
+                    <i class="bi bi-signpost-split" aria-hidden="true"></i>
+                    Yol Tarifi Al
+                    <span class="visually-hidden">(yeni sekmede açılır)</span>
+                </a>
+            </div>
+
+            <div class="map-frame">
+                <iframe
+                    src="https://www.google.com/maps?q=Valikona%C4%9F%C4%B1%20Caddesi%20No%3A123%20Ni%C5%9Fanta%C5%9F%C4%B1%2C%20%C5%9Ei%C5%9Fli/%C4%B0stanbul&output=embed"
+                    title="CRMDental kliniğinin Google Haritalar üzerindeki konumu"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const phoneInputs = document.querySelectorAll('input[type="tel"][name="Phone"]');
+            phoneInputs.forEach(function (phoneInput) {
+                // Ensure placeholder helps users
+                phoneInput.setAttribute('placeholder', '(5XX) XXX XX XX');
+                
+                phoneInput.addEventListener('input', function (e) {
+                    // Remove all non-digits
+                    let input = e.target.value.replace(/\D/g, '');
+                    
+                    // Automatically strip the leading 0 if the user types it
+                    if (input.length > 0 && input[0] === '0') {
+                        input = input.substring(1);
+                    }
+
+                    // Truncate to maximum 10 digits (e.g., 5554443322)
+                    input = input.substring(0, 10);
+                    
+                    // Format as: (5XX) XXX XX XX
+                    let formatted = '';
+                    if (input.length > 0) {
+                        formatted += '(' + input.substring(0, 3);
+                    }
+                    if (input.length >= 4) {
+                        formatted += ') ' + input.substring(3, 6);
+                    }
+                    if (input.length >= 7) {
+                        formatted += ' ' + input.substring(6, 8);
+                    }
+                    if (input.length >= 9) {
+                        formatted += ' ' + input.substring(8, 10);
+                    }
+                    
+                    e.target.value = formatted;
+                });
+            });
+        });
+    </script>
+}
+
+

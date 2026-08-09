@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Admin Paneli</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/lib/bootstrap-icons/font/bootstrap-icons.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+    <style>
+        :root {
+            --admin-header-height: 64px;
+        }
+        body {
+            background-color: var(--clr-surface);
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        .admin-topbar {
+            height: var(--admin-header-height);
+            background-color: white;
+            border-bottom: 1px solid var(--clr-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        .admin-topbar-left {
+            display: flex;
+            align-items: center;
+            gap: 2.5rem;
+        }
+        .admin-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--clr-text-main);
+            font-weight: 700;
+            font-size: 1.25rem;
+            text-decoration: none;
+        }
+        .admin-brand i {
+            color: var(--clr-accent);
+            font-size: 1.6rem;
+        }
+        .admin-nav {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .admin-nav-link {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.5rem 1.2rem;
+            color: var(--clr-text-muted);
+            font-weight: 500;
+            border-radius: var(--radius-md);
+            transition: all 0.2s ease;
+            text-decoration: none;
+        }
+        .admin-nav-link:hover, .admin-nav-link.active {
+            background-color: var(--clr-secondary);
+            color: var(--clr-accent-text);
+        }
+        .admin-topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        .admin-user-info {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            color: var(--clr-text-main);
+            font-weight: 500;
+        }
+        .admin-avatar {
+            width: 36px;
+            height: 36px;
+            background-color: var(--clr-secondary);
+            color: var(--clr-accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        .admin-logout-btn {
+            background-color: #dc2626;
+            border: 1px solid #dc2626;
+            color: white;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.4rem 1rem;
+            border-radius: var(--radius-full);
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 1px 2px rgba(220, 38, 38, 0.1);
+        }
+        .admin-logout-btn:hover {
+            background-color: #b91c1c;
+            border-color: #b91c1c;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(220, 38, 38, 0.3);
+        }
+        .admin-logout-btn:active {
+            transform: translateY(0);
+            box-shadow: 0 1px 2px rgba(220, 38, 38, 0.1);
+        }
+        .admin-main {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .admin-content {
+            padding: 2.5rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        /* ------------------------------------------------------------------
+           RESPONSIVE TOPBAR
+           The bar was a single non-wrapping flex row, so brand + nav + user +
+           logout forced ~773px of min-content width and every admin page
+           scrolled sideways on a phone. Below 900px it becomes two rows, with
+           the nav on its own scrollable line.
+           ------------------------------------------------------------------ */
+        @@media (max-width: 900px) {
+            .admin-topbar {
+                height: auto;
+                flex-wrap: wrap;
+                gap: 0.5rem;
+                padding: 0.75rem 1rem;
+            }
+
+            /* The nav lives inside .admin-topbar-left, so that is the element
+               that has to wrap — wrapping the topbar alone leaves the nav
+               glued to the brand and still overflowing. */
+            .admin-topbar-left {
+                order: 1;
+                flex: 1 1 auto;
+                flex-wrap: wrap;
+                gap: 0.6rem 1rem;
+                min-width: 0;
+            }
+
+            .admin-topbar-right {
+                order: 2;
+                gap: 0.75rem;
+                margin-left: auto;
+            }
+
+            .admin-nav {
+                flex: 1 0 100%;
+                min-width: 0;
+                overflow-x: auto;
+                /* Lets the row scroll instead of stretching the bar. */
+                scrollbar-width: none;
+            }
+
+            .admin-nav::-webkit-scrollbar { display: none; }
+
+            .admin-nav-link {
+                padding: 0.5rem 0.9rem;
+                white-space: nowrap;
+            }
+        }
+
+        @@media (max-width: 560px) {
+            /* The signed-in address is the first thing to go — the avatar still
+               shows who is logged in, and it is one tap to the logout button. */
+            .admin-user-info span { display: none; }
+
+            .admin-brand { font-size: 1.05rem; }
+            .admin-brand i { font-size: 1.35rem; }
+            .admin-content { padding: 1.5rem 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <header class="admin-topbar">
+        <div class="admin-topbar-left">
+            <a href="/Admin/Dashboard/Index" class="admin-brand">
+                <i class="bi bi-shield-plus"></i>
+                CRM Dental
+            </a>
+            @{
+                // The active link was hardcoded to Dashboard, so every admin page
+                // highlighted the wrong tab. Derive it from the current route.
+                var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+                var isDashboard = string.Equals(currentController, "Dashboard", StringComparison.OrdinalIgnoreCase);
+                var isRequests = string.Equals(currentController, "AppointmentRequests", StringComparison.OrdinalIgnoreCase);
+            }
+            <nav class="admin-nav">
+                <a href="/Admin/Dashboard/Index" class="admin-nav-link @(isDashboard ? "active" : "")" aria-current="@(isDashboard ? "page" : null)">
+                    <i class="bi bi-speedometer2"></i>
+                    Dashboard
+                </a>
+                <a href="/Admin/AppointmentRequests" class="admin-nav-link @(isRequests ? "active" : "")" aria-current="@(isRequests ? "page" : null)">
+                    <i class="bi bi-envelope-paper"></i>
+                    Randevu Talepleri
+                </a>
+            </nav>
+        </div>
+        <div class="admin-topbar-right">
+            <div class="admin-user-info">
+                <div class="admin-avatar">
+                    <i class="bi bi-person"></i>
+                </div>
+                <span>@User.Identity?.Name</span>
+            </div>
+            <form asp-area="Admin" asp-controller="Auth" asp-action="Logout" method="post" style="margin:0;">
+                <button type="submit" class="admin-logout-btn">
+                    Çıkış <i class="bi bi-box-arrow-right"></i>
+                </button>
+            </form>
+        </div>
+    </header>
+
+    <div class="admin-main">
+        <main class="admin-content">
+            @RenderBody()
+        </main>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

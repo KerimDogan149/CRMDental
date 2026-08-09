@@ -1,0 +1,174 @@
+@model CRMDental.Web.Models.AppointmentRequest
+@using System.Globalization
+@{
+    ViewData["Title"] = "Randevu Talep Detayı";
+    var hasTreatment = !string.IsNullOrWhiteSpace(Model.Treatment);
+    var hasMessage = !string.IsNullOrWhiteSpace(Model.Message);
+
+    // The app sets no default culture, so CurrentCulture follows the host OS and
+    // "MMMM" would render English month names on a non-Turkish server.
+    var tr = new CultureInfo("tr-TR");
+    var createdIso = Model.CreatedAt.ToString("s", CultureInfo.InvariantCulture);
+    var createdLong = Model.CreatedAt.ToString("dd MMMM yyyy, HH:mm", tr);
+}
+
+<div class="adm-page-head">
+    <div>
+        <h1 class="adm-title">
+            @Model.FullName
+            @if (Model.IsCalled)
+            {
+                <span id="headerCallBadge" class="adm-badge adm-badge--ok">
+                    <i class="bi bi-telephone-fill" aria-hidden="true"></i> Arandı
+                </span>
+            }
+            else
+            {
+                <span id="headerCallBadge" class="adm-badge adm-badge--wait">
+                    <i class="bi bi-clock" aria-hidden="true"></i> Aranmayı bekliyor
+                </span>
+            }
+        </h1>
+        <p class="adm-subtitle">
+            <time datetime="@createdIso">@createdLong</time> tarihinde gönderildi
+        </p>
+    </div>
+</div>
+
+<div class="adm-detail">
+    <!-- MAIN -->
+    <div class="adm-card adm-card-pad">
+        <section class="adm-section">
+            <h2 class="adm-section-title">
+                <i class="bi bi-person-lines-fill" aria-hidden="true"></i> İletişim Bilgileri
+            </h2>
+
+            <dl class="adm-fields">
+                <div class="adm-field">
+                    <dt>Ad Soyad</dt>
+                    <dd>@Model.FullName</dd>
+                </div>
+
+                <div class="adm-field">
+                    <dt>Telefon Numarası</dt>
+                    <dd>
+                        <a href="tel:@Model.Phone" class="adm-phone-link">
+                            <i class="bi bi-telephone" aria-hidden="true"></i> @Model.Phone
+                        </a>
+                    </dd>
+                </div>
+            </dl>
+        </section>
+
+        <section class="adm-section">
+            <h2 class="adm-section-title">
+                <i class="bi bi-clipboard2-pulse" aria-hidden="true"></i> Talep Detayları
+            </h2>
+
+            <dl class="adm-fields">
+                <div class="adm-field @(hasTreatment ? "" : "adm-field--empty")">
+                    <dt>İlgilendiği Tedavi</dt>
+                    <dd>
+                        @if (hasTreatment)
+                        {
+                            <span class="adm-chip">@Model.Treatment</span>
+                        }
+                        else
+                        {
+                            <text>Belirtilmemiş</text>
+                        }
+                    </dd>
+                </div>
+            </dl>
+        </section>
+
+        <section class="adm-section">
+            <h2 class="adm-section-title">
+                <i class="bi bi-chat-left-text" aria-hidden="true"></i> Ziyaretçi Mesajı
+            </h2>
+
+            @if (hasMessage)
+            {
+                <div class="adm-message">@Model.Message</div>
+            }
+            else
+            {
+                <p class="adm-empty-note">Mesaj bırakılmamış.</p>
+            }
+        </section>
+    </div>
+
+    <!-- SIDEBAR -->
+    <aside class="adm-side">
+        <div class="adm-card adm-card-pad">
+            <h2 class="adm-section-title">
+                <i class="bi bi-lightning-charge" aria-hidden="true"></i> Hızlı İşlemler
+            </h2>
+
+            <div class="adm-side-stack">
+                <a href="/Admin/AppointmentRequests" class="adm-btn adm-btn--primary">
+                    <i class="bi bi-list-ul" aria-hidden="true"></i> Tüm Talepler
+                </a>
+
+                <div class="adm-switch-row">
+                    <span class="adm-switch-caption" id="callSwitchLabel">Arama durumu</span>
+                    <!-- Named by the caption above rather than by its own inner
+                         text: the inner text is the state, which aria-checked
+                         already conveys, and a name that changes on toggle makes
+                         the control unaddressable by voice control. -->
+                    <button type="button"
+                            class="adm-switch"
+                            role="switch"
+                            data-id="@Model.Id"
+                            aria-labelledby="callSwitchLabel"
+                            aria-checked="@Model.IsCalled.ToString().ToLowerInvariant()">
+                        <span class="adm-switch-label">
+                            <i class="bi @(Model.IsCalled ? "bi-telephone-fill" : "bi-clock")" aria-hidden="true"></i>
+                            <span class="adm-switch-text">@(Model.IsCalled ? "Arandı" : "Bekliyor")</span>
+                        </span>
+                        <span class="adm-switch-track" aria-hidden="true">
+                            <span class="adm-switch-thumb"></span>
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="adm-card adm-card-pad">
+            <h2 class="adm-section-title">
+                <i class="bi bi-exclamation-octagon" aria-hidden="true"></i> Tehlikeli Bölge
+            </h2>
+
+            <div class="adm-danger-zone">
+                <p>Bu talep kalıcı olarak silinir ve geri alınamaz.</p>
+                <button type="button" class="adm-btn adm-btn--danger" id="deleteOpen">
+                    <i class="bi bi-trash" aria-hidden="true"></i> Talebi Sil
+                </button>
+            </div>
+
+            <form asp-action="Delete" asp-route-id="@Model.Id" method="post" id="deleteForm" hidden></form>
+        </div>
+    </aside>
+</div>
+
+<dialog class="adm-dialog" id="deleteDialog" aria-labelledby="deleteDialogTitle">
+    <div class="adm-dialog-body">
+        <h2 id="deleteDialogTitle">Talebi silmek istediğinize emin misiniz?</h2>
+        <p><strong>@Model.FullName</strong> adlı ziyaretçinin randevu talebi kalıcı olarak silinecek. Bu işlem geri alınamaz.</p>
+    </div>
+    <div class="adm-dialog-actions">
+        <button type="button" class="adm-btn" id="deleteCancel">Vazgeç</button>
+        <button type="submit" form="deleteForm" class="adm-btn adm-btn--danger">
+            <i class="bi bi-trash" aria-hidden="true"></i> Evet, sil
+        </button>
+    </div>
+</dialog>
+
+<div class="adm-toast-region" id="toastRegion" aria-live="polite" aria-atomic="false"></div>
+
+@section Scripts {
+    <script src="~/js/admin-requests.js" asp-append-version="true"></script>
+    <script>
+        AdminRequests.initDetails();
+    </script>
+}
