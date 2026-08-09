@@ -1,0 +1,39 @@
+@model CRMDental.Web.Models.Doctor
+@{
+    ViewData["Title"] = "Yeni Hekim Ekle";
+}
+
+<div style="max-width: 600px; margin: 0 auto;">
+    <div class="adm-page-head" style="align-items: flex-start;">
+        <div>
+            <h1 class="adm-title">Yeni Hekim Ekle</h1>
+        </div>
+    </div>
+
+<div class="adm-card adm-card-pad adm-form-card">
+    @*
+        The Create action returns View() with no model, so Model is null on first
+        load and the IsActive checkbox rendered unchecked despite the model
+        defaulting to true. Falling back to a fresh Doctor restores that default.
+        On a validation redisplay Model is the posted object, so the user's own
+        choice is still what gets shown.
+    *@
+    <form asp-action="Create" method="post">
+        <partial name="_DoctorFields" model="Model ?? new CRMDental.Web.Models.Doctor()" />
+
+        <div class="adm-form-actions">
+            <a asp-action="Index" class="adm-btn">Vazgeç</a>
+            <button type="submit" class="adm-btn adm-btn--primary">
+                <i class="bi bi-check2-circle" aria-hidden="true"></i> Hekimi Kaydet
+            </button>
+        </div>
+        </form>
+    </div>
+</div>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/admin-doctors.js" asp-append-version="true"></script>
+    <script>
+        AdminDoctors.initForm();
+    </script>
+}

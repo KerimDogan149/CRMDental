@@ -13,4 +13,5 @@ public class ApplicationDbContext : IdentityDbContext<IdentityUser>
     }
 
     public DbSet<AppointmentRequest> AppointmentRequests { get; set; } = default!;
+    public DbSet<Doctor> Doctors { get; set; } = default!;
 }

@@ -1,0 +1,40 @@
+@model CRMDental.Web.Models.Doctor
+@using System.Globalization
+@{
+    ViewData["Title"] = "Hekim Düzenle";
+    var tr = new CultureInfo("tr-TR");
+}
+
+<div style="display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: calc(100vh - 250px);">
+    <div style="width: 100%; max-width: 600px;">
+    <div class="adm-page-head">
+        <div>
+            <h1 class="adm-title">Hekim Düzenleme</h1>
+        </div>
+    </div>
+
+    <div class="adm-card adm-card-pad adm-form-card">
+        <form asp-action="Edit" method="post">
+            <input type="hidden" asp-for="Id" />
+            <input type="hidden" asp-for="CreatedAt" />
+
+        <partial name="_DoctorFields" model="Model" />
+
+        <div class="adm-form-actions">
+            <a asp-action="Index" class="adm-btn">Vazgeç</a>
+            <button type="submit" class="adm-btn adm-btn--primary">
+                <i class="bi bi-save" aria-hidden="true"></i> Değişiklikleri Kaydet
+            </button>
+        </div>
+        </form>
+    </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/admin-doctors.js" asp-append-version="true"></script>
+    <script>
+        AdminDoctors.initForm();
+    </script>
+}

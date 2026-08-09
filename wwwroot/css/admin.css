@@ -16,10 +16,14 @@
 
     /* Status palette. Every pair below is >= 4.5:1, checked against its own
        background — badges are small text, so they get no contrast leeway. */
-    --adm-new-bg: #cffafe; /* Cyan 100 */
-    --adm-new-fg: #0e7490; /* Cyan 700 */
-    --adm-read-bg: #e2e8f0; /* Slate 200 */
-    --adm-read-fg: #334155; /* Slate 700 */
+    --adm-new-bg: #cffafe;
+    /* Cyan 100 */
+    --adm-new-fg: #0e7490;
+    /* Cyan 700 */
+    --adm-read-bg: #e2e8f0;
+    /* Slate 200 */
+    --adm-read-fg: #334155;
+    /* Slate 700 */
     --adm-ok-bg: #dcfce7;
     --adm-ok-fg: #166534;
     /* "Bekliyor" is a pending state, not a failure, so it reads amber. Red is
@@ -57,7 +61,7 @@
     border: 1px solid var(--clr-border);
     border-radius: 999px;
     transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
     text-decoration: none;
 }
 
@@ -66,11 +70,16 @@
     background: var(--clr-accent-text);
     border-color: var(--clr-accent-text);
     transform: translateY(-1px);
-    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1), 0 2px 4px -1px rgba(0,0,0,0.06);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
 }
 
-.adm-back i { transition: transform 0.2s ease; }
-.adm-back:hover i { transform: translateX(-3px); }
+.adm-back i {
+    transition: transform 0.2s ease;
+}
+
+.adm-back:hover i {
+    transform: translateX(-3px);
+}
 
 .adm-title {
     display: flex;
@@ -127,9 +136,20 @@
     color: var(--clr-accent-text);
 }
 
-.adm-stat--new .adm-stat-icon { background: var(--adm-new-bg); color: var(--adm-new-fg); }
-.adm-stat--ok .adm-stat-icon { background: var(--adm-ok-bg); color: var(--adm-ok-fg); }
-.adm-stat--wait .adm-stat-icon { background: var(--adm-wait-bg); color: var(--adm-wait-fg); }
+.adm-stat--new .adm-stat-icon {
+    background: var(--adm-new-bg);
+    color: var(--adm-new-fg);
+}
+
+.adm-stat--ok .adm-stat-icon {
+    background: var(--adm-ok-bg);
+    color: var(--adm-ok-fg);
+}
+
+.adm-stat--wait .adm-stat-icon {
+    background: var(--adm-wait-bg);
+    color: var(--adm-wait-fg);
+}
 
 .adm-stat-value {
     font-size: 1.35rem;
@@ -156,7 +176,9 @@
     overflow: hidden;
 }
 
-.adm-card-pad { padding: 1.5rem; }
+.adm-card-pad {
+    padding: 1.5rem;
+}
 
 .adm-toolbar {
     display: flex;
@@ -197,7 +219,8 @@
     border: 1px solid var(--clr-border);
     border-radius: var(--radius-md);
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    appearance: none; /* Hide default dropdown arrow so it looks cleaner with the icon */
+    appearance: none;
+    /* Hide default dropdown arrow so it looks cleaner with the icon */
 }
 
 .adm-search input:focus,
@@ -305,9 +328,13 @@
     background-color: #f6fafb;
 }
 
-.adm-table tbody tr:last-child td { border-bottom: none; }
+.adm-table tbody tr:last-child td {
+    border-bottom: none;
+}
 
-.adm-cell-muted { color: var(--clr-text-muted); }
+.adm-cell-muted {
+    color: var(--clr-text-muted);
+}
 
 .adm-cell-center {
     text-align: center;
@@ -327,8 +354,15 @@
 
 /* Unread rows: an accent rail plus a dot on the name, so the state survives
    greyscale and colour-blindness — background tint alone would not. */
-.adm-row--unread { background-color: #ecfeff; /* Cyan 50 */ }
-.adm-row--unread:hover { background-color: #cffafe; /* Cyan 100 */ }
+.adm-row--unread {
+    background-color: #ecfeff;
+    /* Cyan 50 */
+}
+
+.adm-row--unread:hover {
+    background-color: #cffafe;
+    /* Cyan 100 */
+}
 
 .adm-name {
     display: inline-flex;
@@ -337,7 +371,9 @@
     font-weight: 500;
 }
 
-.adm-row--unread .adm-name { font-weight: 700; }
+.adm-row--unread .adm-name {
+    font-weight: 700;
+}
 
 .adm-dot {
     flex: 0 0 auto;
@@ -372,12 +408,29 @@
     border-radius: var(--radius-full);
 }
 
-.adm-badge i { font-size: 0.8rem; }
+.adm-badge i {
+    font-size: 0.8rem;
+}
 
-.adm-badge--new { background: var(--adm-new-bg); color: var(--adm-new-fg); }
-.adm-badge--read { background: var(--adm-read-bg); color: var(--adm-read-fg); }
-.adm-badge--ok { background: var(--adm-ok-bg); color: var(--adm-ok-fg); }
-.adm-badge--wait { background: var(--adm-wait-bg); color: var(--adm-wait-fg); }
+.adm-badge--new {
+    background: var(--adm-new-bg);
+    color: var(--adm-new-fg);
+}
+
+.adm-badge--read {
+    background: var(--adm-read-bg);
+    color: var(--adm-read-fg);
+}
+
+.adm-badge--ok {
+    background: var(--adm-ok-bg);
+    color: var(--adm-ok-fg);
+}
+
+.adm-badge--wait {
+    background: var(--adm-wait-bg);
+    color: var(--adm-wait-fg);
+}
 
 /* --------------------------------------------------------------------------
    BUTTONS
@@ -432,6 +485,21 @@
     border-color: #dc2626;
 }
 
+.adm-btn--warning {
+    color: #fff;
+    background: #f59e0b;
+    /* Amber 500 */
+    border-color: #f59e0b;
+    box-shadow: 0 4px 10px -6px rgba(245, 158, 11, 0.7);
+}
+
+.adm-btn--warning:hover {
+    color: #fff;
+    background: #d97706;
+    /* Amber 600 */
+    border-color: #d97706;
+}
+
 /* Icon-only variant. Always pair with aria-label — the glyph is not a name. */
 .adm-icon-btn {
     display: inline-grid;
@@ -471,6 +539,7 @@
     background: var(--adm-ok-bg);
     border-color: #bbf7d0;
 }
+
 .adm-icon-btn[aria-pressed="true"]:hover {
     background: #bbf7d0;
     border-color: #86efac;
@@ -479,8 +548,10 @@
 .adm-icon-btn[aria-pressed="false"] {
     color: var(--adm-wait-fg);
     background: var(--adm-wait-bg);
-    border-color: #fde68a; /* Amber 200 */
+    border-color: #fde68a;
+    /* Amber 200 */
 }
+
 .adm-icon-btn[aria-pressed="false"]:hover {
     background: #fde68a;
     border-color: #fcd34d;
@@ -555,7 +626,9 @@
     transition: background-color 0.25s ease;
 }
 
-.adm-switch[aria-checked="true"] .adm-switch-track { background: #16a34a; }
+.adm-switch[aria-checked="true"] .adm-switch-track {
+    background: #16a34a;
+}
 
 .adm-switch-thumb {
     position: absolute;
@@ -569,9 +642,14 @@
     transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.adm-switch[aria-checked="true"] .adm-switch-thumb { transform: translateX(18px); }
+.adm-switch[aria-checked="true"] .adm-switch-thumb {
+    transform: translateX(18px);
+}
 
-.adm-switch[aria-busy="true"] { pointer-events: none; opacity: 0.65; }
+.adm-switch[aria-busy="true"] {
+    pointer-events: none;
+    opacity: 0.65;
+}
 
 /* --------------------------------------------------------------------------
    DETAIL LAYOUT
@@ -583,7 +661,7 @@
     gap: var(--adm-gap);
 }
 
-.adm-section + .adm-section {
+.adm-section+.adm-section {
     margin-top: 1.5rem;
     padding-top: 1.5rem;
     border-top: 1px solid var(--clr-border);
@@ -637,7 +715,9 @@
     font-weight: 600;
 }
 
-.adm-phone-link:hover { text-decoration: underline; }
+.adm-phone-link:hover {
+    text-decoration: underline;
+}
 
 .adm-chip {
     display: inline-block;
@@ -676,7 +756,9 @@
     gap: 0.6rem;
 }
 
-.adm-side-stack .adm-btn { width: 100%; }
+.adm-side-stack .adm-btn {
+    width: 100%;
+}
 
 .adm-danger-zone {
     padding: 1rem 1.15rem;
@@ -739,7 +821,10 @@
     border: 1px solid #bbf7d0;
 }
 
-.adm-alert i { margin-top: 1px; font-size: 1.05rem; }
+.adm-alert i {
+    margin-top: 1px;
+    font-size: 1.05rem;
+}
 
 .adm-toast-region {
     position: fixed;
@@ -768,11 +853,20 @@
     animation: adm-toast-in 0.25s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-.adm-toast--error { background: #7f1d1d; }
+.adm-toast--error {
+    background: #7f1d1d;
+}
 
 @keyframes adm-toast-in {
-    from { opacity: 0; transform: translateY(8px); }
-    to { opacity: 1; transform: none; }
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
 }
 
 /* --------------------------------------------------------------------------
@@ -793,7 +887,9 @@
     background: rgba(15, 33, 45, 0.45);
 }
 
-.adm-dialog-body { padding: 1.5rem 1.5rem 1rem; }
+.adm-dialog-body {
+    padding: 1.5rem 1.5rem 1rem;
+}
 
 .adm-dialog h2 {
     margin-bottom: 0.5rem;
@@ -816,9 +912,268 @@
 }
 
 /* --------------------------------------------------------------------------
+   AVATAR
+   -------------------------------------------------------------------------- */
+.adm-avatar {
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 38px;
+    height: 38px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: var(--clr-accent-text);
+    background: var(--clr-secondary);
+    border-radius: 50%;
+}
+
+.adm-person {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.adm-person-name {
+    font-weight: 600;
+    color: var(--clr-text-main);
+}
+
+.adm-person-sub {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: var(--clr-text-muted);
+}
+
+/* Neutral "off" state. Pasif means not bookable — that is a switched-off
+   state, not an error, so it stays slate rather than red. */
+.adm-badge--muted {
+    background: var(--adm-read-bg);
+    color: var(--adm-read-fg);
+}
+
+.adm-badge--success {
+    background: var(--adm-ok-bg);
+    color: var(--adm-ok-fg);
+}
+
+.adm-badge--danger {
+    background: var(--adm-danger-bg);
+    color: var(--adm-danger-fg);
+}
+
+/* --------------------------------------------------------------------------
+   FORMS
+   -------------------------------------------------------------------------- */
+.adm-form-card {
+    max-width: 760px;
+}
+
+.adm-form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.15rem;
+}
+
+.adm-form-row {
+    display: grid;
+    align-content: start;
+    gap: 0.4rem;
+}
+
+/* Fields that should never sit beside another one. */
+.adm-form-row--full {
+    grid-column: 1 / -1;
+}
+
+.adm-label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--clr-text-main);
+}
+
+.adm-req {
+    color: var(--adm-danger-solid);
+    font-weight: 700;
+}
+
+.adm-input {
+    width: 100%;
+    /* 16px so iOS Safari doesn't zoom the viewport on focus. */
+    font-size: 1rem;
+    font-family: inherit;
+    color: var(--clr-text-main);
+    padding: 0.65rem 0.9rem;
+    background: #fff;
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius-md);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.adm-input::placeholder {
+    color: #94a3b8;
+}
+
+.adm-input:hover:not(:focus) {
+    border-color: #cbd5e1;
+}
+
+.adm-input:focus {
+    outline: none;
+    border-color: var(--clr-accent);
+    box-shadow: 0 0 0 3px var(--adm-ring);
+}
+
+.adm-help {
+    font-size: 0.8rem;
+    line-height: 1.45;
+    color: var(--clr-text-muted);
+}
+
+/* MVC emits these class names itself, so styling them directly means the
+   validation tag helpers need no extra markup. */
+.field-validation-error {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--adm-danger-fg);
+}
+
+.input-validation-error {
+    border-color: var(--adm-danger-solid);
+}
+
+.input-validation-error:focus {
+    border-color: var(--adm-danger-solid);
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.15);
+}
+
+.validation-summary-errors {
+    padding: 0.85rem 1rem;
+    margin-bottom: 1.25rem;
+    font-size: 0.9rem;
+    color: var(--adm-danger-fg);
+    background: var(--adm-danger-bg);
+    border: 1px solid #fecaca;
+    border-left: 3px solid var(--adm-danger-solid);
+    border-radius: var(--radius-md);
+}
+
+.validation-summary-errors ul {
+    margin: 0;
+    padding-left: 1.1rem;
+}
+
+.validation-summary-valid {
+    display: none;
+}
+
+/* Checkbox presented as a full-width card, so the whole block is a hit target
+   rather than a 13px box. Uses a native input for free keyboard support. */
+.adm-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+    padding: 0.85rem 1rem;
+    background: #fff;
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius-md);
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.adm-check:hover {
+    border-color: #cbd5e1;
+    background: #fbfdfe;
+}
+
+.adm-check:has(input:checked) {
+    border-color: var(--clr-accent);
+    background: var(--clr-secondary);
+}
+
+.adm-check:has(input:focus-visible) {
+    outline: 2px solid var(--clr-accent);
+    outline-offset: 2px;
+}
+
+.adm-check input {
+    flex: 0 0 auto;
+    width: 20px;
+    height: 20px;
+    margin-top: 1px;
+    accent-color: var(--clr-accent);
+    cursor: pointer;
+}
+
+.adm-check-text {
+    display: grid;
+    gap: 0.15rem;
+}
+
+.adm-check-title {
+    font-size: 0.925rem;
+    font-weight: 500;
+    color: var(--clr-text-main);
+}
+
+.adm-check-desc {
+    font-size: 0.8rem;
+    line-height: 1.45;
+    color: var(--clr-text-muted);
+}
+
+/* Day quick-pick: writes into the real text input rather than replacing it,
+   so the field still works with scripting disabled. */
+.adm-daypick {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+
+.adm-day {
+    min-height: 34px;
+    padding: 0 0.75rem;
+    font-family: inherit;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--clr-text-muted);
+    background: #fff;
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.adm-day:hover {
+    background: var(--clr-secondary);
+    color: var(--clr-text-main);
+}
+
+.adm-day[aria-pressed="true"] {
+    color: #fff;
+    background: var(--clr-accent);
+    border-color: var(--clr-accent);
+}
+
+.adm-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.6rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--clr-border);
+}
+
+/* --------------------------------------------------------------------------
    FOCUS
    -------------------------------------------------------------------------- */
 .adm-btn:focus-visible,
+.adm-day:focus-visible,
 .adm-icon-btn:focus-visible,
 .adm-filter:focus-visible,
 .adm-switch:focus-visible,
@@ -845,15 +1200,23 @@
    RESPONSIVE
    -------------------------------------------------------------------------- */
 @media (max-width: 1024px) {
-    .adm-detail { grid-template-columns: 1fr; }
-    .adm-side { position: static; }
+    .adm-detail {
+        grid-template-columns: 1fr;
+    }
+
+    .adm-side {
+        position: static;
+    }
 }
 
 @media (max-width: 860px) {
+
     /* Below this width the table stops being a table and each row becomes a
        card. Header cells are hidden and re-introduced per cell via
        data-label, so the reading order stays label -> value. */
-    .adm-table thead { display: none; }
+    .adm-table thead {
+        display: none;
+    }
 
     .adm-table,
     .adm-table tbody,
@@ -894,7 +1257,9 @@
         font-size: 1rem;
     }
 
-    .adm-table tbody td.adm-cell-name::before { content: none; }
+    .adm-table tbody td.adm-cell-name::before {
+        content: none;
+    }
 
     .adm-cell-actions {
         justify-content: flex-end;
@@ -903,23 +1268,136 @@
         border-top: 1px solid var(--clr-border);
     }
 
-    .adm-cell-actions::before { content: none; }
+    .adm-cell-actions::before {
+        content: none;
+    }
 
-    .adm-toolbar { padding: 0.85rem 1rem; }
-    .adm-search { max-width: none; }
+    .adm-toolbar {
+        padding: 0.85rem 1rem;
+    }
+
+    .adm-search {
+        max-width: none;
+    }
 }
 
 @media (max-width: 560px) {
-    .adm-page-head { align-items: flex-start; }
-    .adm-title { font-size: 1.25rem; }
-    .adm-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .adm-toast-region { left: 1rem; right: 1rem; }
-    .adm-toast { max-width: none; }
+    .adm-page-head {
+        align-items: flex-start;
+    }
+
+    .adm-title {
+        font-size: 1.25rem;
+    }
+
+    .adm-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .adm-toast-region {
+        left: 1rem;
+        right: 1rem;
+    }
+
+    .adm-toast {
+        max-width: none;
+    }
+
+    /* Full-width stacked buttons beat two cramped ones on a phone. */
+    .adm-form-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .adm-form-actions .adm-btn {
+        width: 100%;
+    }
+
+    .adm-head-actions {
+        width: 100%;
+    }
+
+    .adm-head-actions .adm-btn {
+        flex: 1;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .adm-toast { animation: none; }
-    .adm-back:hover i { transform: none; }
+    .adm-toast {
+        animation: none;
+    }
+
+    .adm-back:hover i {
+        transform: none;
+    }
+
     .adm-switch-thumb,
-    .adm-switch-track { transition-duration: 0.01ms; }
+    .adm-switch-track,
+    .adm-toggle-slider,
+    .adm-toggle-slider::after {
+        transition-duration: 0.01ms;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   FORM TOGGLE SWITCH (Doctor Active/Passive)
+   -------------------------------------------------------------------------- */
+.adm-toggle-wrap {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1rem 1.25rem;
+    background: #f8fafc;
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.adm-toggle-wrap:hover {
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+}
+.adm-toggle-wrap input[type="checkbox"] {
+    display: none;
+}
+.adm-toggle-slider {
+    position: relative;
+    width: 48px;
+    height: 26px;
+    background-color: #cbd5e1;
+    border-radius: 999px;
+    transition: background-color 0.3s ease;
+    flex-shrink: 0;
+}
+.adm-toggle-slider::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 20px;
+    height: 20px;
+    background-color: #fff;
+    border-radius: 50%;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+.adm-toggle-wrap:has(input[type="checkbox"]:checked) .adm-toggle-slider {
+    background-color: var(--clr-accent);
+}
+.adm-toggle-wrap:has(input[type="checkbox"]:checked) .adm-toggle-slider::after {
+    transform: translateX(22px);
+}
+.adm-toggle-text {
+    display: flex;
+    flex-direction: column;
+}
+.adm-toggle-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--clr-text-main);
+}
+.adm-toggle-desc {
+    margin-top: 0.15rem;
+    font-size: 0.85rem;
+    color: var(--clr-text-muted);
 }

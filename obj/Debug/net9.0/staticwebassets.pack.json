@@ -17,6 +17,10 @@
       "PackagePath": "staticwebassets\\favicon.ico"
     },
     {
+      "Id": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\wwwroot\\js\\admin-doctors.js",
+      "PackagePath": "staticwebassets\\js\\admin-doctors.js"
+    },
+    {
       "Id": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\wwwroot\\js\\admin-requests.js",
       "PackagePath": "staticwebassets\\js\\admin-requests.js"
     },
@@ -8491,6 +8495,14 @@
     {
       "Id": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\wwwroot\\lib\\jquery\\dist\\jquery.slim.min.map",
       "PackagePath": "staticwebassets\\lib\\jquery\\dist\\jquery.slim.min.map"
+    },
+    {
+      "Id": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\wwwroot\\lib\\tom-select\\tom-select.complete.min.js",
+      "PackagePath": "staticwebassets\\lib\\tom-select\\tom-select.complete.min.js"
+    },
+    {
+      "Id": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\wwwroot\\lib\\tom-select\\tom-select.css",
+      "PackagePath": "staticwebassets\\lib\\tom-select\\tom-select.css"
     },
     {
       "Id": "obj\\Debug\\net9.0\\staticwebassets\\msbuild.CRMDental.Microsoft.AspNetCore.StaticWebAssetEndpoints.props",

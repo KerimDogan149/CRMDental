@@ -1,0 +1,59 @@
+@model CRMDental.Web.Models.Doctor
+@*
+    Shared field block for Create and Edit. Kept in one place so the two forms
+    cannot drift apart as fields are added.
+*@
+
+<div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
+
+<div class="adm-form-grid">
+    <div class="adm-form-row">
+        <label class="adm-label" asp-for="FirstName">
+            Adı <span class="adm-req" aria-hidden="true">*</span>
+        </label>
+        <input asp-for="FirstName" class="adm-input" autocomplete="given-name"
+               placeholder="Örn: Elif" required />
+        <span asp-validation-for="FirstName"></span>
+    </div>
+
+    <div class="adm-form-row">
+        <label class="adm-label" asp-for="LastName">
+            Soyadı <span class="adm-req" aria-hidden="true">*</span>
+        </label>
+        <input asp-for="LastName" class="adm-input" autocomplete="family-name"
+               placeholder="Örn: Yıldız" required />
+        <span asp-validation-for="LastName"></span>
+    </div>
+
+    <div class="adm-form-row adm-form-row--full">
+        <label class="adm-label" asp-for="WorkingDays">Çalışma Günleri</label>
+
+        @*
+            The chips write into the text input below rather than replacing it,
+            so the field still submits correctly with scripting disabled.
+        *@
+        <div class="adm-daypick" id="dayPicker" role="group" aria-label="Çalışma günü seç">
+            @foreach (var day in new[] { "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar" })
+            {
+                <button type="button" class="adm-day" data-day="@day" aria-pressed="false">@day</button>
+            }
+        </div>
+
+        <input type="hidden" asp-for="WorkingDays" id="WorkingDays" />
+        <span asp-validation-for="WorkingDays"></span>
+        <span class="adm-help">
+            Randevu altyapısının çalışabilmesi için hekimin mesai günlerini yukarıdan seçin.
+        </span>
+    </div>
+
+    <div class="adm-form-row adm-form-row--full">
+        <label class="adm-toggle-wrap">
+            <input asp-for="IsActive" type="checkbox" />
+            <div class="adm-toggle-slider"></div>
+            <div class="adm-toggle-text">
+                <span class="adm-toggle-title">Sistemde aktif</span>
+                <span class="adm-toggle-desc">Pasif hekimler randevu takviminde seçilemez.</span>
+            </div>
+        </label>
+    </div>
+</div>

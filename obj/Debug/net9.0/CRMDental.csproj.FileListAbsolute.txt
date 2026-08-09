@@ -2249,5 +2249,9 @@ C:\Users\kerim\AppData\Local\Temp\claude\c--Users-kerim--gemini-antigravity-ide-
 C:\Users\kerim\.gemini\antigravity-ide\scratch\CRMDental\obj\Debug\net9.0\compressed\rwcdcy20b9-4w5unf5h4v.gz
 C:\Users\kerim\.gemini\antigravity-ide\scratch\CRMDental\obj\Debug\net9.0\compressed\qfordb2cxw-tu73vttohg.gz
 C:\Users\kerim\.gemini\antigravity-ide\scratch\CRMDental\bin\Debug\net9.0\Microsoft.AspNetCore.Identity.EntityFrameworkCore.dll
-c:\Users\kerim\.gemini\antigravity-ide\scratch\CRMDental\obj\Debug\net9.0\compressed\aq70p5bkif-teui5fpw9g.gz
 c:\Users\kerim\.gemini\antigravity-ide\scratch\CRMDental\obj\Debug\net9.0\compressed\7l4uqytfb0-i100t99cg9.gz
+C:\Users\kerim\.gemini\antigravity-ide\scratch\CRMDental\obj\Debug\net9.0\CRMDental.sourcelink.json
+C:\Users\kerim\.gemini\antigravity-ide\scratch\CRMDental\obj\Debug\net9.0\compressed\78tjnhxk9l-y7loppi41m.gz
+C:\Users\kerim\.gemini\antigravity-ide\scratch\CRMDental\obj\Debug\net9.0\compressed\boxon9dynk-66zusjyap6.gz
+C:\Users\kerim\.gemini\antigravity-ide\scratch\CRMDental\obj\Debug\net9.0\compressed\aq70p5bkif-eakwwqbfd7.gz
+C:\Users\kerim\.gemini\antigravity-ide\scratch\CRMDental\obj\Debug\net9.0\compressed\sh8bmpfnrz-v7fysxg67f.gz

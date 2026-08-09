@@ -1,0 +1,54 @@
+/* Tom Select'i admin paneline uydurmak için ufak dokunuşlar */
+.ts-wrapper .ts-control, 
+.ts-wrapper.multi.has-items .ts-control {
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+    padding: 0.5rem 1rem 0.5rem 2.25rem !important;
+    font-family: inherit;
+    font-size: 0.875rem;
+    box-shadow: none;
+    min-height: 40px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+}
+.ts-wrapper.focus .ts-control {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+.ts-dropdown {
+    font-family: inherit;
+    font-size: 0.875rem;
+    border-radius: 6px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+}
+.adm-search .ts-wrapper {
+    width: 100%;
+}
+
+/* Seçili öğe (pill) tasarımı */
+.ts-wrapper.multi .ts-control > div {
+    background-color: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+    border-radius: 9999px; /* Tam yuvarlak (pill) */
+    padding: 2px 8px;
+    margin: 2px 4px 2px 0;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+}
+
+/* Çarpı butonu tasarımı */
+.ts-wrapper.plugin-remove_button .item .remove {
+    border-left: 1px solid #bfdbfe;
+    margin-left: 6px;
+    padding-left: 6px;
+    color: #2563eb;
+    text-decoration: none;
+}
+.ts-wrapper.plugin-remove_button .item .remove:hover {
+    background: transparent;
+    color: #1e3a8a;
+}

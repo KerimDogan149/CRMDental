@@ -205,6 +205,7 @@
                 var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
                 var isDashboard = string.Equals(currentController, "Dashboard", StringComparison.OrdinalIgnoreCase);
                 var isRequests = string.Equals(currentController, "AppointmentRequests", StringComparison.OrdinalIgnoreCase);
+                var isDoctors = string.Equals(currentController, "Doctors", StringComparison.OrdinalIgnoreCase);
             }
             <nav class="admin-nav">
                 <a href="/Admin/Dashboard/Index" class="admin-nav-link @(isDashboard ? "active" : "")" aria-current="@(isDashboard ? "page" : null)">
@@ -214,6 +215,10 @@
                 <a href="/Admin/AppointmentRequests" class="admin-nav-link @(isRequests ? "active" : "")" aria-current="@(isRequests ? "page" : null)">
                     <i class="bi bi-envelope-paper"></i>
                     Randevu Talepleri
+                </a>
+                <a href="/Admin/Doctors" class="admin-nav-link @(isDoctors ? "active" : "")" aria-current="@(isDoctors ? "page" : null)">
+                    <i class="bi bi-people-fill"></i>
+                    Hekimlerimiz
                 </a>
             </nav>
         </div>
@@ -237,6 +242,39 @@
             @RenderBody()
         </main>
     </div>
+
+    @{
+        var successMessage = TempData["SuccessMessage"];
+        var errorMessage = TempData["ErrorMessage"];
+    }
+
+    @if (successMessage != null || errorMessage != null)
+    {
+        var isError = errorMessage != null;
+        var message = isError ? errorMessage : successMessage;
+        var toastClass = isError ? "adm-toast adm-toast--error" : "adm-toast";
+        var iconClass = isError ? "bi bi-exclamation-triangle" : "bi bi-check-circle";
+
+        <div class="adm-toast-region">
+            <div class="@toastClass" id="globalToast">
+                <i class="@iconClass" aria-hidden="true"></i> @message
+            </div>
+        </div>
+        <script>
+            // Automatically hide toast after 3 seconds
+            setTimeout(function() {
+                var toast = document.getElementById('globalToast');
+                if (toast) {
+                    toast.style.transition = "opacity 0.4s ease, transform 0.4s ease";
+                    toast.style.opacity = "0";
+                    toast.style.transform = "translateY(8px)";
+                    setTimeout(function() { 
+                        if(toast.parentElement) toast.parentElement.remove(); 
+                    }, 400);
+                }
+            }, 3000);
+        </script>
+    }
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>

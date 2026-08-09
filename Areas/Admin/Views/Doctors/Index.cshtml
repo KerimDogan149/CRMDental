@@ -1,0 +1,318 @@
+@model IEnumerable<CRMDental.Web.Models.Doctor>
+@using System.Globalization
+@{
+    ViewData["Title"] = "Hekimler";
+
+    var doctors = Model.ToList();
+    var total = ViewBag.TotalCount ?? 0;
+    var activeCount = ViewBag.ActiveCount ?? 0;
+    var passiveCount = ViewBag.PassiveCount ?? 0;
+
+    // CurrentCulture follows the host OS here, so dates are formatted explicitly.
+    var tr = new CultureInfo("tr-TR");
+
+    // Initials for the avatar. FirstName/LastName are [Required], but an empty
+    // string would still make Substring(0, 1) throw, so this stays defensive.
+    static string Initials(CRMDental.Web.Models.Doctor d)
+    {
+        var a = string.IsNullOrWhiteSpace(d.FirstName) ? "" : d.FirstName.Trim()[..1];
+        var b = string.IsNullOrWhiteSpace(d.LastName) ? "" : d.LastName.Trim()[..1];
+        return (a + b) is { Length: > 0 } s ? s : "?";
+    }
+
+    string? searchName = ViewData["SearchName"] as string;
+    List<string> searchDays = ViewData["SearchDays"] as List<string> ?? new List<string>();
+    bool isFiltered = !string.IsNullOrWhiteSpace(searchName) || searchDays.Any(d => !string.IsNullOrWhiteSpace(d));
+}
+
+<link href="~/lib/tom-select/tom-select.css" rel="stylesheet">
+<link href="~/css/admin-doctors.css" rel="stylesheet" asp-append-version="true" />
+
+<div class="adm-page-head">
+    <div>
+        <h1 class="adm-title">Hekimler</h1>
+    </div>
+    <div class="adm-head-actions">
+        <a asp-action="Create" class="adm-btn adm-btn--primary">
+            <i class="bi bi-person-plus" aria-hidden="true"></i> Yeni Hekim Ekle
+        </a>
+    </div>
+</div>
+
+
+
+@if (total > 0)
+{
+    <div class="adm-stats">
+        <div class="adm-stat">
+            <span class="adm-stat-icon"><i class="bi bi-people" aria-hidden="true"></i></span>
+            <div>
+                <div class="adm-stat-value">@total</div>
+                <div class="adm-stat-label">Toplam hekim</div>
+            </div>
+        </div>
+        <div class="adm-stat adm-stat--ok">
+            <span class="adm-stat-icon"><i class="bi bi-calendar2-check" aria-hidden="true"></i></span>
+            <div>
+                <div class="adm-stat-value">@activeCount</div>
+                <div class="adm-stat-label">Randevuya açık</div>
+            </div>
+        </div>
+        <div class="adm-stat">
+            <span class="adm-stat-icon"><i class="bi bi-pause-circle" aria-hidden="true"></i></span>
+            <div>
+                <div class="adm-stat-value">@passiveCount</div>
+                <div class="adm-stat-label">Pasif</div>
+            </div>
+        </div>
+    </div>
+}
+
+<div class="adm-card">
+    @if (total > 0)
+    {
+        <form class="adm-toolbar" method="get" action="/Admin/Doctors">
+            <div class="adm-search" style="flex: 1 1 200px; max-width: 250px;">
+                <i class="bi bi-person" aria-hidden="true"></i>
+                <label for="searchName" class="adm-sr-only">Hekim Adı Ara</label>
+                <input type="search" id="searchName" name="searchName" value="@searchName" placeholder="Hekim adı ara…" autocomplete="off" />
+            </div>
+
+            <div class="adm-search" style="flex: 1 1 250px; max-width: 300px; position: relative;">
+                <i class="bi bi-calendar2-check" aria-hidden="true" style="position: absolute; top: 11px; left: 12px; z-index: 10; color: #94a3b8;"></i>
+                <label for="searchDays" class="adm-sr-only">Çalışma Günü Ara</label>
+                <select id="searchDays" name="searchDays" multiple placeholder="Gün seçin...">
+                    <option value="">-- Gün Seç --</option>
+                    @foreach (var d in new[] { "Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar" })
+                    {
+                        if (searchDays.Contains(d))
+                        {
+                            <option value="@d" selected>@d</option>
+                        }
+                        else
+                        {
+                            <option value="@d">@d</option>
+                        }
+                    }
+                </select>
+            </div>
+
+            <div style="display: flex; gap: 0.5rem; margin-left: auto;">
+                <button type="submit" class="adm-btn adm-btn--primary">
+                    <i class="bi bi-funnel" aria-hidden="true"></i> Filtrele
+                </button>
+                @if (isFiltered)
+                {
+                    <a href="/Admin/Doctors" class="adm-btn adm-btn--danger" style="text-decoration: none;">
+                        <i class="bi bi-x-circle" aria-hidden="true"></i> Temizle
+                    </a>
+                }
+            </div>
+        </form>
+    }
+
+    <div class="adm-table-wrap">
+        <table class="adm-table" id="doctorsTable">
+            <caption>Kayıtlı hekimlerin listesi</caption>
+            <thead>
+                <tr>
+                    <th scope="col">Hekim</th>
+                    <th scope="col">Çalışma Günleri</th>
+                    <th scope="col">Durum</th>
+                    <th scope="col">Kayıt Tarihi</th>
+                    <th scope="col" class="adm-cell-actions"style="text-align: center;">İşlem</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in doctors)
+                {
+                    var days = (item.WorkingDays ?? string.Empty)
+                        .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+
+                    <tr data-active="@item.IsActive.ToString().ToLower()" 
+                        data-search="@(item.FirstName) @(item.LastName) @(item.WorkingDays)"
+                        data-days="@(item.WorkingDays)">
+
+                        <td class="adm-cell-name" data-label="Hekim">
+                            <span class="adm-person">
+                                <span class="adm-avatar" aria-hidden="true">@Initials(item)</span>
+                                <span class="adm-person-name">@item.FullName</span>
+                            </span>
+                        </td>
+
+                        <td data-label="Çalışma Günleri">
+                            @if (days.Length == 0)
+                            {
+                                <span class="adm-cell-muted">Belirtilmemiş</span>
+                            }
+                            else
+                            {
+                                <span class="adm-daypick">
+                                    @foreach (var day in days)
+                                    {
+                                        <span class="adm-chip">@day</span>
+                                    }
+                                </span>
+                            }
+                        </td>
+
+                        <td data-label="Durum">
+                            @if (item.IsActive)
+                            {
+                                <span class="adm-badge adm-badge--success">
+                                    <i class="bi bi-check-circle" aria-hidden="true"></i> Aktif
+                                </span>
+                            }
+                            else
+                            {
+                                <span class="adm-badge adm-badge--muted">
+                                    <i class="bi bi-pause-circle" aria-hidden="true"></i> Pasif
+                                </span>
+                            }
+                        </td>
+
+                        <td data-label="Kayıt Tarihi" class="adm-cell-muted">
+                            <time datetime="@item.CreatedAt.ToString("s", CultureInfo.InvariantCulture)">
+                                @item.CreatedAt.ToString("dd.MM.yyyy", tr)
+                            </time>
+                        </td>
+
+                        <td class="adm-cell-actions" data-label="İşlem">
+                            <span class="adm-actions">
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="adm-btn adm-btn--warning">
+                                    <i class="bi bi-pencil" aria-hidden="true"></i> Düzenle
+                                </a>
+                                <button type="button" class="adm-btn adm-btn--danger btn-delete-doctor"
+                                        data-id="@item.Id"
+                                        data-name="@item.FullName"
+                                        aria-label="@item.FullName kaydını sil">
+                                    <i class="bi bi-trash" aria-hidden="true"></i> Sil
+                                </button>
+                            </span>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    @if (ViewBag.TotalPages != null && (int)ViewBag.TotalPages > 1)
+    {
+        int totalPages = ViewBag.TotalPages;
+        int currentPage = ViewBag.CurrentPage;
+        int maxPagesToShow = 5;
+        int startPage = Math.Max(1, currentPage - maxPagesToShow / 2);
+        int endPage = Math.Min(totalPages, startPage + maxPagesToShow - 1);
+        
+        if (endPage - startPage + 1 < maxPagesToShow)
+        {
+            startPage = Math.Max(1, endPage - maxPagesToShow + 1);
+        }
+
+        string BuildUrl(int pageIndex)
+        {
+            var qs = $"?page={pageIndex}";
+            if (!string.IsNullOrEmpty(searchName)) qs += $"&searchName={Uri.EscapeDataString(searchName)}";
+            foreach(var d in searchDays) qs += $"&searchDays={Uri.EscapeDataString(d)}";
+            return qs;
+        }
+
+        <div class="adm-pagination" style="display: flex; gap: 0.5rem; justify-content: center; align-items: center; padding: 1.5rem 0; border-top: 1px solid var(--clr-border);">
+            
+            @if (currentPage > 1)
+            {
+                <a href="@BuildUrl(currentPage - 1)" class="adm-btn" title="Önceki Sayfa">
+                    <i class="bi bi-chevron-left" aria-hidden="true"></i>
+                </a>
+            }
+
+            @if (startPage > 1)
+            {
+                <a href="@BuildUrl(1)" class="adm-btn" style="min-width: 40px; justify-content: center;">1</a>
+                @if (startPage > 2)
+                {
+                    <span style="color: var(--clr-text-muted); padding: 0 0.25rem;">&hellip;</span>
+                }
+            }
+
+            @for (int i = startPage; i <= endPage; i++)
+            {
+                <a href="@BuildUrl(i)" class="adm-btn @(i == currentPage ? "adm-btn--primary" : "")" style="min-width: 40px; padding: 0.5rem; justify-content: center;">
+                    @i
+                </a>
+            }
+
+            @if (endPage < totalPages)
+            {
+                @if (endPage < totalPages - 1)
+                {
+                    <span style="color: var(--clr-text-muted); padding: 0 0.25rem;">&hellip;</span>
+                }
+                <a href="@BuildUrl(totalPages)" class="adm-btn" style="min-width: 40px; justify-content: center;">@totalPages</a>
+            }
+
+            @if (currentPage < totalPages)
+            {
+                <a href="@BuildUrl(currentPage + 1)" class="adm-btn" title="Sonraki Sayfa">
+                    <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                </a>
+            }
+        </div>
+    }
+
+    @if (total == 0)
+    {
+        <div class="adm-empty">
+            <i class="bi bi-people" aria-hidden="true"></i>
+            <h3>Henüz hekim kaydı yok</h3>
+            <p>Randevu altyapısının çalışabilmesi için en az bir hekim eklemeniz gerekir.</p>
+            <p style="margin-top:1rem">
+                <a asp-action="Create" class="adm-btn adm-btn--primary">
+                    <i class="bi bi-person-plus" aria-hidden="true"></i> İlk hekimi ekle
+                </a>
+            </p>
+        </div>
+    }
+
+    <div class="adm-empty" id="noResults" hidden>
+        <i class="bi bi-search" aria-hidden="true"></i>
+        <h3>Sonuç bulunamadı</h3>
+        <p>Arama veya filtre kriterlerine uyan hekim yok. Filtreyi temizleyip tekrar deneyin.</p>
+    </div>
+</div>
+
+<dialog class="adm-dialog" id="deleteDialog" aria-labelledby="deleteDialogTitle">
+    <div class="adm-dialog-body">
+        <h2 id="deleteDialogTitle">Hekimi silmek istediğinize emin misiniz?</h2>
+        <p>
+            <strong id="deleteDialogName"></strong> kalıcı olarak silinecek.
+            Bu hekime bağlı randevular etkilenebilir. Bu işlem geri alınamaz.
+        </p>
+    </div>
+    <div class="adm-dialog-actions">
+        <button type="button" class="adm-btn" id="deleteCancel">Vazgeç</button>
+        <button type="submit" form="deleteForm" class="adm-btn adm-btn--danger">
+            <i class="bi bi-trash" aria-hidden="true"></i> Evet, sil
+        </button>
+    </div>
+</dialog>
+
+@* Action is filled in from the row that opened the dialog. *@
+<form method="post" id="deleteForm" hidden>
+    @Html.AntiForgeryToken()
+</form>
+
+@section Scripts {
+    <script src="~/js/admin-doctors.js" asp-append-version="true"></script>
+    <script src="~/lib/tom-select/tom-select.complete.min.js"></script>
+    <script>
+        AdminDoctors.initList();
+        
+        new TomSelect("#searchDays",{
+            plugins: ['remove_button'],
+            create: false,
+            placeholder: "Gün seçin...",
+            maxOptions: null
+        });
+    </script>
+}
