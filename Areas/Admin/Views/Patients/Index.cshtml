@@ -1,0 +1,291 @@
+@model IEnumerable<CRMDental.Web.Models.Patient>
+@using System.Globalization
+@{
+    ViewData["Title"] = "Hastalar";
+
+    var patients = Model.ToList();
+    var total = (int)(ViewBag.TotalCount ?? 0);
+    var currentPage = (int)(ViewBag.CurrentPage ?? 1);
+    var totalPages = (int)(ViewBag.TotalPages ?? 1);
+
+    var tr = new CultureInfo("tr-TR");
+
+    static string Initials(CRMDental.Web.Models.Patient p)
+    {
+        var a = string.IsNullOrWhiteSpace(p.FirstName) ? "" : p.FirstName.Trim()[..1];
+        var b = string.IsNullOrWhiteSpace(p.LastName) ? "" : p.LastName.Trim()[..1];
+        return (a + b) is { Length: > 0 } s ? s : "?";
+    }
+
+    // Whole years, adjusting for whether this year's birthday has passed.
+    static int? Age(DateTime? dob)
+    {
+        if (dob is null) { return null; }
+        var today = DateTime.Today;
+        var age = today.Year - dob.Value.Year;
+        if (dob.Value.Date > today.AddYears(-age)) { age--; }
+        return age >= 0 && age < 130 ? age : null;
+    }
+
+    string? searchName = ViewData["SearchName"] as string;
+    string? searchPhone = ViewData["SearchPhone"] as string;
+    bool isFiltered = !string.IsNullOrWhiteSpace(searchName) || !string.IsNullOrWhiteSpace(searchPhone);
+}
+
+<div class="adm-page-head">
+    <div>
+        <h1 class="adm-title">Hastalar</h1>
+    </div>
+    <div class="adm-head-actions">
+        <a asp-action="Create" class="adm-btn adm-btn--primary">
+            <i class="bi bi-person-plus" aria-hidden="true"></i> Yeni Hasta Ekle
+        </a>
+    </div>
+</div>
+
+
+@if (total > 0)
+{
+    <div class="adm-stats">
+        <div class="adm-stat">
+            <span class="adm-stat-icon"><i class="bi bi-people" aria-hidden="true"></i></span>
+            <div class="adm-stat-content">
+                <div class="adm-stat-value">@total</div>
+                <div class="adm-stat-label">Toplam hasta</div>
+            </div>
+        </div>
+    </div>
+}
+
+<div class="adm-card">
+    @if (total > 0 || isFiltered)
+    {
+        @* Same shape as the Doctors toolbar: the form is the flex container and
+           each .adm-search wraps exactly one input, so the icons don't stack. *@
+        <form class="adm-toolbar" method="get" action="/Admin/Patients">
+            <div class="adm-search" style="flex: 1 1 200px; max-width: 250px;">
+                <i class="bi bi-person" aria-hidden="true"></i>
+                <label for="searchName" class="adm-sr-only">Hasta adı ara</label>
+                <input type="search" id="searchName" name="searchName" value="@searchName"
+                       placeholder="Hasta Ara..." autocomplete="off" />
+            </div>
+
+            <div class="adm-search" style="flex: 1 1 200px; max-width: 250px;">
+                <i class="bi bi-telephone" aria-hidden="true"></i>
+                <label for="searchPhone" class="adm-sr-only">Telefon numarası ara</label>
+                <input type="search" id="searchPhone" name="searchPhone" value="@searchPhone" class="adm-phone-mask"
+                       placeholder="Telefon Ara..." inputmode="tel" autocomplete="off" />
+            </div>
+
+            <div style="display: flex; gap: 0.5rem; margin-left: auto;">
+                <button type="submit" class="adm-btn adm-btn--primary">
+                    <i class="bi bi-funnel" aria-hidden="true"></i> Filtrele
+                </button>
+                @if (isFiltered)
+                {
+                    <a href="/Admin/Patients" class="adm-btn adm-btn--danger" style="text-decoration: none;">
+                        <i class="bi bi-x-circle" aria-hidden="true"></i> Temizle
+                    </a>
+                }
+            </div>
+        </form>
+    }
+
+    <div class="adm-table-wrap">
+        <table class="adm-table" id="patientsTable">
+            <caption>Kayıtlı hastaların listesi</caption>
+            <thead>
+                <tr>
+                    <th scope="col">Hasta</th>
+                    <th scope="col" class="adm-cell-center">Telefon</th>
+                    <th scope="col" class="adm-cell-center">Cinsiyet</th>
+                    <th scope="col" class="adm-cell-center">Yaş</th>
+                    <th scope="col" class="adm-cell-center">Kayıt Tarihi</th>
+                    <th scope="col" class="adm-cell-center">İşlem</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in patients)
+                {
+                    var age = Age(item.DateOfBirth);
+
+                    <tr>
+                        <td class="adm-cell-name" data-label="Hasta">
+                            <span class="adm-person">
+                                <span class="adm-avatar" aria-hidden="true">@Initials(item)</span>
+                                <span>
+                                    <span class="adm-person-name">@item.FullName</span>
+                                    @if (!string.IsNullOrWhiteSpace(item.IdentityNumber))
+                                    {
+                                        <span class="adm-person-sub">TC: @item.IdentityNumber</span>
+                                    }
+                                </span>
+                            </span>
+                        </td>
+
+                        <td class="adm-cell-center" data-label="Telefon">
+                            <a href="tel:@item.Phone" class="adm-phone-link">
+                                <i class="bi bi-telephone" aria-hidden="true"></i> @item.Phone
+                            </a>
+                        </td>
+
+                        <td class="adm-cell-center" data-label="Cinsiyet">
+                            @if (!string.IsNullOrWhiteSpace(item.Gender))
+                            {
+                                string badgeClass = item.Gender.Equals("Erkek", StringComparison.OrdinalIgnoreCase) ? "adm-badge--male" :
+                                                    item.Gender.Equals("Kadın", StringComparison.OrdinalIgnoreCase) ? "adm-badge--female" :
+                                                    "adm-badge--muted";
+                                <span class="adm-badge @badgeClass">@item.Gender</span>
+                            }
+                            else
+                            {
+                                <span class="adm-cell-muted">—</span>
+                            }
+                        </td>
+
+                        <td class="adm-cell-center" data-label="Yaş" class="adm-cell-muted">
+                            @if (age is not null)
+                            {
+                                <text>@age</text>
+                            }
+                            else
+                            {
+                                <text>—</text>
+                            }
+                        </td>
+
+                        <td class="adm-cell-center" data-label="Kayıt Tarihi" class="adm-cell-muted">
+                            <time datetime="@item.CreatedAt.ToString("s", CultureInfo.InvariantCulture)">
+                                @item.CreatedAt.ToString("dd.MM.yyyy", tr)
+                            </time>
+                        </td>
+
+                        <td class="adm-cell-center" data-label="İşlem" style="white-space: nowrap;">
+                            <span class="adm-actions" style="justify-content: center;">
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="adm-btn adm-btn--warning">
+                                    <i class="bi bi-pencil" aria-hidden="true"></i> Düzenle
+                                </a>
+                                <a asp-action="Details" asp-route-id="@item.Id" class="adm-btn adm-btn--primary">
+                                    <i class="bi bi-eye" aria-hidden="true"></i> İncele
+                                </a>
+                                <button type="button" class="adm-btn adm-btn--danger btn-delete-patient"
+                                        data-id="@item.Id"
+                                        data-name="@item.FullName"
+                                        aria-label="@item.FullName kaydını sil">
+                                    <i class="bi bi-trash" aria-hidden="true"></i> Sil
+                                </button>
+                            </span>
+                        </td>
+                    </tr>
+                }
+
+                @if (patients.Count == 0)
+                {
+                    <tr>
+                        <td colspan="6" class="adm-table-empty">
+                            <div class="adm-empty-state">
+                                @if (isFiltered)
+                                {
+                                    <i class="bi bi-search" aria-hidden="true"></i>
+                                    <h3>Sonuç bulunamadı</h3>
+                                    <p>Arama kriterlerinize uyan hasta yok. Filtreleri temizleyip tekrar deneyin.</p>
+                                    <a href="/Admin/Patients" class="adm-btn adm-btn--danger">
+                                        <i class="bi bi-x-circle" aria-hidden="true" style="font-size: 1.1rem; color: inherit; margin-bottom: 0;"></i> Filtreleri Temizle
+                                    </a>
+                                }
+                                else
+                                {
+                                    @* Previously this branch rendered only a bare icon. *@
+                                    <i class="bi bi-people" aria-hidden="true"></i>
+                                    <h3>Henüz hasta kaydı yok</h3>
+                                    <p>İlk hastayı ekleyerek hasta kayıtlarını tutmaya başlayabilirsiniz.</p>
+                                    <a asp-action="Create" class="adm-btn adm-btn--primary">
+                                        <i class="bi bi-person-plus" aria-hidden="true"></i> İlk hastayı ekle
+                                    </a>
+                                }
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    @*
+        The controller pages at 20 records but nothing ever rendered the pager,
+        so records past the first page were unreachable. Search terms are carried
+        through so paging does not silently reset the filter.
+    *@
+    @if (totalPages > 1)
+    {
+        <nav class="adm-pagination" aria-label="Sayfalar" style="display: flex; flex-direction: column; align-items: center; gap: 1rem; padding: 1.5rem 0; border-top: 1px solid var(--clr-border);">
+            <div class="adm-pages" style="display: flex; gap: 0.5rem; justify-content: center; align-items: center;">
+                <a class="adm-btn"
+                   asp-action="Index"
+                   asp-route-searchName="@searchName"
+                   asp-route-searchPhone="@searchPhone"
+                   asp-route-page="@(currentPage - 1)"
+                   style="min-width: 40px; padding: 0.5rem; justify-content: center; @(currentPage <= 1 ? "pointer-events: none; opacity: 0.5;" : "")"
+                   aria-label="Önceki sayfa">
+                    <i class="bi bi-chevron-left" aria-hidden="true"></i>
+                </a>
+
+                <form method="get" action="/Admin/Patients" style="display: flex; margin: 0; align-items: center;">
+                    @if (!string.IsNullOrEmpty(searchName))
+                    {
+                        <input type="hidden" name="searchName" value="@searchName" />
+                    }
+                    @if (!string.IsNullOrEmpty(searchPhone))
+                    {
+                        <input type="hidden" name="searchPhone" value="@searchPhone" />
+                    }
+                    <input type="number" name="page" value="@currentPage" min="1" max="@totalPages" 
+                           class="adm-input" 
+                           style="width: 60px; text-align: center; padding: 0.5rem; border-radius: 6px;"
+                           aria-label="Gitmek istediğiniz sayfa" />
+                </form>
+
+                <a class="adm-btn"
+                   asp-action="Index"
+                   asp-route-searchName="@searchName"
+                   asp-route-searchPhone="@searchPhone"
+                   asp-route-page="@(currentPage + 1)"
+                   style="min-width: 40px; padding: 0.5rem; justify-content: center; @(currentPage >= totalPages ? "pointer-events: none; opacity: 0.5;" : "")"
+                   aria-label="Sonraki sayfa">
+                    <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                </a>
+            </div>
+
+            <div class="adm-pagination-info" style="color: var(--clr-text-muted); font-size: 0.875rem;">
+                Sayfa @currentPage / @totalPages
+            </div>
+        </nav>
+    }
+</div>
+
+<dialog class="adm-dialog" id="deleteDialog" aria-labelledby="deleteDialogTitle">
+    <div class="adm-dialog-body">
+        <h2 id="deleteDialogTitle">Hastayı silmek istediğinize emin misiniz?</h2>
+        <p>
+            <strong id="deleteDialogName"></strong> kalıcı olarak silinecek.
+            Bu işlem geri alınamaz.
+        </p>
+    </div>
+    <div class="adm-dialog-actions">
+        <button type="button" class="adm-btn" id="deleteCancel">Vazgeç</button>
+        <button type="submit" form="deleteForm" class="adm-btn adm-btn--danger">
+            <i class="bi bi-trash" aria-hidden="true"></i> Evet, sil
+        </button>
+    </div>
+</dialog>
+
+<form asp-action="Delete" method="post" id="deleteForm" hidden>
+    <input type="hidden" name="id" id="deletePatientId" value="" />
+</form>
+
+@section Scripts {
+    <script src="~/js/admin-patients.js" asp-append-version="true"></script>
+    <script>
+        AdminPatients.initList();
+    </script>
+}

@@ -173,7 +173,7 @@
     border: 1px solid var(--clr-border);
     border-radius: var(--radius-lg);
     box-shadow: 0 1px 2px rgba(15, 33, 45, 0.04), 0 8px 20px -14px rgba(15, 33, 45, 0.18);
-    overflow: hidden;
+    overflow: visible;
 }
 
 .adm-card-pad {
@@ -686,8 +686,18 @@
     margin: 0;
 }
 
+/* Used two ways: as a dt/dd pair on detail pages, and as a label+control row
+   on forms. A grid with a gap serves both, and stops form labels sitting
+   inline against their input. */
+.adm-field {
+    display: grid;
+    align-content: start;
+    gap: 0.4rem;
+}
+
 .adm-field dt {
-    margin-bottom: 0.3rem;
+    /* The grid gap provides the spacing now. */
+    margin-bottom: 0;
     font-size: 0.8rem;
     color: var(--clr-text-muted);
 }
@@ -821,6 +831,12 @@
     border: 1px solid #bbf7d0;
 }
 
+.adm-alert--error {
+    background: var(--adm-danger-bg);
+    color: var(--adm-danger-fg);
+    border-color: #fecaca;
+}
+
 .adm-alert i {
     margin-top: 1px;
     font-size: 1.05rem;
@@ -915,7 +931,7 @@
    AVATAR
    -------------------------------------------------------------------------- */
 .adm-avatar {
-    display: grid;
+    display: inline-grid;
     place-items: center;
     flex: 0 0 auto;
     width: 38px;
@@ -927,6 +943,12 @@
     color: var(--clr-accent-text);
     background: var(--clr-secondary);
     border-radius: 50%;
+}
+
+.adm-avatar--large {
+    width: 64px;
+    height: 64px;
+    font-size: 1.5rem;
 }
 
 .adm-person {
@@ -959,9 +981,24 @@
     color: var(--adm-ok-fg);
 }
 
+.adm-badge--warning {
+    background: var(--adm-wait-bg);
+    color: var(--adm-wait-fg);
+}
+
 .adm-badge--danger {
-    background: var(--adm-danger-bg);
+    background-color: var(--adm-danger-bg);
     color: var(--adm-danger-fg);
+}
+
+.adm-badge--male {
+    background-color: #bfdbfe;
+    color: #1e3a8a;
+}
+
+.adm-badge--female {
+    background-color: #fbcfe8;
+    color: #831843;
 }
 
 /* --------------------------------------------------------------------------
@@ -989,9 +1026,156 @@
 }
 
 .adm-label {
+    display: block;
     font-size: 0.875rem;
     font-weight: 500;
     color: var(--clr-text-main);
+}
+
+/* Textareas need a sane starting height and must only grow vertically —
+   horizontal resize breaks the form grid. */
+textarea.adm-input {
+    min-height: 90px;
+    line-height: 1.55;
+    resize: vertical;
+}
+
+/* Native select arrow is replaced with an inline SVG chevron so the control
+   matches the text inputs across browsers. */
+select.adm-input {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 2.4rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.85rem center;
+    background-size: 16px;
+    cursor: pointer;
+}
+
+/* Input with a leading icon. */
+.adm-input-icon {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.adm-input-icon > i {
+    position: absolute;
+    left: 0.85rem;
+    font-size: 1rem;
+    color: var(--clr-text-muted);
+    pointer-events: none;
+    transition: color 0.2s ease;
+}
+
+.adm-input-icon > .adm-input { padding-left: 2.5rem; }
+
+.adm-input-icon:focus-within > i { color: var(--clr-accent); }
+
+/* --------------------------------------------------------------------------
+   EMPTY STATE INSIDE A TABLE
+   -------------------------------------------------------------------------- */
+.adm-table-empty {
+    padding: 0 !important;
+}
+
+.adm-empty-state {
+    display: grid;
+    justify-items: center;
+    gap: 0.4rem;
+    padding: 3rem 1.5rem;
+    text-align: center;
+}
+
+.adm-empty-state > i {
+    font-size: 2.5rem;
+    color: #cbd5e1;
+}
+
+.adm-empty-state h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--clr-text-main);
+}
+
+.adm-empty-state p {
+    margin: 0;
+    max-width: 46ch;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--clr-text-muted);
+}
+
+.adm-empty-state .adm-btn { margin-top: 0.6rem; }
+
+.adm-stat-content { display: grid; gap: 0.1rem; }
+
+/* --------------------------------------------------------------------------
+   PAGINATION
+   -------------------------------------------------------------------------- */
+.adm-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding: 0.9rem 1.25rem;
+    border-top: 1px solid var(--clr-border);
+    background: #fcfdfe;
+}
+
+.adm-pagination-info {
+    font-size: 0.85rem;
+    color: var(--clr-text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.adm-pages {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    flex-wrap: wrap;
+}
+
+.adm-page {
+    display: inline-grid;
+    place-items: center;
+    min-width: 38px;
+    height: 38px;
+    padding: 0 0.6rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: var(--clr-text-main);
+    background: #fff;
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius-md);
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.adm-page:hover {
+    background: var(--clr-secondary);
+    border-color: #cbd5e1;
+    color: var(--clr-accent-text);
+}
+
+.adm-page[aria-current="page"] {
+    color: #fff;
+    background: var(--clr-accent);
+    border-color: var(--clr-accent);
+}
+
+/* Disabled arrows stay in the DOM so the control keeps its width, but must not
+   be focusable or clickable. */
+.adm-page[aria-disabled="true"] {
+    opacity: 0.45;
+    pointer-events: none;
+}
+
+.adm-page-gap {
+    padding: 0 0.2rem;
+    color: var(--clr-text-muted);
 }
 
 .adm-req {
@@ -1272,6 +1456,10 @@
         content: none;
     }
 
+    .adm-page-empty {
+        padding: 4rem 1.5rem;
+    }
+
     .adm-toolbar {
         padding: 0.85rem 1rem;
     }
@@ -1279,6 +1467,20 @@
     .adm-search {
         max-width: none;
     }
+
+    .adm-pagination {
+        justify-content: center;
+        padding: 0.85rem 1rem;
+    }
+
+    /* The empty-state cell is the only cell in its row, so it must not pick up
+       the card layout's label/value treatment. */
+    .adm-table tbody td.adm-table-empty {
+        display: block;
+        padding: 0;
+    }
+
+    .adm-table tbody td.adm-table-empty::before { content: none; }
 }
 
 @media (max-width: 560px) {
@@ -1401,3 +1603,610 @@
     font-size: 0.85rem;
     color: var(--clr-text-muted);
 }
+
+/* --------------------------------------------------------------------------
+   PATIENT DETAILS PAGE
+   -------------------------------------------------------------------------- */
+.adm-details-layout {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.adm-details-sidebar .adm-card {
+    padding: 1.5rem;
+}
+
+.adm-sidebar-header {
+    text-align: center;
+    border-bottom: 1px solid var(--clr-border);
+    padding-bottom: 1.25rem;
+    margin-bottom: 1.25rem;
+}
+
+.adm-sidebar-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin: 0.75rem 0 0.25rem;
+    color: var(--clr-text-main);
+}
+
+.adm-sidebar-subtitle {
+    font-size: 0.85rem;
+    color: var(--clr-text-muted);
+}
+
+.adm-info-group {
+    margin-bottom: 1rem;
+}
+.adm-info-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+    color: var(--clr-text-muted);
+    margin-bottom: 0.2rem;
+}
+.adm-info-value {
+    font-size: 0.95rem;
+    color: var(--clr-text-main);
+}
+.adm-info-value a {
+    color: var(--clr-accent);
+    text-decoration: none;
+}
+.adm-info-value a:hover {
+    text-decoration: underline;
+}
+
+/* --------------------------------------------------------------------------
+   ODONTOGRAM — FDI horseshoe (Patients/Details)
+
+   The 32 crowns sit on one ellipse that is mirrored downwards for the
+   mandible; the two halves together are what closes the horseshoe. The view
+   emits, per tooth, its centre (--x/--y as a share of the stage), its
+   rotation (--rot, so local "up" always points away from the arch centre),
+   its crown size (--w along the arch, --d across it) and the radial offset
+   of its number (--ly).
+
+   Two consequences worth knowing before editing:
+     * the number is translated inside the tooth's own rotated frame and then
+       rotated back by -1 * --rot, so it reads upright without a per-tooth
+       nudge table;
+     * every length is authored in em against .odo-stage, whose font-size is
+       a container unit — the chart scales as a single piece, so crowns and
+       numbers cannot drift into each other at any width.
+   -------------------------------------------------------------------------- */
+.adm-odontogram-card {
+    margin-bottom: 1.5rem;
+}
+
+#odontogram-container {
+    /* Same semantics as this page's timeline badges: cyan = planned,
+       amber = in progress, green = completed. */
+    --odo-tooth-bg: #ffffff;
+    --odo-tooth-line: #64748b;  /* 4.4:1 on the stage — a tooth is a control */
+    --odo-groove: #d7dfe8;
+    --odo-ink: #475569;         /* 7.2:1 */
+    --odo-ink-soft: #55637a;    /* 5.8:1 */
+    --odo-gum: #e8f2f5;
+    --odo-stage-bg: #f8fafc;
+
+    --odo-planned-bg: #cffafe;
+    --odo-planned-line: #0e7490;
+    --odo-progress-bg: #fef3c7;
+    --odo-progress-line: #b45309;
+    --odo-done-bg: #dcfce7;
+    --odo-done-line: #15803d;
+
+    container-type: inline-size;
+    max-width: 440px;
+    margin: 0 auto;
+}
+
+.odo-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 440 / 546;
+    font-size: 11px;   /* fallback: in practice the stage renders at 440px */
+    font-size: 2.5cqw; /* 1em == 11px at the 440px design width */
+    background: radial-gradient(120% 85% at 50% 50%, #fff 0%, var(--odo-stage-bg) 72%);
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius-lg);
+}
+
+.odo-arch {
+    position: absolute;
+    inset: 0;
+    pointer-events: none; /* only the crowns themselves are click targets */
+}
+
+/* Named for assistive tech in the horseshoe view; becomes a visible caption
+   in the stacked small-screen view further down. */
+.odo-arch-cap {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+/* Soft gum arc behind the crowns: an elliptical ring, clipped in half, whose
+   border straddles exactly the ellipse the teeth are placed on. */
+.odo-gum {
+    position: absolute;
+    left: 10.682%;
+    width: 78.636%;
+    height: 83.516%;
+    border: 4.18em solid var(--odo-gum); /* 46 design px, straddling the arch */
+    border-radius: 50%;
+}
+/* The cut lands on the third molar's centre, not past it, so the band ends
+   underneath a crown instead of showing a blunt rectangular edge. */
+.odo-arch--upper .odo-gum { top: 4.304%;  clip-path: inset(0 0 54% 0); }
+.odo-arch--lower .odo-gum { top: 12.179%; clip-path: inset(54% 0 0 0); }
+
+/* The four corners are the only empty space on a horseshoe — quadrant tags
+   go there so the FDI leading digit is never a guess. */
+.odo-quad {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35em;
+    font-size: 0.9em;
+    font-weight: 600;
+    color: var(--odo-ink-soft);
+    white-space: nowrap;
+}
+.odo-quad b {
+    display: inline-grid;
+    place-items: center;
+    width: 1.6em;
+    height: 1.6em;
+    border-radius: 50%;
+    background: var(--odo-gum);
+    color: var(--odo-ink);
+}
+.odo-quad--q1 { left: 2.5%;  top: 3.2%; }
+.odo-quad--q2 { right: 2.5%; top: 3.2%; }
+.odo-quad--q3 { right: 2.5%; bottom: 3.2%; }
+.odo-quad--q4 { left: 2.5%;  bottom: 3.2%; }
+
+.adm-tooth {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--w);
+    height: var(--d);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    color: inherit;
+    cursor: pointer;
+    pointer-events: auto;
+    z-index: 1;
+    transform: translate(-50%, -50%) rotate(var(--rot));
+    transition: transform .18s ease;
+}
+
+/* Grows the pointer target a little without letting neighbours steal each
+   other's clicks — adjacent crowns are only ~6 design px apart. */
+.adm-tooth::after {
+    content: "";
+    position: absolute;
+    inset: -0.25em;
+    border-radius: 0.7em;
+}
+
+.adm-tooth:hover,
+.adm-tooth:focus-visible,
+.adm-tooth.is-selected { z-index: 6; }
+
+.adm-tooth:hover { transform: translate(-50%, -50%) rotate(var(--rot)) scale(1.12); }
+
+.adm-tooth-visual {
+    position: absolute;
+    inset: 0;
+    background: var(--odo-tooth-bg);
+    border: 0.14em solid var(--odo-tooth-line);
+    box-shadow: 0 0.09em 0.18em rgba(15, 23, 42, .09);
+    transition: background-color .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+
+/* Occlusal outlines. Local "up" is the labial/buccal face, "down" the
+   lingual one, which is why the rounding is asymmetric on anterior teeth. */
+[data-type="incisor"]  .adm-tooth-visual { border-radius: 18% 18% 50% 50%; }
+[data-type="canine"]   .adm-tooth-visual { border-radius: 46% 46% 36% 36%; }
+[data-type="premolar"] .adm-tooth-visual { border-radius: 34%; }
+[data-type="molar"]    .adm-tooth-visual { border-radius: 28%; }
+
+[data-type="premolar"] .adm-tooth-visual::before,
+[data-type="molar"] .adm-tooth-visual::before,
+[data-type="molar"] .adm-tooth-visual::after {
+    content: "";
+    position: absolute;
+    background: var(--odo-groove);
+    border-radius: 1em;
+}
+[data-type="premolar"] .adm-tooth-visual::before,
+[data-type="molar"] .adm-tooth-visual::before {
+    left: 31%;
+    right: 31%;
+    top: 50%;
+    height: 0.09em;
+    margin-top: -0.045em;
+}
+[data-type="molar"] .adm-tooth-visual::after {
+    top: 31%;
+    bottom: 31%;
+    left: 50%;
+    width: 0.09em;
+    margin-left: -0.045em;
+}
+
+.adm-tooth-num {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    /* Offset radially in the tooth's frame, then rotated back upright.
+       --ly is negative for anterior teeth (number outside the arch) and
+       positive for posterior ones (number inside), so a number never lands
+       on a neighbouring crown nor runs off the stage.
+       Keep this rule at font-size 1em: --ly is expressed in em. */
+    transform: translate(-50%, -50%) translate(0, var(--ly)) rotate(calc(-1 * var(--rot)));
+    font-size: 1em;
+    font-weight: 600;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    color: var(--odo-ink);
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+/* Status — each one carries a second, non-colour cue (dashed / hatched /
+   thicker outline) so the chart still reads without colour vision. */
+.adm-tooth.status-planned .adm-tooth-visual {
+    background-color: var(--odo-planned-bg);
+    border-color: var(--odo-planned-line);
+    border-style: dashed;
+}
+.adm-tooth.status-inprogress .adm-tooth-visual {
+    background-color: var(--odo-progress-bg);
+    background-image: repeating-linear-gradient(45deg,
+        rgba(180, 83, 9, .30) 0 0.18em, rgba(180, 83, 9, 0) 0.18em 0.42em);
+    border-color: var(--odo-progress-line);
+}
+.adm-tooth.status-completed .adm-tooth-visual {
+    background-color: var(--odo-done-bg);
+    border-color: var(--odo-done-line);
+    border-width: 0.2em;
+}
+.adm-tooth.status-planned .adm-tooth-num,
+.adm-tooth.status-inprogress .adm-tooth-num,
+.adm-tooth.status-completed .adm-tooth-num {
+    color: #0f172a;
+    font-weight: 700;
+}
+
+.adm-tooth:hover .adm-tooth-visual { border-color: var(--clr-accent); }
+
+.adm-tooth:focus-visible { outline: none; }
+.adm-tooth:focus-visible .adm-tooth-visual {
+    outline: 0.22em solid var(--clr-accent);
+    outline-offset: 0.14em;
+}
+
+/* Hook for a future "select a tooth" interaction; add/remove .is-selected. */
+.adm-tooth.is-selected .adm-tooth-visual {
+    border-color: var(--clr-accent);
+    box-shadow: 0 0 0 0.22em rgba(10, 162, 192, .35);
+}
+
+.odo-legend {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .45rem 1.15rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: .8rem;
+    color: var(--clr-text-muted);
+}
+.odo-legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+}
+.odo-key {
+    width: 15px;
+    height: 15px;
+    flex: none;
+    border-radius: 5px;
+    background: var(--odo-tooth-bg);
+    border: 1.5px solid var(--odo-tooth-line);
+}
+.odo-key--planned {
+    background: var(--odo-planned-bg);
+    border-color: var(--odo-planned-line);
+    border-style: dashed;
+}
+.odo-key--inprogress {
+    background-color: var(--odo-progress-bg);
+    background-image: repeating-linear-gradient(45deg,
+        rgba(180, 83, 9, .30) 0 2px, rgba(180, 83, 9, 0) 2px 4.5px);
+    border-color: var(--odo-progress-line);
+}
+.odo-key--completed {
+    background: var(--odo-done-bg);
+    border-color: var(--odo-done-line);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .adm-tooth,
+    .adm-tooth-visual { transition: none; }
+    .adm-tooth:hover { transform: translate(-50%, -50%) rotate(var(--rot)); }
+}
+
+/* Below this width the horseshoe would shrink the numbers past legibility, so
+   the same markup falls back to the classic paper chart: one row per quadrant,
+   eight columns, which also gives every crown a far bigger touch target. */
+@media (max-width: 480px) {
+    #odontogram-container { max-width: none; }
+
+    .odo-stage {
+        aspect-ratio: auto;
+        font-size: 12px;
+        display: grid;
+        gap: 1.25rem;
+        padding: 1rem .5rem;
+    }
+
+    .odo-quad,
+    .odo-gum { display: none; }
+
+    /* Eight columns means the row break lands exactly on the midline, so the
+       two rows are the two quadrants — no filler element needed. */
+    .odo-arch {
+        position: static;
+        display: grid;
+        grid-template-columns: repeat(8, 1fr);
+        justify-items: center;
+        gap: .35em 2px;
+        pointer-events: auto;
+    }
+
+    .odo-arch-cap {
+        position: static;
+        width: auto;
+        height: auto;
+        overflow: visible;
+        clip-path: none;
+        grid-column: 1 / -1;
+        text-align: center;
+        font-size: .8rem;
+        font-weight: 600;
+        color: var(--clr-text-muted);
+    }
+
+    /* relative, not static: the crown and its ::after hit area are absolutely
+       positioned children, and a static parent would hand them the card as
+       their containing block — which stretches the invisible hit area over the
+       whole card and lets it swallow every click. */
+    .adm-tooth {
+        position: relative;
+        left: auto;
+        top: auto;
+        transform: none;
+        width: 100%;
+        height: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: .3em;
+        padding: .35em 0;
+    }
+    .odo-arch--lower .adm-tooth { flex-direction: column-reverse; }
+    .adm-tooth:hover { transform: none; }
+    .adm-tooth::after { inset: 0; }
+
+    /* Uniform crowns here: unrotated, the anatomical radii would read
+       upside-down on the lower jaw. */
+    .odo-arch .adm-tooth-visual {
+        position: relative; /* keeps the occlusal grooves anchored to the crown */
+        width: 100%;
+        max-width: 2.7em;
+        height: 2.9em;
+        margin: 0 auto;
+        border-radius: .45em;
+    }
+    .adm-tooth-num {
+        position: static;
+        transform: none;
+        font-size: .95em;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   NOTES & TIMELINE
+   -------------------------------------------------------------------------- */
+.adm-note-card {
+    margin-bottom: 1.5rem;
+    padding: 1.25rem;
+}
+
+.adm-note-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 0.75rem;
+}
+
+.adm-timeline-container {
+    background: #fff;
+    border: 1px solid var(--clr-border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    padding: 1.5rem;
+}
+
+.adm-timeline-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    border-bottom: 1px solid var(--clr-border);
+    padding-bottom: 1rem;
+}
+.adm-timeline-header h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+.adm-timeline-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.adm-timeline {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+}
+
+.adm-timeline::before {
+    content: '';
+    position: absolute;
+    left: 19px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: #e2e8f0;
+}
+
+.adm-timeline-item {
+    position: relative;
+    padding-left: 3rem;
+    margin-bottom: 1.5rem;
+}
+.adm-timeline-item:last-child { margin-bottom: 0; }
+
+.adm-timeline-marker {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 40px;
+    height: 40px;
+    background: #f1f5f9;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #64748b;
+    z-index: 1;
+}
+.adm-timeline-marker--procedure {
+    background: var(--clr-secondary);
+    color: var(--clr-accent);
+}
+
+.adm-timeline-content {
+    padding: 1rem;
+    border-radius: var(--radius-md);
+}
+
+.adm-timeline-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+.adm-timeline-time {
+    font-size: 0.8rem;
+    color: var(--clr-text-muted);
+}
+.adm-timeline-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0 0 0.5rem;
+    color: var(--clr-text-main);
+}
+.adm-timeline-desc {
+    font-size: 0.9rem;
+    color: var(--clr-text-main);
+    line-height: 1.5;
+    margin: 0;
+}
+
+.adm-timeline-more {
+    text-align: center;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--clr-border);
+}
+
+/* --------------------------------------------------------------------------
+   DIALOGS / MODALS
+   -------------------------------------------------------------------------- */
+.adm-dialog {
+    border: none;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    padding: 0;
+    max-width: 500px;
+    width: 100%;
+    background: #fff;
+}
+.adm-dialog::backdrop {
+    background: rgba(15, 23, 42, 0.4);
+    backdrop-filter: blur(2px);
+}
+.adm-dialog-body {
+    padding: 1.5rem;
+}
+.adm-dialog h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin: 0 0 1.25rem;
+    color: var(--clr-text-main);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+.adm-dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.75rem;
+}
+
+@media (max-width: 900px) {
+    .adm-details-layout { grid-template-columns: 1fr; }
+}
+
+
+/* KEBAB MENU */
+.adm-kebab-menu { position: relative; display: inline-block; }
+.adm-kebab-btn { 
+    background: transparent; border: none; color: var(--clr-text-muted); 
+    cursor: pointer; padding: 6px; border-radius: 6px; transition: all 0.2s ease; display: flex; align-items: center; justify-content: center;
+}
+.adm-kebab-btn:hover { background: #f1f5f9; color: var(--clr-text-main); }
+.adm-kebab-dropdown { 
+    display: none; position: absolute; right: 0; top: 100%; background: #fff; min-width: 140px; 
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1); 
+    border: 1px solid #e2e8f0; border-radius: 8px; z-index: 100; padding: 0.5rem 0; overflow: hidden;
+}
+.adm-kebab-dropdown.show { display: block; animation: fadeInMenu 0.15s ease-out forwards; }
+@keyframes fadeInMenu { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+.adm-kebab-item { 
+    display: flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1.2rem; color: #334155; 
+    text-decoration: none; font-size: 0.9rem; font-weight: 500; cursor: pointer; transition: all 0.2s ease;
+}
+.adm-kebab-item:hover { background: #f8fafc; color: #0f172a; }
+.adm-kebab-item--danger { color: #ef4444; border-top: 1px solid #f1f5f9; margin-top: 0.25rem; }
+.adm-kebab-item--danger:hover { background: #fef2f2; color: #dc2626; }
+danger { color: #ef4444; }

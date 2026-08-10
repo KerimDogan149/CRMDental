@@ -1,0 +1,78 @@
+@model CRMDental.Web.Models.Patient
+@*
+    Shared field block for Create and Edit, so the two forms cannot drift apart.
+*@
+
+<div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
+
+<div class="adm-form-grid">
+    <div class="adm-field">
+        <label asp-for="FirstName" class="adm-label">
+            Ad <span class="adm-req" aria-hidden="true">*</span>
+        </label>
+        <input asp-for="FirstName" class="adm-input" autocomplete="given-name"
+               placeholder="Örn: Ayşe" required />
+        <span asp-validation-for="FirstName"></span>
+    </div>
+
+    <div class="adm-field">
+        <label asp-for="LastName" class="adm-label">
+            Soyad <span class="adm-req" aria-hidden="true">*</span>
+        </label>
+        <input asp-for="LastName" class="adm-input" autocomplete="family-name"
+               placeholder="Örn: Demir" required />
+        <span asp-validation-for="LastName"></span>
+    </div>
+
+    <div class="adm-field">
+        <label asp-for="Phone" class="adm-label">
+            Telefon Numarası <span class="adm-req" aria-hidden="true">*</span>
+        </label>
+        <div class="adm-input-icon">
+            <i class="bi bi-telephone" aria-hidden="true"></i>
+            <input asp-for="Phone" class="adm-input adm-phone-mask" type="tel"
+                   inputmode="tel" autocomplete="tel" placeholder="(5XX) XXX XX XX" required />
+        </div>
+        <span asp-validation-for="Phone"></span>
+    </div>
+
+    <div class="adm-field">
+        <label asp-for="IdentityNumber" class="adm-label">TC Kimlik No</label>
+        <input asp-for="IdentityNumber" class="adm-input" inputmode="numeric"
+               maxlength="11" placeholder="11 haneli" />
+        <span asp-validation-for="IdentityNumber"></span>
+        <span class="adm-help">Opsiyonel.</span>
+    </div>
+
+    <div class="adm-field">
+        <label asp-for="DateOfBirth" class="adm-label">Doğum Tarihi</label>
+        @*
+            asp-format keeps the value in the yyyy-MM-dd shape a date input
+            requires; without it a non-invariant culture renders dd.MM.yyyy and
+            the field loads blank.
+        *@
+        <input asp-for="DateOfBirth" class="adm-input" type="date"
+               asp-format="{0:yyyy-MM-dd}" max="@DateTime.Today.ToString("yyyy-MM-dd")" />
+        <span asp-validation-for="DateOfBirth"></span>
+        <span class="adm-help">Opsiyonel.</span>
+    </div>
+
+    <div class="adm-field">
+        <label asp-for="Gender" class="adm-label">Cinsiyet</label>
+        <select asp-for="Gender" class="adm-input">
+            <option value="">Seçiniz</option>
+            <option value="Kadın">Kadın</option>
+            <option value="Erkek">Erkek</option>
+        </select>
+        <span asp-validation-for="Gender"></span>
+        <span class="adm-help">Opsiyonel.</span>
+    </div>
+
+    <div class="adm-field adm-form-row--full">
+        <label asp-for="GeneralNote" class="adm-label">Genel Not</label>
+        <textarea asp-for="GeneralNote" class="adm-input" rows="3"
+                  placeholder="Alerji, kronik rahatsızlık veya hatırlatmak istediğiniz bir not…"></textarea>
+        <span asp-validation-for="GeneralNote"></span>
+        <span class="adm-help">Opsiyonel. Hasta kartında görünür.</span>
+    </div>
+</div>

@@ -58,7 +58,7 @@ window.AdminDoctors = (function () {
                 if (hit) { visible++; }
             });
 
-            if (noResults) { noResults.hidden = visible !== 0 || rows.length === 0; }
+            if (noResults) { noResults.hidden = visible !== 0; }
         }
 
         filterButtons.forEach(function (btn) {

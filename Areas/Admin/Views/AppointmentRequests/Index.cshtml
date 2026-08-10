@@ -21,14 +21,6 @@
     </div>
 </div>
 
-@if (TempData["SuccessMessage"] != null)
-{
-    <div class="adm-alert" role="status">
-        <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
-        <div>@TempData["SuccessMessage"]</div>
-    </div>
-}
-
 @if (total > 0)
 {
     <div class="adm-stats">
@@ -120,7 +112,7 @@
                 <i class="bi bi-chevron-down" style="position: absolute; right: 0.8rem; left: auto; pointer-events: none;" aria-hidden="true"></i>
             </div>
 
-            <div style="display: flex; gap: 0.5rem; margin-right: auto;">
+            <div style="display: flex; gap: 0.5rem; margin-left: auto;">
                 <button type="submit" class="adm-btn adm-btn--primary">
                     <i class="bi bi-funnel" aria-hidden="true"></i> Filtrele
                 </button>
@@ -181,7 +173,9 @@
                             </td>
 
                             <td data-label="Telefon">
-                                <a href="tel:@item.Phone" class="adm-phone-link">@item.Phone</a>
+                                <a href="tel:@item.Phone" class="adm-phone-link">
+                                    <i class="bi bi-telephone" style="margin-right: 4px;"></i>@item.Phone
+                                </a>
                             </td>
 
                             <td data-label="Tedavi" class="adm-cell-muted">
@@ -248,61 +242,60 @@
 
     @if (Model.TotalPages > 1)
     {
-        int maxPagesToShow = 5;
-        int startPage = Math.Max(1, Model.CurrentPage - maxPagesToShow / 2);
-        int endPage = Math.Min(Model.TotalPages, startPage + maxPagesToShow - 1);
-        
-        if (endPage - startPage + 1 < maxPagesToShow)
+        string BuildUrl(int pageIndex)
         {
-            startPage = Math.Max(1, endPage - maxPagesToShow + 1);
+            var qs = $"?page={pageIndex}";
+            if (!string.IsNullOrEmpty(Model.SearchName)) qs += $"&searchName={Uri.EscapeDataString(Model.SearchName)}";
+            if (!string.IsNullOrEmpty(Model.SearchPhone)) qs += $"&searchPhone={Uri.EscapeDataString(Model.SearchPhone)}";
+            if (!string.IsNullOrEmpty(Model.SearchTreatment)) qs += $"&searchTreatment={Uri.EscapeDataString(Model.SearchTreatment)}";
+            qs += $"&filterRead={Model.FilterRead}&filterCalled={Model.FilterCalled}";
+            return qs;
         }
 
-        <div class="adm-pagination" style="display: flex; gap: 0.5rem; justify-content: center; align-items: center; padding: 1.5rem 0; border-top: 1px solid var(--clr-border);">
+        <nav class="adm-pagination" aria-label="Sayfalar" style="display: flex; flex-direction: column; align-items: center; gap: 1rem; padding: 1.5rem 0; border-top: 1px solid var(--clr-border);">
             
-            @if (Model.CurrentPage > 1)
-            {
-                <a href="?page=@(Model.CurrentPage - 1)&searchName=@Uri.EscapeDataString(Model.SearchName ?? "")&searchPhone=@Uri.EscapeDataString(Model.SearchPhone ?? "")&searchTreatment=@Uri.EscapeDataString(Model.SearchTreatment ?? "")&filterRead=@Model.FilterRead&filterCalled=@Model.FilterCalled" 
-                   class="adm-btn" title="Önceki Sayfa">
+            <div class="adm-pages" style="display: flex; gap: 0.5rem; justify-content: center; align-items: center;">
+                <a href="@(Model.CurrentPage > 1 ? BuildUrl(Model.CurrentPage - 1) : "#")" 
+                   class="adm-btn" 
+                   style="min-width: 40px; padding: 0.5rem; justify-content: center; @(Model.CurrentPage <= 1 ? "pointer-events: none; opacity: 0.5;" : "")"
+                   aria-label="Önceki sayfa">
                     <i class="bi bi-chevron-left" aria-hidden="true"></i>
                 </a>
-            }
 
-            @if (startPage > 1)
-            {
-                <a href="?page=1&searchName=@Uri.EscapeDataString(Model.SearchName ?? "")&searchPhone=@Uri.EscapeDataString(Model.SearchPhone ?? "")&searchTreatment=@Uri.EscapeDataString(Model.SearchTreatment ?? "")&filterRead=@Model.FilterRead&filterCalled=@Model.FilterCalled" class="adm-btn" style="min-width: 40px; justify-content: center;">1</a>
-                @if (startPage > 2)
-                {
-                    <span style="color: var(--clr-text-muted); padding: 0 0.25rem;">&hellip;</span>
-                }
-            }
+                <form method="get" action="/Admin/AppointmentRequests" style="display: flex; margin: 0; align-items: center;">
+                    @if (!string.IsNullOrEmpty(Model.SearchName))
+                    {
+                        <input type="hidden" name="searchName" value="@Model.SearchName" />
+                    }
+                    @if (!string.IsNullOrEmpty(Model.SearchPhone))
+                    {
+                        <input type="hidden" name="searchPhone" value="@Model.SearchPhone" />
+                    }
+                    @if (!string.IsNullOrEmpty(Model.SearchTreatment))
+                    {
+                        <input type="hidden" name="searchTreatment" value="@Model.SearchTreatment" />
+                    }
+                    <input type="hidden" name="filterRead" value="@Model.FilterRead" />
+                    <input type="hidden" name="filterCalled" value="@Model.FilterCalled" />
+                    
+                    <input type="number" name="page" value="@Model.CurrentPage" min="1" max="@Model.TotalPages" 
+                           class="adm-input" 
+                           style="width: 60px; text-align: center; padding: 0.5rem; border-radius: 6px;"
+                           aria-label="Gitmek istediğiniz sayfa" />
+                </form>
 
-            @for (int i = startPage; i <= endPage; i++)
-            {
-                <a href="?page=@i&searchName=@Uri.EscapeDataString(Model.SearchName ?? "")&searchPhone=@Uri.EscapeDataString(Model.SearchPhone ?? "")&searchTreatment=@Uri.EscapeDataString(Model.SearchTreatment ?? "")&filterRead=@Model.FilterRead&filterCalled=@Model.FilterCalled" 
-                   class="adm-btn @(i == Model.CurrentPage ? "adm-btn--primary" : "")" 
-                   style="min-width: 40px; padding: 0.5rem; justify-content: center;">
-                    @i
-                </a>
-            }
-
-            @if (endPage < Model.TotalPages)
-            {
-                @if (endPage < Model.TotalPages - 1)
-                {
-                    <span style="color: var(--clr-text-muted); padding: 0 0.25rem;">&hellip;</span>
-                }
-                <a href="?page=@Model.TotalPages&searchName=@Uri.EscapeDataString(Model.SearchName ?? "")&searchPhone=@Uri.EscapeDataString(Model.SearchPhone ?? "")&searchTreatment=@Uri.EscapeDataString(Model.SearchTreatment ?? "")&filterRead=@Model.FilterRead&filterCalled=@Model.FilterCalled" class="adm-btn" style="min-width: 40px; justify-content: center;">@Model.TotalPages</a>
-            }
-
-            @if (Model.CurrentPage < Model.TotalPages)
-            {
-                <a href="?page=@(Model.CurrentPage + 1)&searchName=@Uri.EscapeDataString(Model.SearchName ?? "")&searchPhone=@Uri.EscapeDataString(Model.SearchPhone ?? "")&searchTreatment=@Uri.EscapeDataString(Model.SearchTreatment ?? "")&filterRead=@Model.FilterRead&filterCalled=@Model.FilterCalled" 
-                   class="adm-btn" title="Sonraki Sayfa">
+                <a href="@(Model.CurrentPage < Model.TotalPages ? BuildUrl(Model.CurrentPage + 1) : "#")" 
+                   class="adm-btn" 
+                   style="min-width: 40px; padding: 0.5rem; justify-content: center; @(Model.CurrentPage >= Model.TotalPages ? "pointer-events: none; opacity: 0.5;" : "")"
+                   aria-label="Sonraki sayfa">
                     <i class="bi bi-chevron-right" aria-hidden="true"></i>
                 </a>
-            }
+            </div>
 
-        </div>
+            <div class="adm-pagination-info" style="color: var(--clr-text-muted); font-size: 0.875rem;">
+                Sayfa @Model.CurrentPage / @Model.TotalPages
+            </div>
+        </nav>
     }
 
     @if (total == 0)
@@ -319,7 +312,9 @@
             <i class="bi bi-search" aria-hidden="true"></i>
             <h3>Sonuç bulunamadı</h3>
             <p>Arama veya filtre kriterlerine uyan talep yok. Filtreyi temizleyip tekrar deneyin.</p>
-            <a href="/Admin/AppointmentRequests" class="adm-btn" style="margin-top: 1rem;">Tümünü Göster</a>
+            <a href="/Admin/AppointmentRequests" class="adm-btn adm-btn--danger" style="margin-top: 1rem;">
+                <i class="bi bi-x-circle" aria-hidden="true" style="font-size: 1.1rem; color: inherit; margin-bottom: 0;"></i> Filtreleri Temizle
+            </a>
         </div>
     }
 </div>

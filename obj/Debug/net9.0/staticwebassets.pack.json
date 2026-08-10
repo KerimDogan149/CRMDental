@@ -5,6 +5,10 @@
       "PackagePath": "staticwebassets\\CRMDental.j4bjt8as5q.bundle.scp.css"
     },
     {
+      "Id": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\wwwroot\\css\\admin-doctors.css",
+      "PackagePath": "staticwebassets\\css\\admin-doctors.css"
+    },
+    {
       "Id": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\wwwroot\\css\\admin.css",
       "PackagePath": "staticwebassets\\css\\admin.css"
     },
@@ -19,6 +23,14 @@
     {
       "Id": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\wwwroot\\js\\admin-doctors.js",
       "PackagePath": "staticwebassets\\js\\admin-doctors.js"
+    },
+    {
+      "Id": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\wwwroot\\js\\admin-patient-details.js",
+      "PackagePath": "staticwebassets\\js\\admin-patient-details.js"
+    },
+    {
+      "Id": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\wwwroot\\js\\admin-patients.js",
+      "PackagePath": "staticwebassets\\js\\admin-patients.js"
     },
     {
       "Id": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\wwwroot\\js\\admin-requests.js",

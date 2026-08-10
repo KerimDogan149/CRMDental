@@ -2253,5 +2253,8 @@ c:\Users\kerim\.gemini\antigravity-ide\scratch\CRMDental\obj\Debug\net9.0\compre
 C:\Users\kerim\.gemini\antigravity-ide\scratch\CRMDental\obj\Debug\net9.0\CRMDental.sourcelink.json
 C:\Users\kerim\.gemini\antigravity-ide\scratch\CRMDental\obj\Debug\net9.0\compressed\78tjnhxk9l-y7loppi41m.gz
 C:\Users\kerim\.gemini\antigravity-ide\scratch\CRMDental\obj\Debug\net9.0\compressed\boxon9dynk-66zusjyap6.gz
-C:\Users\kerim\.gemini\antigravity-ide\scratch\CRMDental\obj\Debug\net9.0\compressed\aq70p5bkif-eakwwqbfd7.gz
-C:\Users\kerim\.gemini\antigravity-ide\scratch\CRMDental\obj\Debug\net9.0\compressed\sh8bmpfnrz-v7fysxg67f.gz
+C:\Users\kerim\.gemini\antigravity-ide\scratch\CRMDental\obj\Debug\net9.0\compressed\82r6sx7zfa-amqmi976zv.gz
+C:\Users\kerim\.gemini\antigravity-ide\scratch\CRMDental\obj\Debug\net9.0\compressed\sh8bmpfnrz-4op2ybjcvz.gz
+C:\Users\kerim\.gemini\antigravity-ide\scratch\CRMDental\obj\Debug\net9.0\compressed\mfaeq8i613-fhf9jsucv1.gz
+C:\Users\kerim\.gemini\antigravity-ide\scratch\CRMDental\obj\Debug\net9.0\compressed\aq70p5bkif-dcb0bjqhtn.gz
+C:\Users\kerim\.gemini\antigravity-ide\scratch\CRMDental\obj\Debug\net9.0\compressed\2c1u2vj7al-6mx8apqx3o.gz

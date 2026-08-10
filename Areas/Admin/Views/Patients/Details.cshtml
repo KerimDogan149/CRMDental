@@ -1,0 +1,742 @@
+@model CRMDental.Web.ViewModels.PatientDetailsViewModel
+@using System.Globalization
+@{
+    ViewData["Title"] = Model.Patient.FullName + " - Detaylar";
+    var tr = new CultureInfo("tr-TR");
+}
+
+<div class="adm-page-head" style="display: flex; justify-content: space-between; align-items: center;">
+    <div>
+        <h1 class="adm-title">Hasta Panosu</h1>
+    </div>
+    <div>
+        <a asp-action="Index" class="adm-back">
+            <i class="bi bi-arrow-left" aria-hidden="true"></i> Hastalara Dön
+        </a>
+    </div>
+</div>
+
+<div class="adm-details-layout">
+    <!-- SOL PANEL: HASTA BİLGİLERİ -->
+    <aside class="adm-details-sidebar">
+        <div class="adm-card">
+            <div class="adm-sidebar-header">
+                <span class="adm-avatar adm-avatar--large">@(Model.Patient.FirstName.Substring(0,1))@(Model.Patient.LastName.Substring(0,1))</span>
+                <h2 class="adm-sidebar-title">@Model.Patient.FullName</h2>
+                <div class="adm-sidebar-subtitle">Kayıt: @Model.Patient.CreatedAt.ToString("dd MMM yyyy", tr)</div>
+            </div>
+            <div class="adm-sidebar-body">
+                <div class="adm-info-group">
+                    <div class="adm-info-label">TC Kimlik</div>
+                    <div class="adm-info-value">@(string.IsNullOrEmpty(Model.Patient.IdentityNumber) ? "-" : Model.Patient.IdentityNumber)</div>
+                </div>
+                <div class="adm-info-group">
+                    <div class="adm-info-label">Telefon</div>
+                    <div class="adm-info-value">
+                        <a href="tel:@Model.Patient.Phone">@Model.Patient.Phone</a>
+                    </div>
+                </div>
+                <div class="adm-info-group">
+                    <div class="adm-info-label">Doğum Tarihi</div>
+                    <div class="adm-info-value">@(Model.Patient.DateOfBirth?.ToString("dd MMM yyyy", tr) ?? "-")</div>
+                </div>
+                <div class="adm-info-group">
+                    <div class="adm-info-label">Cinsiyet</div>
+                    <div class="adm-info-value">@(string.IsNullOrEmpty(Model.Patient.Gender) ? "-" : Model.Patient.Gender)</div>
+                </div>
+                <div class="adm-info-group">
+                    <div class="adm-info-label">Genel Not</div>
+                    <div class="adm-info-value" style="font-size: 0.9rem; line-height: 1.5;">
+                        @(string.IsNullOrEmpty(Model.Patient.GeneralNote) ? "-" : Model.Patient.GeneralNote)
+                    </div>
+                </div>
+                
+                <a asp-action="Edit" asp-route-id="@Model.Patient.Id" class="adm-btn adm-btn--warning" style="width: 100%; justify-content: center; margin-top: 1rem;">
+                    <i class="bi bi-pencil" aria-hidden="true"></i> Bilgileri Düzenle
+                </a>
+            </div>
+        </div>
+    </aside>
+
+    <!-- SAĞ PANEL: ODONTOGRAM, NOTLAR, TİMELİNE -->
+    <main class="adm-details-main">
+        
+        <!-- 1. ODONTOGRAM (DİŞ HARİTASI) -->
+        <div class="adm-card adm-odontogram-card">
+            <div class="adm-card-header" style="display: flex; align-items: center; gap: 0.5rem; padding: 1rem 1.25rem;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--clr-text-main);">
+                  <path d="M12 21c-2.4 0-4.5-1.8-4.9-4.2L6.8 14c-.6-2.5 1-5.1 3.5-5.6 1.4-.3 2.8.2 3.7 1.2.9-1 2.3-1.5 3.7-1.2 2.5.5 4.1 3 3.5 5.6l-.3 2.7c-.4 2.5-2.5 4.3-4.9 4.3H12z"/>
+                  <path d="M9 13.5v-3c0-1.7 1.3-3 3-3s3 1.3 3 3v3"/>
+                </svg>
+                <h3 class="adm-card-title" style="margin: 0;">Diş Haritası (Odontogram)</h3>
+            </div>
+            <div class="adm-card-body">
+                @{
+                    // ---- Odontogram geometry -------------------------------------------
+                    // FDI numbering in the examiner's view, so quadrant 1 is on the left.
+                    // Every crown is placed on ONE ellipse (Rx x Ry) inside a 440x530
+                    // design box; the same ellipse mirrored below closes the horseshoe.
+                    // Angles are not evenly spaced: they come from real mesiodistal crown
+                    // widths mapped onto the ellipse's arc length, which is what keeps the
+                    // incisors tight at the midline and lets the molars fan out.
+                    // Lengths are authored in design px and divided by Em, because the
+                    // stage sizes itself in container units.
+                    // Rx < Ry on purpose: a real arch is roughly 55 mm wide but 45 mm
+                    // deep per side, so a near-circle reads as a ring rather than a jaw.
+                    const double BoxW = 440d, BoxH = 546d, MidX = 220d;
+                    const double Rx = 150d, Ry = 205d;
+                    const double UpperCy = 251.5d, LowerCy = 294.5d; // mirrored about BoxH/2
+                    const double Em = 11d;       // .odo-stage font-size at the design width
+                    const double LabelGap = 16d; // crown edge -> centre of its number
+
+                    // index 0..7 == central incisor .. third molar
+                    double[] toothAngle = { 7.0, 19.2, 30.1, 40.7, 50.3, 61.4, 73.7, 84.8 };
+                    double[] toothWidth = { 31, 24, 28, 26, 25, 37, 35, 31 }; // along the arch
+                    double[] toothDepth = { 26, 22, 30, 33, 33, 41, 39, 37 }; // across the arch
+                    string[] toothKind = { "incisor", "incisor", "canine", "premolar", "premolar", "molar", "molar", "molar" };
+
+                    // The server culture is not pinned, so a Turkish locale would emit
+                    // "3,3em" and silently break every custom property.
+                    static string N(double v) => v.ToString("0.###", CultureInfo.InvariantCulture);
+
+                    // A jaw is read the way a chart is written: distal -> midline -> distal.
+                    static List<(int q, int i)> Jaw(int leftQuadrant, int rightQuadrant)
+                    {
+                        var row = new List<(int q, int i)>(16);
+                        for (var i = 7; i >= 0; i--) { row.Add((leftQuadrant, i)); }
+                        for (var i = 0; i <= 7; i++) { row.Add((rightQuadrant, i)); }
+                        return row;
+                    }
+
+                    var latestProcedures = Model.Activities
+                        .Where(a => a.ActivityType == "Procedure" && !string.IsNullOrEmpty(a.ToothNumber))
+                        .GroupBy(a => a.ToothNumber)
+                        .ToDictionary(
+                            g => g.Key!, 
+                            g => {
+                                var statuses = g.Select(x => x.ProcedureStatus).ToList();
+                                if (statuses.Contains("InProgress")) return "InProgress";
+                                if (statuses.Contains("Planned")) return "Planned";
+                                if (statuses.Contains("Completed")) return "Completed";
+                                return "";
+                            }
+                        );
+                }
+
+                <div id="odontogram-container">
+                    <div class="odo-stage">
+                        <span class="odo-quad odo-quad--q1"><b>1</b> Üst sağ</span>
+                        <span class="odo-quad odo-quad--q2"><b>2</b> Üst sol</span>
+                        <span class="odo-quad odo-quad--q3"><b>3</b> Alt sol</span>
+                        <span class="odo-quad odo-quad--q4"><b>4</b> Alt sağ</span>
+
+                        @foreach (var jaw in new[] { "upper", "lower" })
+                        {
+                            var isLower = jaw == "lower";
+                            var capId = "odoCap-" + jaw;
+
+                            <div class="odo-arch odo-arch--@jaw" role="group" aria-labelledby="@capId">
+                                <span class="odo-arch-cap" id="@capId">@(isLower ? "Alt çene" : "Üst çene")</span>
+                                <span class="odo-gum" aria-hidden="true"></span>
+
+                                @foreach (var (q, i) in isLower ? Jaw(4, 3) : Jaw(1, 2))
+                                {
+                                    var rad = toothAngle[i] * Math.PI / 180d;
+                                    var isRight = q == 2 || q == 3;
+
+                                    var x = MidX + (isRight ? 1 : -1) * Rx * Math.Sin(rad);
+                                    var y = isLower
+                                        ? LowerCy + Ry * Math.Cos(rad)
+                                        : UpperCy - Ry * Math.Cos(rad);
+
+                                    // Local "up" must point away from the arch centre.
+                                    var rot = q switch
+                                    {
+                                        1 => -toothAngle[i],
+                                        2 => toothAngle[i],
+                                        3 => 180d - toothAngle[i],
+                                        _ => 180d + toothAngle[i]
+                                    };
+
+                                    // Anterior numbers sit outside the arch, posterior ones
+                                    // inside it — the only placement where neither collides
+                                    // with a neighbouring crown.
+                                    var ly = (toothDepth[i] / 2d + LabelGap) * (i < 3 ? -1 : 1);
+                                    var num = q * 10 + i + 1;
+                                    var toothStr = num.ToString();
+                                    
+                                    var statusClass = "";
+                                    if (latestProcedures.TryGetValue(toothStr, out var status))
+                                    {
+                                        statusClass = status switch {
+                                            "Planned" => "status-planned",
+                                            "InProgress" => "status-inprogress",
+                                            "Completed" => "status-completed",
+                                            _ => ""
+                                        };
+                                    }
+
+                                    <button type="button" class="adm-tooth @statusClass" data-tooth="@num" data-type="@toothKind[i]"
+                                            style="--x:@N(x / BoxW * 100)%; --y:@N(y / BoxH * 100)%; --rot:@N(rot)deg; --w:@N(toothWidth[i] / Em)em; --d:@N(toothDepth[i] / Em)em; --ly:@N(ly / Em)em;">
+                                        <span class="adm-tooth-visual" aria-hidden="true"></span>
+                                        <span class="adm-tooth-num"><span class="adm-sr-only">Diş </span>@num</span>
+                                    </button>
+                                }
+                            </div>
+                        }
+                    </div>
+
+                    <ul class="odo-legend">
+                        <li><span class="odo-key" aria-hidden="true"></span> İşlem yok</li>
+                        <li><span class="odo-key odo-key--planned" aria-hidden="true"></span> Planlandı</li>
+                        <li><span class="odo-key odo-key--inprogress" aria-hidden="true"></span> Devam ediyor</li>
+                        <li><span class="odo-key odo-key--completed" aria-hidden="true"></span> Tamamlandı</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. NOT EKLEME -->
+        <div class="adm-card adm-note-card">
+            <form asp-action="AddNote" method="post" id="addNoteForm">
+                <input type="hidden" name="patientId" value="@Model.Patient.Id" />
+                <textarea name="text" class="adm-input" rows="3" placeholder="Not yazınız..." required></textarea>
+                <div class="adm-note-actions">
+                    <button type="submit" class="adm-btn adm-btn--primary">Kaydet</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- 3. TİMELİNE & BUTONLAR -->
+        <div class="adm-timeline-container">
+            <div class="adm-timeline-header">
+                <h3><i class="bi bi-clock-history" aria-hidden="true"></i> Geçmiş ve İşlemler</h3>
+                <div class="adm-timeline-actions">
+                    <button type="button" class="adm-btn adm-btn--outline" onclick="alert('Randevu modülü yakında aktif olacak!')">
+                        <i class="bi bi-calendar-plus" aria-hidden="true"></i> Randevu Oluştur
+                    </button>
+                    <button type="button" class="adm-btn adm-btn--primary" id="btnOpenProcedureModal">
+                        <i class="bi bi-plus-circle" aria-hidden="true"></i> İşlem Ekle
+                    </button>
+                </div>
+            </div>
+
+            <div class="adm-timeline" id="activitiesTimeline">
+                @foreach(var activity in Model.Activities)
+                {
+                    <div class="adm-timeline-item" data-activity-id="@activity.Id" data-type="@activity.ActivityType" data-tooth="@activity.ToothNumber" style="padding-bottom: 1.5rem;">
+                        <div class="adm-timeline-marker @(activity.ActivityType == "Procedure" ? "adm-timeline-marker--procedure" : "")">
+                            @if(activity.ActivityType == "Procedure") { <i class="bi bi-bandaid"></i> }
+                            else { <i class="bi bi-chat-left-text"></i> }
+                        </div>
+                        <div class="adm-timeline-content adm-card" style="padding: 1.25rem; box-shadow: 0 4px 12px rgba(0,0,0,0.03); border: 1px solid #e2e8f0;">
+                            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;">
+                                <div>
+                                    <h4 style="margin: 0 0 0.25rem 0; font-size: 1.1rem; color: #0f172a; font-weight: 600;">
+                                        @if(activity.ActivityType == "Procedure")
+                                        {
+                                            @if(!string.IsNullOrEmpty(activity.ToothNumber)) {
+                                                <span style="color: #3b82f6;">(Diş @activity.ToothNumber)</span> 
+                                            } else {
+                                                <span style="color: #10b981;">(Tüm Ağız)</span> 
+                                            }
+                                            @activity.ProcedureName
+                                        }
+                                        else
+                                        {
+                                            @("Not")
+                                        }
+                                    </h4>
+                                    <span style="font-size: 0.85rem; color: #64748b;">
+                                        <i class="bi bi-calendar3" style="margin-right: 0.25rem;"></i>@activity.CreatedAt.ToString("dd MMM yyyy HH:mm", tr)
+                                        @if(activity.UpdatedAt.HasValue)
+                                        {
+                                            <span class="adm-updated-date" style="font-style: italic; opacity: 0.8; margin-left: 0.5rem;">(Düzenlendi: @activity.UpdatedAt.Value.ToLocalTime().ToString("dd MMM yyyy HH:mm", tr))</span>
+                                        }
+                                    </span>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                    @if(activity.ActivityType == "Procedure")
+                                    {
+                                        <span class="adm-badge adm-badge--@(activity.ProcedureStatus == "Completed" ? "ok" : activity.ProcedureStatus == "InProgress" ? "wait" : "new")" style="white-space: nowrap;">
+                                            @(activity.ProcedureStatus == "Completed" ? "Tamamlandı" : activity.ProcedureStatus == "InProgress" ? "Devam Ediyor" : "Planlandı")
+                                        </span>
+                                    }
+                                    <div class="adm-kebab-menu" onclick="event.stopPropagation();">
+                                        <button type="button" class="adm-kebab-btn" onclick="toggleKebab(this)">
+                                            <i class="bi bi-three-dots-vertical"></i>
+                                        </button>
+                                        <div class="adm-kebab-dropdown">
+                                            <a class="adm-kebab-item" onclick="openEditActivity('@activity.Id', '@activity.ActivityType', this)">
+                                                <i class="bi bi-pencil" style="font-size: 1rem;"></i> Düzenle
+                                            </a>
+                                            <a class="adm-kebab-item adm-kebab-item--danger" onclick="deleteActivity('@activity.Id', '@activity.ActivityType', this)">
+                                                <i class="bi bi-trash" style="font-size: 1rem;"></i> Sil
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            @if(!string.IsNullOrEmpty(activity.Text))
+                            {
+                                <div style="margin-top: 1rem; padding: 0.75rem 1rem; background: #f8fafc; border-radius: 6px; font-size: 0.9rem; color: #475569; border-left: 3px solid #3b82f6;">
+                                    @activity.Text
+                                </div>
+                            }
+                        </div>
+                    </div>
+                }
+            </div>
+            @if (Model.TotalActivities > Model.Activities.Count())
+            {
+                <div class="adm-timeline-more">
+                    <button type="button" class="adm-btn" id="btnLoadMoreActivities" data-patient="@Model.Patient.Id" data-page="2">
+                        Daha Fazla Yükle
+                    </button>
+                </div>
+            }
+        </div>
+    </main>
+</div>
+
+<!-- İŞLEM EKLE MODALI -->
+<dialog class="adm-dialog" id="procedureDialog" aria-labelledby="procedureDialogTitle">
+    <div class="adm-dialog-body">
+        <h2 id="procedureDialogTitle"><i class="bi bi-bandaid"></i> Yeni İşlem Ekle</h2>
+        <form asp-action="AddProcedure" method="post" id="addProcedureForm">
+            <input type="hidden" name="patientId" value="@Model.Patient.Id" />
+            
+            <div class="adm-field">
+                <label for="toothNumber" class="adm-label">Diş Seçimi (Opsiyonel)</label>
+                <select name="toothNumber" id="toothNumber" class="adm-input">
+                    <option value="">-- Tüm Ağız / Belirtilmemiş --</option>
+                    @foreach(var t in new[] {18,17,16,15,14,13,12,11, 21,22,23,24,25,26,27,28, 48,47,46,45,44,43,42,41, 31,32,33,34,35,36,37,38})
+                    {
+                        <option value="@t">Diş @t</option>
+                    }
+                </select>
+            </div>
+
+            <div class="adm-field">
+                <label for="procedureName" class="adm-label">İşlem Türü *</label>
+                <select name="procedureName" id="procedureName" class="adm-input" required>
+                    <option value="">-- Seçiniz --</option>
+                    <option value="Muayene">Muayene</option>
+                    <option value="Kanal Tedavisi">Kanal Tedavisi</option>
+                    <option value="Kompozit Dolgu">Kompozit Dolgu</option>
+                    <option value="Diş Çekimi">Diş Çekimi</option>
+                    <option value="İmplant">İmplant</option>
+                    <option value="Diş Taşı Temizliği">Diş Taşı Temizliği</option>
+                    <option value="Zirkonyum Kaplama">Zirkonyum Kaplama</option>
+                </select>
+            </div>
+
+            <div class="adm-field">
+                <label for="procedureStatus" class="adm-label">Durum *</label>
+                <select name="procedureStatus" id="procedureStatus" class="adm-input" required>
+                    <option value="Planned">Planlandı</option>
+                    <option value="InProgress">Devam Ediyor (Seanslı)</option>
+                    <option value="Completed">Tamamlandı</option>
+                </select>
+            </div>
+
+            <div class="adm-field">
+                <label for="text" class="adm-label">İşlem Notu (Opsiyonel)</label>
+                <textarea name="text" id="text" class="adm-input" rows="2" placeholder="Örn: 1. Seans tamamlandı..."></textarea>
+            </div>
+            
+            <div class="adm-dialog-actions" style="margin-top: 1.5rem;">
+                <button type="button" class="adm-btn" id="btnCancelProcedure">Vazgeç</button>
+                <button type="submit" class="adm-btn adm-btn--primary">Kaydet</button>
+            </div>
+        </form>
+    </div>
+</dialog>
+
+<!-- DİŞ GEÇMİŞİ MODALI -->
+<dialog class="adm-dialog" id="toothHistoryDialog" aria-labelledby="toothHistoryDialogTitle" style="margin: auto;">
+    <div class="adm-dialog-body" style="min-width: 400px;">
+        <h2 id="toothHistoryDialogTitle" style="margin: 0 0 1rem 0; display: flex; align-items: center; gap: 0.5rem;"><i class="bi bi-tooth" style="font-size: 1.2rem; display: flex;"></i> Diş <span id="thToothNumber"></span> Geçmişi</h2>
+        
+        <div class="adm-timeline" id="toothHistoryTimeline" style="margin-top: 1rem; margin-left: 1rem; max-height: 320px; overflow-y: auto; padding-right: 10px;">
+            <!-- JS will populate this -->
+        </div>
+
+        <div class="adm-dialog-actions" style="margin-top: 2rem; display: flex; justify-content: flex-end; gap: 1rem;">
+            <button type="button" class="adm-btn adm-btn--outline" id="btnThClose">Kapat</button>
+            <button type="button" class="adm-btn adm-btn--primary" id="btnThAddProcedure">Bu Dişe İşlem Ekle</button>
+        </div>
+    </div>
+</dialog>
+
+<!-- DÜZENLEME MODALLARI VE FORMLAR -->
+<dialog class="adm-dialog" id="editProcedureDialog" style="margin: auto;">
+    <div class="adm-dialog-body">
+        <h2 style="margin-bottom: 1rem;"><i class="bi bi-pencil-square"></i> İşlemi Düzenle</h2>
+        <form asp-action="EditProcedure" method="post">
+            <input type="hidden" name="patientId" value="@Model.Patient.Id" />
+            <input type="hidden" name="procedureId" id="editProcedureId" />
+            
+            <div class="adm-field">
+                <label class="adm-label">Durum *</label>
+                <select name="procedureStatus" id="editProcedureStatus" class="adm-input" required>
+                    <option value="Planned">Planlandı</option>
+                    <option value="InProgress">Devam Ediyor (Seanslı)</option>
+                    <option value="Completed">Tamamlandı</option>
+                </select>
+            </div>
+
+            <div class="adm-field">
+                <label class="adm-label">İşlem Notu (Opsiyonel)</label>
+                <textarea name="text" id="editProcedureText" class="adm-input" rows="3"></textarea>
+            </div>
+            
+            <div class="adm-dialog-actions" style="margin-top: 1.5rem;">
+                <button type="button" class="adm-btn" onclick="document.getElementById('editProcedureDialog').close()">İptal</button>
+                <button type="submit" class="adm-btn adm-btn--primary">Kaydet</button>
+            </div>
+        </form>
+    </div>
+</dialog>
+
+<dialog class="adm-dialog" id="editNoteDialog" style="margin: auto; width: 400px; max-width: 90vw;">
+    <div class="adm-dialog-body">
+        <h2 style="margin-bottom: 1rem;"><i class="bi bi-pencil-square"></i> Notu Düzenle</h2>
+        <form asp-action="EditNote" method="post">
+            <input type="hidden" name="patientId" value="@Model.Patient.Id" />
+            <input type="hidden" name="noteId" id="editNoteId" />
+            
+            <div class="adm-field">
+                <textarea name="text" id="editNoteText" class="adm-input" rows="4" required></textarea>
+            </div>
+            
+            <div class="adm-dialog-actions" style="margin-top: 1rem;">
+                <button type="button" class="adm-btn" onclick="document.getElementById('editNoteDialog').close()">İptal</button>
+                <button type="submit" class="adm-btn adm-btn--primary">Kaydet</button>
+            </div>
+        </form>
+    </div>
+</dialog>
+
+<dialog class="adm-dialog" id="deleteConfirmDialog" style="margin: auto; width: 380px; max-width: 90vw; text-align: center;">
+    <div class="adm-dialog-body" style="padding: 2rem 1.5rem;">
+        <i class="bi bi-exclamation-circle" style="font-size: 3rem; color: #ef4444; margin-bottom: 1rem; display: block;"></i>
+        <h3 style="margin-bottom: 0.5rem; font-size: 1.25rem;">Emin misiniz?</h3>
+        <p style="color: #64748b; margin-bottom: 1.5rem;">Bu kaydı silmek istediğinize emin misiniz? Bu işlem geri alınamaz.</p>
+        <div style="display: flex; gap: 0.75rem; justify-content: center;">
+            <button type="button" class="adm-btn" onclick="document.getElementById('deleteConfirmDialog').close()" style="flex: 1;">İptal</button>
+            <button type="button" class="adm-btn adm-btn--primary" id="btnConfirmDelete" style="flex: 1; background-color: #ef4444; border-color: #ef4444;">Evet, Sil</button>
+        </div>
+    </div>
+</dialog>
+
+<form asp-action="DeleteProcedure" method="post" style="display: none;" id="formDeleteProcedure">
+    <input type="hidden" name="patientId" value="@Model.Patient.Id" />
+    <input type="hidden" name="procedureId" id="deleteProcedureId" />
+</form>
+<form asp-action="DeleteNote" method="post" style="display: none;" id="formDeleteNote">
+    <input type="hidden" name="patientId" value="@Model.Patient.Id" />
+    <input type="hidden" name="noteId" id="deleteNoteId" />
+</form>
+
+
+@section Scripts {
+    <script src="~/js/admin-patient-details.js" asp-append-version="true"></script>
+    <script>
+        // Pass activities as JSON so JS can build odontogram state
+        const initialActivities = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Activities.Where(a => a.ActivityType == "Procedure" && !string.IsNullOrEmpty(a.ToothNumber)).Select(a => new { a.Id, a.ToothNumber, a.ProcedureStatus, a.ProcedureName, a.CreatedAt, a.UpdatedAt, a.Text })));
+        AdminPatientDetails.init(initialActivities);
+
+        // Kebab menu JS logic
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.adm-kebab-menu')) {
+                document.querySelectorAll('.adm-kebab-dropdown.show').forEach(el => el.classList.remove('show'));
+            }
+        });
+        
+        function toggleKebab(btn) {
+            document.querySelectorAll('.adm-kebab-dropdown.show').forEach(el => {
+                if (el !== btn.nextElementSibling) el.classList.remove('show');
+            });
+            btn.nextElementSibling.classList.toggle('show');
+        }
+
+        let currentEditCard = null;
+        let currentEditId = null;
+        let currentEditType = null;
+
+        function deleteActivity(id, type, btnEl) {
+            document.querySelectorAll('.adm-kebab-dropdown.show').forEach(el => el.classList.remove('show'));
+            
+            const dialog = document.getElementById('deleteConfirmDialog');
+            const btnConfirm = document.getElementById('btnConfirmDelete');
+            
+            // Olayı temizlemek için kopyasını oluştur
+            const newBtn = btnConfirm.cloneNode(true);
+            btnConfirm.parentNode.replaceChild(newBtn, btnConfirm);
+
+            dialog.showModal();
+
+            newBtn.addEventListener('click', function() {
+                const formId = type === 'Procedure' ? 'formDeleteProcedure' : 'formDeleteNote';
+                const form = document.getElementById(formId);
+                const input = form.querySelector('input[name="procedureId"]') || form.querySelector('input[name="noteId"]');
+                input.value = id;
+                
+                const formData = new FormData(form);
+                
+                newBtn.disabled = true;
+                newBtn.innerText = "Siliniyor...";
+
+                fetch(form.action, {
+                    method: 'POST',
+                    body: formData,
+                    headers: { 'X-Requested-With': 'XMLHttpRequest' }
+                })
+                .then(res => res.json())
+                .then(data => {
+                    if(data.success) {
+                        // Remove ALL instances of this card (main timeline + popup)
+                        document.querySelectorAll(`.adm-timeline-item[data-activity-id="${id}"]`).forEach(el => el.remove());
+
+                        // Check if popup timeline is empty
+                        const popupTimeline = document.getElementById('toothHistoryTimeline');
+                        if(popupTimeline && popupTimeline.querySelectorAll('.adm-timeline-item').length === 0) {
+                            popupTimeline.innerHTML = '<div style="text-align: center; color: #64748b; padding: 2rem 0;">Bu dişe ait geçmiş bir işlem bulunmamaktadır.</div>';
+                        }
+
+                        if(type === 'Procedure') {
+                            const idx = initialActivities.findIndex(a => (a.Id || a.id) == id);
+                            if(idx > -1) {
+                                initialActivities.splice(idx, 1);
+                                AdminPatientDetails.init(initialActivities);
+                            }
+                        }
+                        dialog.close();
+                        if(window.showToast) window.showToast(data.message || 'Başarıyla silindi');
+                    } else {
+                        if(window.showToast) window.showToast(data.message || 'Hata oluştu', true);
+                        else alert(data.message || 'Hata oluştu');
+                    }
+                })
+                .finally(() => {
+                    newBtn.disabled = false;
+                    newBtn.innerText = "Evet, Sil";
+                });
+            });
+        }
+
+        function openEditActivity(id, type, btnEl) {
+            document.querySelectorAll('.adm-kebab-dropdown.show').forEach(el => el.classList.remove('show'));
+            
+            currentEditCard = btnEl.closest('.adm-timeline-content');
+            currentEditId = id;
+            currentEditType = type;
+
+            const noteText = currentEditCard.querySelector('.adm-timeline-desc') || currentEditCard.querySelector('[style*="border-left"]');
+            const textValue = noteText ? noteText.innerText : '';
+
+            if (type === 'Procedure') {
+                document.getElementById('editProcedureId').value = id;
+                document.getElementById('editProcedureText').value = textValue;
+                
+                const badge = currentEditCard.querySelector('.adm-badge');
+                let statusVal = 'Planned';
+                if(badge) {
+                    if(badge.innerText.includes('Devam Ediyor')) statusVal = 'InProgress';
+                    if(badge.innerText.includes('Tamamlandı')) statusVal = 'Completed';
+                }
+                document.getElementById('editProcedureStatus').value = statusVal;
+                
+                document.getElementById('editProcedureDialog').showModal();
+            } else {
+                document.getElementById('editNoteId').value = id;
+                document.getElementById('editNoteText').value = textValue;
+                document.getElementById('editNoteDialog').showModal();
+            }
+        }
+
+        // AJAX submit for Edit Procedure Form
+        document.querySelector('#editProcedureDialog form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const form = this;
+            const formData = new FormData(form);
+            const btn = form.querySelector('button[type="submit"]');
+            btn.disabled = true;
+
+            fetch(form.action, {
+                method: 'POST',
+                body: formData,
+                headers: { 'X-Requested-With': 'XMLHttpRequest' }
+            })
+            .then(res => res.json())
+            .then(data => {
+                if(data.success && currentEditId) {
+                    
+                    // Update ALL instances of this activity card (main timeline + popup)
+                    document.querySelectorAll(`.adm-timeline-item[data-activity-id="${currentEditId}"]`).forEach(card => {
+                        let contentCard = card.querySelector('.adm-timeline-content');
+                        if (!contentCard) return;
+
+                        // Update text
+                        let noteContainer = contentCard.querySelector('[style*="border-left"]');
+                        if(data.updatedText) {
+                            if(noteContainer) noteContainer.innerText = data.updatedText;
+                            else {
+                                contentCard.insertAdjacentHTML('beforeend', `<div style="margin-top: 1rem; padding: 0.75rem 1rem; background: #f8fafc; border-radius: 6px; font-size: 0.9rem; color: #475569; border-left: 3px solid #3b82f6;">${data.updatedText}</div>`);
+                            }
+                        } else if(noteContainer) {
+                            noteContainer.remove();
+                        }
+
+                        // Update badge
+                        const badge = contentCard.querySelector('.adm-badge');
+                        if(badge) {
+                            badge.className = 'adm-badge adm-badge--' + (data.updatedStatus === 'Completed' ? 'ok' : data.updatedStatus === 'InProgress' ? 'wait' : 'new');
+                            badge.innerText = data.updatedStatus === 'Completed' ? 'Tamamlandı' : data.updatedStatus === 'InProgress' ? 'Devam Ediyor' : 'Planlandı';
+                        }
+
+                        // Update date
+                        if(data.updatedAt) {
+                            let rawDate = data.updatedAt;
+                            if (typeof rawDate === 'string' && !rawDate.endsWith('Z')) rawDate += 'Z';
+                            let dateContainer = contentCard.querySelector('.bi-calendar3').parentElement;
+                            let uDate = new Date(rawDate).toLocaleString('tr-TR', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+                            let existingUpdate = dateContainer.querySelector('.adm-updated-date');
+                            if(existingUpdate) {
+                                existingUpdate.innerText = `(Düzenlendi: ${uDate})`;
+                            } else {
+                                dateContainer.insertAdjacentHTML('beforeend', `<span class="adm-updated-date" style="font-style: italic; opacity: 0.8; margin-left: 0.5rem;">(Düzenlendi: ${uDate})</span>`);
+                            }
+                        }
+
+                        // Kartı bulunduğu zaman çizelgesinde animasyonla en üste taşı
+                        const mainTimeline = document.getElementById('activitiesTimeline');
+                        const toothTimeline = document.getElementById('toothHistoryTimeline');
+                        
+                        let targetTimeline = null;
+                        if (mainTimeline && mainTimeline.contains(card)) targetTimeline = mainTimeline;
+                        else if (toothTimeline && toothTimeline.contains(card)) targetTimeline = toothTimeline;
+
+                        if (targetTimeline) {
+                            card.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+                            card.style.opacity = '0';
+                            card.style.transform = 'translateY(-10px)';
+                            setTimeout(() => {
+                                targetTimeline.prepend(card);
+                                setTimeout(() => {
+                                    card.style.opacity = '1';
+                                    card.style.transform = 'translateY(0)';
+                                }, 50);
+                            }, 400);
+                        }
+                    });
+
+                    // Update odontogram array
+                    const idx = initialActivities.findIndex(a => (a.Id || a.id) == currentEditId);
+                    if(idx > -1) {
+                        if(initialActivities[idx].ProcedureStatus !== undefined) initialActivities[idx].ProcedureStatus = data.updatedStatus;
+                        else initialActivities[idx].procedureStatus = data.updatedStatus;
+                        
+                        if(initialActivities[idx].UpdatedAt !== undefined) initialActivities[idx].UpdatedAt = data.updatedAt;
+                        else initialActivities[idx].updatedAt = data.updatedAt;
+                        
+                        AdminPatientDetails.init(initialActivities);
+                    }
+                    
+                    document.getElementById('editProcedureDialog').close();
+                    if(window.showToast) window.showToast(data.message || 'Başarıyla güncellendi');
+                } else {
+                    if(window.showToast) window.showToast(data.message || 'Hata oluştu', true);
+                    else alert(data.message || 'Hata oluştu');
+                }
+            })
+            .finally(() => btn.disabled = false);
+        });
+
+        // AJAX submit for Edit Note Form
+        document.querySelector('#editNoteDialog form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const form = this;
+            const formData = new FormData(form);
+            const btn = form.querySelector('button[type="submit"]');
+            btn.disabled = true;
+
+            fetch(form.action, {
+                method: 'POST',
+                body: formData,
+                headers: { 'X-Requested-With': 'XMLHttpRequest' }
+            })
+            .then(res => res.json())
+            .then(data => {
+                if(data.success && currentEditId) {
+                    
+                    // Update ALL instances of this activity card (main timeline + popup)
+                    document.querySelectorAll(`.adm-timeline-item[data-activity-id="${currentEditId}"]`).forEach(card => {
+                        let contentCard = card.querySelector('.adm-timeline-content');
+                        if (!contentCard) return;
+
+                        // Update text
+                        let noteContainer = contentCard.querySelector('[style*="border-left"]');
+                        if(data.updatedText) {
+                            if(noteContainer) noteContainer.innerText = data.updatedText;
+                            else {
+                                contentCard.insertAdjacentHTML('beforeend', `<div style="margin-top: 1rem; padding: 0.75rem 1rem; background: #f8fafc; border-radius: 6px; font-size: 0.9rem; color: #475569; border-left: 3px solid #3b82f6;">${data.updatedText}</div>`);
+                            }
+                        } else if(noteContainer) {
+                            noteContainer.remove();
+                        }
+                        
+                        // Update date
+                        if(data.updatedAt) {
+                            let dateContainer = contentCard.querySelector('.bi-calendar3').parentElement;
+                            let uDate = new Date(data.updatedAt).toLocaleString('tr-TR', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+                            let existingUpdate = dateContainer.querySelector('.adm-updated-date');
+                            if(existingUpdate) {
+                                existingUpdate.innerText = `(Düzenlendi: ${uDate})`;
+                            } else {
+                                dateContainer.insertAdjacentHTML('beforeend', `<span class="adm-updated-date" style="font-style: italic; opacity: 0.8; margin-left: 0.5rem;">(Düzenlendi: ${uDate})</span>`);
+                            }
+                        }
+
+                        // Kartı bulunduğu zaman çizelgesinde animasyonla en üste taşı
+                        const mainTimeline = document.getElementById('activitiesTimeline');
+                        const toothTimeline = document.getElementById('toothHistoryTimeline');
+                        
+                        let targetTimeline = null;
+                        if (mainTimeline && mainTimeline.contains(card)) targetTimeline = mainTimeline;
+                        else if (toothTimeline && toothTimeline.contains(card)) targetTimeline = toothTimeline;
+
+                        if (targetTimeline) {
+                            card.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
+                            card.style.opacity = '0';
+                            card.style.transform = 'translateY(-10px)';
+                            setTimeout(() => {
+                                targetTimeline.prepend(card);
+                                setTimeout(() => {
+                                    card.style.opacity = '1';
+                                    card.style.transform = 'translateY(0)';
+                                }, 50);
+                            }, 400);
+                        }
+                    });
+
+                    // Update odontogram array for notes if needed
+                    const idx = initialActivities.findIndex(a => (a.Id || a.id) == currentEditId);
+                    if(idx > -1) {
+                        if(initialActivities[idx].UpdatedAt !== undefined) initialActivities[idx].UpdatedAt = data.updatedAt;
+                        else initialActivities[idx].updatedAt = data.updatedAt;
+                        AdminPatientDetails.init(initialActivities);
+                    }
+                    
+                    document.getElementById('editNoteDialog').close();
+                    if(window.showToast) window.showToast(data.message || 'Başarıyla güncellendi');
+                } else {
+                    if(window.showToast) window.showToast(data.message || 'Hata oluştu', true);
+                    else alert(data.message || 'Hata oluştu');
+                }
+            })
+            .finally(() => btn.disabled = false);
+        });
+    </script>
+}

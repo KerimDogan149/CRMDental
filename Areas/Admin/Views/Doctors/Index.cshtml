@@ -196,69 +196,72 @@
         </table>
     </div>
 
-    @if (ViewBag.TotalPages != null && (int)ViewBag.TotalPages > 1)
+    @if (ViewBag.TotalPages != null)
     {
         int totalPages = ViewBag.TotalPages;
         int currentPage = ViewBag.CurrentPage;
-        int maxPagesToShow = 5;
-        int startPage = Math.Max(1, currentPage - maxPagesToShow / 2);
-        int endPage = Math.Min(totalPages, startPage + maxPagesToShow - 1);
-        
-        if (endPage - startPage + 1 < maxPagesToShow)
+
+        @if (totalPages > 1)
         {
-            startPage = Math.Max(1, endPage - maxPagesToShow + 1);
+            string BuildUrl(int pageIndex)
+            {
+                var qs = $"?page={pageIndex}";
+                if (!string.IsNullOrEmpty(searchName)) qs += $"&searchName={Uri.EscapeDataString(searchName)}";
+                foreach(var d in searchDays) qs += $"&searchDays={Uri.EscapeDataString(d)}";
+                return qs;
+            }
+
+            <nav class="adm-pagination" aria-label="Sayfalar" style="display: flex; flex-direction: column; align-items: center; gap: 1rem; padding: 1.5rem 0; border-top: 1px solid var(--clr-border);">
+                
+                <div class="adm-pages" style="display: flex; gap: 0.5rem; justify-content: center; align-items: center;">
+                    <a href="@(currentPage > 1 ? BuildUrl(currentPage - 1) : "#")" 
+                       class="adm-btn" 
+                       style="min-width: 40px; padding: 0.5rem; justify-content: center; @(currentPage <= 1 ? "pointer-events: none; opacity: 0.5;" : "")"
+                       aria-label="Önceki sayfa">
+                        <i class="bi bi-chevron-left" aria-hidden="true"></i>
+                    </a>
+
+                    <form method="get" action="/Admin/Doctors" style="display: flex; margin: 0; align-items: center;">
+                        @if (!string.IsNullOrEmpty(searchName))
+                        {
+                            <input type="hidden" name="searchName" value="@searchName" />
+                        }
+                        @if (searchDays != null)
+                        {
+                            foreach (var d in searchDays)
+                            {
+                                <input type="hidden" name="searchDays" value="@d" />
+                            }
+                        }
+                        <input type="number" name="page" value="@currentPage" min="1" max="@totalPages" 
+                               class="adm-input" 
+                               style="width: 60px; text-align: center; padding: 0.5rem; border-radius: 6px;"
+                               aria-label="Gitmek istediğiniz sayfa" />
+                    </form>
+
+                    <a href="@(currentPage < totalPages ? BuildUrl(currentPage + 1) : "#")" 
+                       class="adm-btn" 
+                       style="min-width: 40px; padding: 0.5rem; justify-content: center; @(currentPage >= totalPages ? "pointer-events: none; opacity: 0.5;" : "")"
+                       aria-label="Sonraki sayfa">
+                        <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                    </a>
+                </div>
+
+                <div class="adm-pagination-info" style="color: var(--clr-text-muted); font-size: 0.875rem;">
+                    Sayfa @currentPage / @totalPages
+                </div>
+            </nav>
         }
-
-        string BuildUrl(int pageIndex)
-        {
-            var qs = $"?page={pageIndex}";
-            if (!string.IsNullOrEmpty(searchName)) qs += $"&searchName={Uri.EscapeDataString(searchName)}";
-            foreach(var d in searchDays) qs += $"&searchDays={Uri.EscapeDataString(d)}";
-            return qs;
-        }
-
-        <div class="adm-pagination" style="display: flex; gap: 0.5rem; justify-content: center; align-items: center; padding: 1.5rem 0; border-top: 1px solid var(--clr-border);">
-            
-            @if (currentPage > 1)
-            {
-                <a href="@BuildUrl(currentPage - 1)" class="adm-btn" title="Önceki Sayfa">
-                    <i class="bi bi-chevron-left" aria-hidden="true"></i>
-                </a>
-            }
-
-            @if (startPage > 1)
-            {
-                <a href="@BuildUrl(1)" class="adm-btn" style="min-width: 40px; justify-content: center;">1</a>
-                @if (startPage > 2)
-                {
-                    <span style="color: var(--clr-text-muted); padding: 0 0.25rem;">&hellip;</span>
-                }
-            }
-
-            @for (int i = startPage; i <= endPage; i++)
-            {
-                <a href="@BuildUrl(i)" class="adm-btn @(i == currentPage ? "adm-btn--primary" : "")" style="min-width: 40px; padding: 0.5rem; justify-content: center;">
-                    @i
-                </a>
-            }
-
-            @if (endPage < totalPages)
-            {
-                @if (endPage < totalPages - 1)
-                {
-                    <span style="color: var(--clr-text-muted); padding: 0 0.25rem;">&hellip;</span>
-                }
-                <a href="@BuildUrl(totalPages)" class="adm-btn" style="min-width: 40px; justify-content: center;">@totalPages</a>
-            }
-
-            @if (currentPage < totalPages)
-            {
-                <a href="@BuildUrl(currentPage + 1)" class="adm-btn" title="Sonraki Sayfa">
-                    <i class="bi bi-chevron-right" aria-hidden="true"></i>
-                </a>
-            }
-        </div>
     }
+
+        <div class="adm-empty" id="noResults" hidden>
+            <i class="bi bi-search" aria-hidden="true"></i>
+            <h3>Sonuç bulunamadı</h3>
+            <p>Arama veya filtre kriterlerine uyan hekim yok. Filtreyi temizleyip tekrar deneyin.</p>
+            <a href="/Admin/Doctors" class="adm-btn adm-btn--danger" style="margin-top: 1rem;">
+                <i class="bi bi-x-circle" aria-hidden="true" style="font-size: 1.1rem; color: inherit; margin-bottom: 0;"></i> Filtreleri Temizle
+            </a>
+        </div>
 
     @if (total == 0)
     {
@@ -273,12 +276,6 @@
             </p>
         </div>
     }
-
-    <div class="adm-empty" id="noResults" hidden>
-        <i class="bi bi-search" aria-hidden="true"></i>
-        <h3>Sonuç bulunamadı</h3>
-        <p>Arama veya filtre kriterlerine uyan hekim yok. Filtreyi temizleyip tekrar deneyin.</p>
-    </div>
 </div>
 
 <dialog class="adm-dialog" id="deleteDialog" aria-labelledby="deleteDialogTitle">

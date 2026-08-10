@@ -206,6 +206,7 @@
                 var isDashboard = string.Equals(currentController, "Dashboard", StringComparison.OrdinalIgnoreCase);
                 var isRequests = string.Equals(currentController, "AppointmentRequests", StringComparison.OrdinalIgnoreCase);
                 var isDoctors = string.Equals(currentController, "Doctors", StringComparison.OrdinalIgnoreCase);
+                var isPatients = string.Equals(currentController, "Patients", StringComparison.OrdinalIgnoreCase);
             }
             <nav class="admin-nav">
                 <a href="/Admin/Dashboard/Index" class="admin-nav-link @(isDashboard ? "active" : "")" aria-current="@(isDashboard ? "page" : null)">
@@ -219,6 +220,10 @@
                 <a href="/Admin/Doctors" class="admin-nav-link @(isDoctors ? "active" : "")" aria-current="@(isDoctors ? "page" : null)">
                     <i class="bi bi-people-fill"></i>
                     Hekimlerimiz
+                </a>
+                <a href="/Admin/Patients" class="admin-nav-link @(isPatients ? "active" : "")" aria-current="@(isPatients ? "page" : null)">
+                    <i class="bi bi-person-vcard"></i>
+                    Hastalarımız
                 </a>
             </nav>
         </div>
@@ -252,29 +257,37 @@
     {
         var isError = errorMessage != null;
         var message = isError ? errorMessage : successMessage;
-        var toastClass = isError ? "adm-toast adm-toast--error" : "adm-toast";
-        var iconClass = isError ? "bi bi-exclamation-triangle" : "bi bi-check-circle";
-
-        <div class="adm-toast-region">
-            <div class="@toastClass" id="globalToast">
-                <i class="@iconClass" aria-hidden="true"></i> @message
-            </div>
-        </div>
         <script>
-            // Automatically hide toast after 3 seconds
-            setTimeout(function() {
-                var toast = document.getElementById('globalToast');
-                if (toast) {
-                    toast.style.transition = "opacity 0.4s ease, transform 0.4s ease";
-                    toast.style.opacity = "0";
-                    toast.style.transform = "translateY(8px)";
-                    setTimeout(function() { 
-                        if(toast.parentElement) toast.parentElement.remove(); 
-                    }, 400);
-                }
-            }, 3000);
+            document.addEventListener('DOMContentLoaded', function() {
+                window.showToast("@Html.Raw(message?.ToString()?.Replace("\"", "\\\""))", @isError.ToString().ToLower());
+            });
         </script>
     }
+
+    <script>
+        // Global Toast Notification Function for AJAX
+        window.showToast = function(message, isError = false) {
+            let region = document.querySelector('.adm-toast-region');
+            if (!region) {
+                region = document.createElement('div');
+                region.className = 'adm-toast-region';
+                document.body.appendChild(region);
+            }
+
+            const toast = document.createElement('div');
+            toast.className = isError ? 'adm-toast adm-toast--error' : 'adm-toast';
+            toast.innerHTML = `<i class="${isError ? 'bi bi-exclamation-triangle' : 'bi bi-check-circle'}" aria-hidden="true"></i> ${message}`;
+            
+            region.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.transition = "opacity 0.4s ease, transform 0.4s ease";
+                toast.style.opacity = "0";
+                toast.style.transform = "translateY(8px)";
+                setTimeout(() => toast.remove(), 400);
+            }, 3000);
+        };
+    </script>
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
