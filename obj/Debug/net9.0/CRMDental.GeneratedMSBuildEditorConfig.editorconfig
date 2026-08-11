@@ -76,8 +76,24 @@ build_metadata.AdditionalFiles.CssScope =
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcUGF0aWVudHNcSW5kZXguY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
+[C:/Users/kerim/.gemini/antigravity-ide/scratch/CRMDental/Areas/Admin/Views/Patients/_Odontogram.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcUGF0aWVudHNcX09kb250b2dyYW0uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
 [C:/Users/kerim/.gemini/antigravity-ide/scratch/CRMDental/Areas/Admin/Views/Patients/_PatientFields.cshtml]
 build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcUGF0aWVudHNcX1BhdGllbnRGaWVsZHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/kerim/.gemini/antigravity-ide/scratch/CRMDental/Areas/Admin/Views/ProcedureTypes/Create.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcUHJvY2VkdXJlVHlwZXNcQ3JlYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/kerim/.gemini/antigravity-ide/scratch/CRMDental/Areas/Admin/Views/ProcedureTypes/Edit.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcUHJvY2VkdXJlVHlwZXNcRWRpdC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/kerim/.gemini/antigravity-ide/scratch/CRMDental/Areas/Admin/Views/ProcedureTypes/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = QXJlYXNcQWRtaW5cVmlld3NcUHJvY2VkdXJlVHlwZXNcSW5kZXguY3NodG1s
 build_metadata.AdditionalFiles.CssScope = 
 
 [C:/Users/kerim/.gemini/antigravity-ide/scratch/CRMDental/Areas/Admin/Views/Shared/_AdminLayout.cshtml]

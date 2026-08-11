@@ -1,0 +1,35 @@
+@model CRMDental.Web.Models.ProcedureType
+@{
+    ViewData["Title"] = "İşlem Türünü Düzenle";
+}
+
+<div style="max-width: 600px; margin: 0 auto;">
+    <div class="adm-page-head">
+        <div>
+            <h1 class="adm-title">İşlem Türünü Düzenle</h1>
+        </div>
+    </div>
+
+    <div class="adm-card adm-card-pad adm-form-card">
+        <form asp-action="Edit" method="post">
+            <input type="hidden" asp-for="Id" />
+            
+            <div class="adm-field">
+                <label asp-for="Name" class="adm-label">
+                    İşlem Türü Adı <span class="adm-req" aria-hidden="true">*</span>
+                </label>
+                <input asp-for="Name" class="adm-input" required />
+                <span asp-validation-for="Name"></span>
+            </div>
+
+            <div class="adm-form-actions" style="margin-top: 2rem;">
+                <a asp-action="Index" class="adm-btn">Vazgeç</a>
+                <button type="submit" class="adm-btn adm-btn--primary">Güncelle</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

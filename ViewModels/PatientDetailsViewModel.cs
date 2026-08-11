@@ -7,6 +7,7 @@ public class PatientDetailsViewModel
     public Patient Patient { get; set; } = null!;
     public IEnumerable<ActivityDto> Activities { get; set; } = new List<ActivityDto>();
     public int TotalActivities { get; set; }
+    public IEnumerable<ProcedureType> AvailableProcedureTypes { get; set; } = new List<ProcedureType>();
 }
 
 public class ActivityDto 

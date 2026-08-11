@@ -13,12 +13,14 @@ public class PatientsController : Controller
     private readonly IRepository<Patient> _repository;
     private readonly IRepository<PatientNote> _noteRepository;
     private readonly IRepository<PatientProcedure> _procedureRepository;
+    private readonly IRepository<ProcedureType> _procedureTypeRepository;
 
-    public PatientsController(IRepository<Patient> repository, IRepository<PatientNote> noteRepository, IRepository<PatientProcedure> procedureRepository)
+    public PatientsController(IRepository<Patient> repository, IRepository<PatientNote> noteRepository, IRepository<PatientProcedure> procedureRepository, IRepository<ProcedureType> procedureTypeRepository)
     {
         _repository = repository;
         _noteRepository = noteRepository;
         _procedureRepository = procedureRepository;
+        _procedureTypeRepository = procedureTypeRepository;
     }
 
     // GET: Admin/Patients
@@ -97,7 +99,8 @@ public class PatientsController : Controller
         {
             Patient = patient,
             Activities = combined,
-            TotalActivities = notesResult.TotalCount + proceduresResult.TotalCount
+            TotalActivities = notesResult.TotalCount + proceduresResult.TotalCount,
+            AvailableProcedureTypes = await _procedureTypeRepository.GetAllAsync(orderBy: q => q.OrderBy(pt => pt.Name))
         };
 
         return View(viewModel);

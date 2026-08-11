@@ -1,0 +1,133 @@
+@model CRMDental.Web.ViewModels.PatientDetailsViewModel
+@using System.Globalization
+
+<div class="adm-card adm-odontogram-card">
+    <div class="adm-card-header" style="display: flex; align-items: center; gap: 0.5rem; padding: 1rem 1.25rem;">
+
+        <h3 class="adm-card-title" style="margin: 0;">Diş Haritası (Odontogram)</h3>
+    </div>
+    <div class="adm-card-body">
+        @{
+            // ---- Odontogram geometry -------------------------------------------
+            // FDI numbering in the examiner's view, so quadrant 1 is on the left.
+            // Every crown is placed on ONE ellipse (Rx x Ry) inside a 440x530
+            // design box; the same ellipse mirrored below closes the horseshoe.
+            // Angles are not evenly spaced: they come from real mesiodistal crown
+            // widths mapped onto the ellipse's arc length, which is what keeps the
+            // incisors tight at the midline and lets the molars fan out.
+            // Lengths are authored in design px and divided by Em, because the
+            // stage sizes itself in container units.
+            // Rx < Ry on purpose: a real arch is roughly 55 mm wide but 45 mm
+            // deep per side, so a near-circle reads as a ring rather than a jaw.
+            const double BoxW = 440d, BoxH = 546d, MidX = 220d;
+            const double Rx = 150d, Ry = 205d;
+            const double UpperCy = 251.5d, LowerCy = 294.5d; // mirrored about BoxH/2
+            const double Em = 11d;       // .odo-stage font-size at the design width
+            const double LabelGap = 16d; // crown edge -> centre of its number
+
+            // index 0..7 == central incisor .. third molar
+            double[] toothAngle = { 7.0, 19.2, 30.1, 40.7, 50.3, 61.4, 73.7, 84.8 };
+            double[] toothWidth = { 31, 24, 28, 26, 25, 37, 35, 31 }; // along the arch
+            double[] toothDepth = { 26, 22, 30, 33, 33, 41, 39, 37 }; // across the arch
+            string[] toothKind = { "incisor", "incisor", "canine", "premolar", "premolar", "molar", "molar", "molar" };
+
+            // The server culture is not pinned, so a Turkish locale would emit
+            // "3,3em" and silently break every custom property.
+            static string N(double v) => v.ToString("0.###", CultureInfo.InvariantCulture);
+
+            // A jaw is read the way a chart is written: distal -> midline -> distal.
+            static List<(int q, int i)> Jaw(int leftQuadrant, int rightQuadrant)
+            {
+                var row = new List<(int q, int i)>(16);
+                for (var i = 7; i >= 0; i--) { row.Add((leftQuadrant, i)); }
+                for (var i = 0; i <= 7; i++) { row.Add((rightQuadrant, i)); }
+                return row;
+            }
+
+            var latestProcedures = Model.Activities
+                .Where(a => a.ActivityType == "Procedure" && !string.IsNullOrEmpty(a.ToothNumber))
+                .GroupBy(a => a.ToothNumber)
+                .ToDictionary(
+                    g => g.Key!, 
+                    g => {
+                        var statuses = g.Select(x => x.ProcedureStatus).ToList();
+                        if (statuses.Contains("InProgress")) return "InProgress";
+                        if (statuses.Contains("Planned")) return "Planned";
+                        if (statuses.Contains("Completed")) return "Completed";
+                        return "";
+                    }
+                );
+        }
+
+        <div id="odontogram-container">
+            <div class="odo-stage">
+                <span class="odo-quad odo-quad--q1"><b>1</b> Üst sağ</span>
+                <span class="odo-quad odo-quad--q2"><b>2</b> Üst sol</span>
+                <span class="odo-quad odo-quad--q3"><b>3</b> Alt sol</span>
+                <span class="odo-quad odo-quad--q4"><b>4</b> Alt sağ</span>
+
+                @foreach (var jaw in new[] { "upper", "lower" })
+                {
+                    var isLower = jaw == "lower";
+                    var capId = "odoCap-" + jaw;
+
+                    <div class="odo-arch odo-arch--@jaw" role="group" aria-labelledby="@capId">
+                        <span class="odo-arch-cap" id="@capId">@(isLower ? "Alt çene" : "Üst çene")</span>
+                        <span class="odo-gum" aria-hidden="true"></span>
+
+                        @foreach (var (q, i) in isLower ? Jaw(4, 3) : Jaw(1, 2))
+                        {
+                            var rad = toothAngle[i] * Math.PI / 180d;
+                            var isRight = q == 2 || q == 3;
+
+                            var x = MidX + (isRight ? 1 : -1) * Rx * Math.Sin(rad);
+                            var y = isLower
+                                ? LowerCy + Ry * Math.Cos(rad)
+                                : UpperCy - Ry * Math.Cos(rad);
+
+                            // Local "up" must point away from the arch centre.
+                            var rot = q switch
+                            {
+                                1 => -toothAngle[i],
+                                2 => toothAngle[i],
+                                3 => 180d - toothAngle[i],
+                                _ => 180d + toothAngle[i]
+                            };
+
+                            // Anterior numbers sit outside the arch, posterior ones
+                            // inside it — the only placement where neither collides
+                            // with a neighbouring crown.
+                            var ly = (toothDepth[i] / 2d + LabelGap) * (i < 3 ? -1 : 1);
+                            var num = q * 10 + i + 1;
+                            var toothStr = num.ToString();
+                            
+                            var statusClass = "";
+                            if (latestProcedures.TryGetValue(toothStr, out var status))
+                            {
+                                statusClass = status switch {
+                                    "Planned" => "status-planned",
+                                    "InProgress" => "status-inprogress",
+                                    "Completed" => "status-completed",
+                                    _ => ""
+                                };
+                            }
+
+                            <button type="button" class="adm-tooth @statusClass" data-tooth="@num" data-type="@toothKind[i]"
+                                    style="--x:@N(x / BoxW * 100)%; --y:@N(y / BoxH * 100)%; --rot:@N(rot)deg; --w:@N(toothWidth[i] / Em)em; --d:@N(toothDepth[i] / Em)em; --ly:@N(ly / Em)em;">
+                                <span class="adm-tooth-visual" aria-hidden="true"></span>
+                                <span class="adm-tooth-num"><span class="adm-sr-only">Diş </span>@num</span>
+                            </button>
+                        }
+                    </div>
+                }
+            </div>
+
+            <ul class="odo-legend">
+                <li><span class="odo-key" aria-hidden="true"></span> İşlem yok</li>
+                <li><span class="odo-key odo-key--planned" aria-hidden="true"></span> Planlandı</li>
+                <li><span class="odo-key odo-key--inprogress" aria-hidden="true"></span> Devam ediyor</li>
+                <li><span class="odo-key odo-key--completed" aria-hidden="true"></span> Tamamlandı</li>
+            </ul>
+        </div>
+    </div>
+</div>

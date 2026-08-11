@@ -143,9 +143,37 @@ const AdminPatientDetails = (function () {
         const btnOpen = document.getElementById('btnOpenProcedureModal');
         const btnCancel = document.getElementById('btnCancelProcedure');
         const dialog = document.getElementById('procedureDialog');
+        
+        function resetProcedureForm(defaultTooth = null) {
+            const form = document.querySelector('#procedureDialog form');
+            if (form) form.reset();
+            
+            const procSelect = document.getElementById('procedureName');
+            if (procSelect && procSelect.tomselect) procSelect.tomselect.clear();
+            
+            const toothSelect = document.getElementById('toothNumber');
+            if (toothSelect && toothSelect.tomselect) {
+                if (defaultTooth) {
+                    toothSelect.tomselect.setValue(defaultTooth);
+                    toothSelect.tomselect.lock();
+                } else {
+                    toothSelect.tomselect.unlock();
+                    toothSelect.tomselect.clear();
+                }
+            } else if (toothSelect) {
+                if (defaultTooth) {
+                    toothSelect.value = defaultTooth;
+                    toothSelect.disabled = true;
+                } else {
+                    toothSelect.value = '';
+                    toothSelect.disabled = false;
+                }
+            }
+        }
 
         if (btnOpen && dialog) {
             btnOpen.addEventListener('click', () => {
+                resetProcedureForm();
                 dialog.showModal();
             });
         }
@@ -169,10 +197,7 @@ const AdminPatientDetails = (function () {
         if (btnThAddProcedure && thDialog) {
             btnThAddProcedure.addEventListener('click', () => {
                 thDialog.close();
-                if (currentToothNumber) {
-                    const select = document.getElementById('toothNumber');
-                    if (select) select.value = currentToothNumber;
-                }
+                resetProcedureForm(currentToothNumber);
                 if (dialog) dialog.showModal();
             });
         }

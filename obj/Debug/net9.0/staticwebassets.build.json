@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "/MjNXWcInC3EUXMJmCwePo9qh8pT46nW3LxTJHWS8mo=",
+  "Hash": "GXrGUiO5myHLAUwfx6H0Ci0wWMco1seDcmEu00PhcVA=",
   "Source": "CRMDental",
   "BasePath": "_content/CRMDental",
   "Mode": "Default",
@@ -27758,6 +27758,27 @@
       "OriginalItemSpec": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\wwwroot\\lib\\bootstrap-icons\\exclamation-diamond-fill.svg"
     },
     {
+      "Identity": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\obj\\Debug\\net9.0\\compressed\\lxzkr773j6-f6hliu2mqp.gz",
+      "SourceId": "CRMDental",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\obj\\Debug\\net9.0\\compressed\\",
+      "BasePath": "_content/CRMDental",
+      "RelativePath": "js/admin-patient-actions#[.{fingerprint=f6hliu2mqp}]?.js.gz",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Alternative",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\wwwroot\\js\\admin-patient-actions.js",
+      "AssetTraitName": "Content-Encoding",
+      "AssetTraitValue": "gzip",
+      "Fingerprint": "3quizmoch3",
+      "Integrity": "Cwda/jRfovZYBw8+d6y+/VKZzXKdoRloX0WOl3bl3v4=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\wwwroot\\js\\admin-patient-actions.js"
+    },
+    {
       "Identity": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\obj\\Debug\\net9.0\\compressed\\lyc8mu2owt-g9b7dwrvs4.gz",
       "SourceId": "CRMDental",
       "SourceType": "Discovered",
@@ -44808,6 +44829,27 @@
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\js\\admin-doctors.js"
+    },
+    {
+      "Identity": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\wwwroot\\js\\admin-patient-actions.js",
+      "SourceId": "CRMDental",
+      "SourceType": "Discovered",
+      "ContentRoot": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\wwwroot\\",
+      "BasePath": "_content/CRMDental",
+      "RelativePath": "js/admin-patient-actions#[.{fingerprint}]?.js",
+      "AssetKind": "All",
+      "AssetMode": "All",
+      "AssetRole": "Primary",
+      "AssetMergeBehavior": "",
+      "AssetMergeSource": "",
+      "RelatedAsset": "",
+      "AssetTraitName": "",
+      "AssetTraitValue": "",
+      "Fingerprint": "f6hliu2mqp",
+      "Integrity": "yYsu/IcrfYrmeaAO5jiZ2n7n5RXgYzydllaUvj3g/to=",
+      "CopyToOutputDirectory": "Never",
+      "CopyToPublishDirectory": "PreserveNewest",
+      "OriginalItemSpec": "wwwroot\\js\\admin-patient-actions.js"
     },
     {
       "Identity": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\wwwroot\\js\\admin-patient-details.js",
@@ -91477,6 +91519,304 @@
         {
           "Name": "integrity",
           "Value": "sha256-Qk1iHeQbpt+SuqjnTT8Vy5wpd/mb3OTr5GGXXyDGiKU="
+        }
+      ]
+    },
+    {
+      "Route": "js/admin-patient-actions.f6hliu2mqp.js",
+      "AssetFile": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\obj\\Debug\\net9.0\\compressed\\lxzkr773j6-f6hliu2mqp.gz",
+      "Selectors": [
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip",
+          "Quality": "0.000349772648"
+        }
+      ],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "2858"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"Cwda/jRfovZYBw8+d6y+/VKZzXKdoRloX0WOl3bl3v4=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 10 Aug 2026 22:57:28 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "W/\"yYsu/IcrfYrmeaAO5jiZ2n7n5RXgYzydllaUvj3g/to=\""
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "f6hliu2mqp"
+        },
+        {
+          "Name": "label",
+          "Value": "js/admin-patient-actions.js"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-yYsu/IcrfYrmeaAO5jiZ2n7n5RXgYzydllaUvj3g/to="
+        }
+      ]
+    },
+    {
+      "Route": "js/admin-patient-actions.f6hliu2mqp.js",
+      "AssetFile": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\wwwroot\\js\\admin-patient-actions.js",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "16379"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"yYsu/IcrfYrmeaAO5jiZ2n7n5RXgYzydllaUvj3g/to=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 10 Aug 2026 22:57:28 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "f6hliu2mqp"
+        },
+        {
+          "Name": "label",
+          "Value": "js/admin-patient-actions.js"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-yYsu/IcrfYrmeaAO5jiZ2n7n5RXgYzydllaUvj3g/to="
+        }
+      ]
+    },
+    {
+      "Route": "js/admin-patient-actions.f6hliu2mqp.js.gz",
+      "AssetFile": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\obj\\Debug\\net9.0\\compressed\\lxzkr773j6-f6hliu2mqp.gz",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "2858"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"Cwda/jRfovZYBw8+d6y+/VKZzXKdoRloX0WOl3bl3v4=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 10 Aug 2026 22:57:28 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "f6hliu2mqp"
+        },
+        {
+          "Name": "label",
+          "Value": "js/admin-patient-actions.js.gz"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-Cwda/jRfovZYBw8+d6y+/VKZzXKdoRloX0WOl3bl3v4="
+        }
+      ]
+    },
+    {
+      "Route": "js/admin-patient-actions.js",
+      "AssetFile": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\obj\\Debug\\net9.0\\compressed\\lxzkr773j6-f6hliu2mqp.gz",
+      "Selectors": [
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip",
+          "Quality": "0.000349772648"
+        }
+      ],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "2858"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"Cwda/jRfovZYBw8+d6y+/VKZzXKdoRloX0WOl3bl3v4=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 10 Aug 2026 22:57:28 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "W/\"yYsu/IcrfYrmeaAO5jiZ2n7n5RXgYzydllaUvj3g/to=\""
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-yYsu/IcrfYrmeaAO5jiZ2n7n5RXgYzydllaUvj3g/to="
+        }
+      ]
+    },
+    {
+      "Route": "js/admin-patient-actions.js",
+      "AssetFile": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\wwwroot\\js\\admin-patient-actions.js",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "16379"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"yYsu/IcrfYrmeaAO5jiZ2n7n5RXgYzydllaUvj3g/to=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 10 Aug 2026 22:57:28 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-yYsu/IcrfYrmeaAO5jiZ2n7n5RXgYzydllaUvj3g/to="
+        }
+      ]
+    },
+    {
+      "Route": "js/admin-patient-actions.js.gz",
+      "AssetFile": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\obj\\Debug\\net9.0\\compressed\\lxzkr773j6-f6hliu2mqp.gz",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "2858"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"Cwda/jRfovZYBw8+d6y+/VKZzXKdoRloX0WOl3bl3v4=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 10 Aug 2026 22:57:28 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-Cwda/jRfovZYBw8+d6y+/VKZzXKdoRloX0WOl3bl3v4="
         }
       ]
     },

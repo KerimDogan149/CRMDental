@@ -72,6 +72,18 @@
       <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-jHMdYCO6JUiXHEUzm6bWwo3V2\u002BpmPEA2x2hQf/ft6\u002B8="}]]]></EndpointProperties>
       <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"7719"},{"Name":"Content-Type","Value":"text/javascript"},{"Name":"ETag","Value":"\u0022jHMdYCO6JUiXHEUzm6bWwo3V2\u002BpmPEA2x2hQf/ft6\u002B8=\u0022"},{"Name":"Last-Modified","Value":"Sun, 09 Aug 2026 15:15:12 GMT"}]]]></ResponseHeaders>
     </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/CRMDental/js/admin-patient-actions.f6hliu2mqp.js">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\js\admin-patient-actions.js'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"f6hliu2mqp"},{"Name":"integrity","Value":"sha256-yYsu/IcrfYrmeaAO5jiZ2n7n5RXgYzydllaUvj3g/to="},{"Name":"label","Value":"_content/CRMDental/js/admin-patient-actions.js"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"16379"},{"Name":"Content-Type","Value":"text/javascript"},{"Name":"ETag","Value":"\u0022yYsu/IcrfYrmeaAO5jiZ2n7n5RXgYzydllaUvj3g/to=\u0022"},{"Name":"Last-Modified","Value":"Mon, 10 Aug 2026 22:57:28 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/CRMDental/js/admin-patient-actions.js">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\js\admin-patient-actions.js'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-yYsu/IcrfYrmeaAO5jiZ2n7n5RXgYzydllaUvj3g/to="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"16379"},{"Name":"Content-Type","Value":"text/javascript"},{"Name":"ETag","Value":"\u0022yYsu/IcrfYrmeaAO5jiZ2n7n5RXgYzydllaUvj3g/to=\u0022"},{"Name":"Last-Modified","Value":"Mon, 10 Aug 2026 22:57:28 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
     <StaticWebAssetEndpoint Include="_content/CRMDental/js/admin-patient-details.6mx8apqx3o.js">
       <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\js\admin-patient-details.js'))</AssetFile>
       <Selectors><![CDATA[[]]]></Selectors>

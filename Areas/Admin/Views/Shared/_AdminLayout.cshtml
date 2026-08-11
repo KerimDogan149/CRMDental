@@ -190,7 +190,41 @@
             .admin-brand i { font-size: 1.35rem; }
             .admin-content { padding: 1.5rem 1rem; }
         }
+        
+        /* TomSelect overrides for dialog */
+        .ts-dropdown { 
+            z-index: 9999 !important; 
+            border-radius: var(--radius-md); 
+            border-color: var(--clr-border); 
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        }
+        .ts-control { 
+            border-radius: var(--radius-md) !important; 
+            border: 1px solid var(--clr-border) !important; 
+            padding: 0.65rem 0.9rem !important; 
+            font-family: inherit;
+            font-size: 1rem;
+            color: var(--clr-text-main);
+            box-shadow: none;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .ts-wrapper.focus .ts-control {
+            border-color: var(--clr-accent) !important;
+            box-shadow: 0 0 0 3px var(--adm-ring) !important;
+        }
+        .ts-control > input {
+            font-size: 1rem !important;
+        }
+        .ts-wrapper.locked .ts-control {
+            background-color: #f8fafc !important;
+            opacity: 0.8;
+            cursor: not-allowed !important;
+        }
+        .ts-wrapper.locked .ts-control > input {
+            display: none !important;
+        }
     </style>
+    <link href="~/lib/tom-select/dist/css/tom-select.default.min.css" rel="stylesheet" />
 </head>
 <body>
     <header class="admin-topbar">
@@ -207,6 +241,7 @@
                 var isRequests = string.Equals(currentController, "AppointmentRequests", StringComparison.OrdinalIgnoreCase);
                 var isDoctors = string.Equals(currentController, "Doctors", StringComparison.OrdinalIgnoreCase);
                 var isPatients = string.Equals(currentController, "Patients", StringComparison.OrdinalIgnoreCase);
+                var isProcedureTypes = string.Equals(currentController, "ProcedureTypes", StringComparison.OrdinalIgnoreCase);
             }
             <nav class="admin-nav">
                 <a href="/Admin/Dashboard/Index" class="admin-nav-link @(isDashboard ? "active" : "")" aria-current="@(isDashboard ? "page" : null)">
@@ -224,6 +259,10 @@
                 <a href="/Admin/Patients" class="admin-nav-link @(isPatients ? "active" : "")" aria-current="@(isPatients ? "page" : null)">
                     <i class="bi bi-person-vcard"></i>
                     Hastalarımız
+                </a>
+                <a href="/Admin/ProcedureTypes" class="admin-nav-link @(isProcedureTypes ? "active" : "")" aria-current="@(isProcedureTypes ? "page" : null)">
+                    <i class="bi bi-bandaid"></i>
+                    İşlem Türleri
                 </a>
             </nav>
         </div>
@@ -290,6 +329,7 @@
     </script>
 
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/tom-select/dist/js/tom-select.complete.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>

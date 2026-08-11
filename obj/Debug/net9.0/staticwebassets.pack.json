@@ -25,6 +25,10 @@
       "PackagePath": "staticwebassets\\js\\admin-doctors.js"
     },
     {
+      "Id": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\wwwroot\\js\\admin-patient-actions.js",
+      "PackagePath": "staticwebassets\\js\\admin-patient-actions.js"
+    },
+    {
       "Id": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\wwwroot\\js\\admin-patient-details.js",
       "PackagePath": "staticwebassets\\js\\admin-patient-details.js"
     },

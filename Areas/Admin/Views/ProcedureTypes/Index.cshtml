@@ -1,0 +1,143 @@
+@model IEnumerable<CRMDental.Web.Models.ProcedureType>
+@{
+    ViewData["Title"] = "İşlem Türleri";
+    
+    var total = (int)(ViewBag.TotalCount ?? 0);
+    var currentPage = (int)(ViewBag.CurrentPage ?? 1);
+    var totalPages = (int)(ViewBag.TotalPages ?? 1);
+}
+
+<div class="adm-page-head">
+    <div>
+        <h1 class="adm-title">İşlem Türleri</h1>
+    </div>
+    <div class="adm-head-actions">
+        <a asp-action="Create" class="adm-btn adm-btn--primary">
+            <i class="bi bi-plus-circle" aria-hidden="true"></i> Yeni İşlem Türü Ekle
+        </a>
+    </div>
+</div>
+
+<div class="adm-card">
+    <div class="adm-table-wrap">
+        <table class="adm-table">
+            <thead>
+                <tr>
+                    <th>İşlem Adı</th>
+                    <th style="width: 150px; text-align: center;">İşlemler</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr>
+                            <td><strong>@item.Name</strong></td>
+                            <td style="text-align: center;">
+                                <span class="adm-actions" style="justify-content: center;">
+                                    <a asp-action="Edit" asp-route-id="@item.Id" class="adm-btn adm-btn--warning">
+                                        <i class="bi bi-pencil" aria-hidden="true"></i> Düzenle
+                                    </a>
+                                    <button type="button" class="adm-btn adm-btn--danger btn-delete-procedure" data-id="@item.Id" data-name="@item.Name">
+                                        <i class="bi bi-trash" aria-hidden="true"></i> Sil
+                                    </button>
+                                </span>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="2" style="text-align: center; padding: 2rem;">Henüz işlem türü eklenmemiş.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    @if (totalPages > 1)
+    {
+        <nav class="adm-pagination" aria-label="Sayfalar" style="display: flex; flex-direction: column; align-items: center; gap: 1rem; padding: 1.5rem 0; border-top: 1px solid var(--clr-border);">
+            <div class="adm-pages" style="display: flex; gap: 0.5rem; justify-content: center; align-items: center;">
+                <a class="adm-btn"
+                   asp-action="Index"
+                   asp-route-page="@(currentPage - 1)"
+                   style="min-width: 40px; padding: 0.5rem; justify-content: center; @(currentPage <= 1 ? "pointer-events: none; opacity: 0.5;" : "")"
+                   aria-label="Önceki sayfa">
+                    <i class="bi bi-chevron-left" aria-hidden="true"></i>
+                </a>
+
+                <form method="get" action="/Admin/ProcedureTypes" style="display: flex; margin: 0; align-items: center;">
+                    <input type="number" name="page" value="@currentPage" min="1" max="@totalPages" 
+                           class="adm-input" 
+                           style="width: 60px; text-align: center; padding: 0.5rem; border-radius: 6px;"
+                           aria-label="Gitmek istediğiniz sayfa" />
+                </form>
+
+                <a class="adm-btn"
+                   asp-action="Index"
+                   asp-route-page="@(currentPage + 1)"
+                   style="min-width: 40px; padding: 0.5rem; justify-content: center; @(currentPage >= totalPages ? "pointer-events: none; opacity: 0.5;" : "")"
+                   aria-label="Sonraki sayfa">
+                    <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                </a>
+            </div>
+
+            <div class="adm-pagination-info" style="color: var(--clr-text-muted); font-size: 0.875rem;">
+                Sayfa @currentPage / @totalPages
+            </div>
+        </nav>
+    }
+</div>
+
+<dialog class="adm-dialog" id="deleteProcedureDialog" aria-labelledby="deleteProcedureDialogTitle">
+    <div class="adm-dialog-body">
+        <h2 id="deleteProcedureDialogTitle">İşlem türünü silmek istediğinize emin misiniz?</h2>
+        <p>
+            <strong id="deleteProcedureDialogName"></strong> kalıcı olarak silinecek.
+            Bu işlem geri alınamaz.
+        </p>
+    </div>
+    <div class="adm-dialog-actions">
+        <button type="button" class="adm-btn" id="deleteProcedureCancel">Vazgeç</button>
+        <button type="submit" form="deleteProcedureForm" class="adm-btn adm-btn--danger">
+            <i class="bi bi-trash" aria-hidden="true"></i> Evet, sil
+        </button>
+    </div>
+</dialog>
+
+<form asp-action="Delete" method="post" id="deleteProcedureForm" hidden>
+    <input type="hidden" name="id" id="deleteProcedureId" value="" />
+</form>
+
+@section Scripts {
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var dialog = document.getElementById('deleteProcedureDialog');
+            var form = document.getElementById('deleteProcedureForm');
+            var idInput = document.getElementById('deleteProcedureId');
+            var nameEl = document.getElementById('deleteProcedureDialogName');
+            var cancelBtn = document.getElementById('deleteProcedureCancel');
+
+            document.querySelectorAll('.btn-delete-procedure').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    idInput.value = btn.dataset.id;
+                    if (nameEl) { nameEl.textContent = btn.dataset.name; }
+                    if (typeof dialog.showModal === 'function') {
+                        dialog.showModal();
+                    } else {
+                        if (window.confirm(btn.dataset.name + ' isimli işlem türünü silmek istediğinize emin misiniz?')) {
+                            form.submit();
+                        }
+                    }
+                });
+            });
+
+            if (cancelBtn && dialog) {
+                cancelBtn.addEventListener('click', function () { dialog.close(); });
+            }
+        });
+    </script>
+}

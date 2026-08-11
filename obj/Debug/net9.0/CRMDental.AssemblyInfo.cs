@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CRMDental")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+6c3f26a97d23762e0a39452be1b439154d47c528")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b9f026430e8308f1a6a509cb1eb557131621e2c7")]
 [assembly: System.Reflection.AssemblyProductAttribute("CRMDental")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CRMDental")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

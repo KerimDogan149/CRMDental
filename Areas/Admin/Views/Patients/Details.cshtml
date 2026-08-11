@@ -62,140 +62,7 @@
     <main class="adm-details-main">
         
         <!-- 1. ODONTOGRAM (DİŞ HARİTASI) -->
-        <div class="adm-card adm-odontogram-card">
-            <div class="adm-card-header" style="display: flex; align-items: center; gap: 0.5rem; padding: 1rem 1.25rem;">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--clr-text-main);">
-                  <path d="M12 21c-2.4 0-4.5-1.8-4.9-4.2L6.8 14c-.6-2.5 1-5.1 3.5-5.6 1.4-.3 2.8.2 3.7 1.2.9-1 2.3-1.5 3.7-1.2 2.5.5 4.1 3 3.5 5.6l-.3 2.7c-.4 2.5-2.5 4.3-4.9 4.3H12z"/>
-                  <path d="M9 13.5v-3c0-1.7 1.3-3 3-3s3 1.3 3 3v3"/>
-                </svg>
-                <h3 class="adm-card-title" style="margin: 0;">Diş Haritası (Odontogram)</h3>
-            </div>
-            <div class="adm-card-body">
-                @{
-                    // ---- Odontogram geometry -------------------------------------------
-                    // FDI numbering in the examiner's view, so quadrant 1 is on the left.
-                    // Every crown is placed on ONE ellipse (Rx x Ry) inside a 440x530
-                    // design box; the same ellipse mirrored below closes the horseshoe.
-                    // Angles are not evenly spaced: they come from real mesiodistal crown
-                    // widths mapped onto the ellipse's arc length, which is what keeps the
-                    // incisors tight at the midline and lets the molars fan out.
-                    // Lengths are authored in design px and divided by Em, because the
-                    // stage sizes itself in container units.
-                    // Rx < Ry on purpose: a real arch is roughly 55 mm wide but 45 mm
-                    // deep per side, so a near-circle reads as a ring rather than a jaw.
-                    const double BoxW = 440d, BoxH = 546d, MidX = 220d;
-                    const double Rx = 150d, Ry = 205d;
-                    const double UpperCy = 251.5d, LowerCy = 294.5d; // mirrored about BoxH/2
-                    const double Em = 11d;       // .odo-stage font-size at the design width
-                    const double LabelGap = 16d; // crown edge -> centre of its number
-
-                    // index 0..7 == central incisor .. third molar
-                    double[] toothAngle = { 7.0, 19.2, 30.1, 40.7, 50.3, 61.4, 73.7, 84.8 };
-                    double[] toothWidth = { 31, 24, 28, 26, 25, 37, 35, 31 }; // along the arch
-                    double[] toothDepth = { 26, 22, 30, 33, 33, 41, 39, 37 }; // across the arch
-                    string[] toothKind = { "incisor", "incisor", "canine", "premolar", "premolar", "molar", "molar", "molar" };
-
-                    // The server culture is not pinned, so a Turkish locale would emit
-                    // "3,3em" and silently break every custom property.
-                    static string N(double v) => v.ToString("0.###", CultureInfo.InvariantCulture);
-
-                    // A jaw is read the way a chart is written: distal -> midline -> distal.
-                    static List<(int q, int i)> Jaw(int leftQuadrant, int rightQuadrant)
-                    {
-                        var row = new List<(int q, int i)>(16);
-                        for (var i = 7; i >= 0; i--) { row.Add((leftQuadrant, i)); }
-                        for (var i = 0; i <= 7; i++) { row.Add((rightQuadrant, i)); }
-                        return row;
-                    }
-
-                    var latestProcedures = Model.Activities
-                        .Where(a => a.ActivityType == "Procedure" && !string.IsNullOrEmpty(a.ToothNumber))
-                        .GroupBy(a => a.ToothNumber)
-                        .ToDictionary(
-                            g => g.Key!, 
-                            g => {
-                                var statuses = g.Select(x => x.ProcedureStatus).ToList();
-                                if (statuses.Contains("InProgress")) return "InProgress";
-                                if (statuses.Contains("Planned")) return "Planned";
-                                if (statuses.Contains("Completed")) return "Completed";
-                                return "";
-                            }
-                        );
-                }
-
-                <div id="odontogram-container">
-                    <div class="odo-stage">
-                        <span class="odo-quad odo-quad--q1"><b>1</b> Üst sağ</span>
-                        <span class="odo-quad odo-quad--q2"><b>2</b> Üst sol</span>
-                        <span class="odo-quad odo-quad--q3"><b>3</b> Alt sol</span>
-                        <span class="odo-quad odo-quad--q4"><b>4</b> Alt sağ</span>
-
-                        @foreach (var jaw in new[] { "upper", "lower" })
-                        {
-                            var isLower = jaw == "lower";
-                            var capId = "odoCap-" + jaw;
-
-                            <div class="odo-arch odo-arch--@jaw" role="group" aria-labelledby="@capId">
-                                <span class="odo-arch-cap" id="@capId">@(isLower ? "Alt çene" : "Üst çene")</span>
-                                <span class="odo-gum" aria-hidden="true"></span>
-
-                                @foreach (var (q, i) in isLower ? Jaw(4, 3) : Jaw(1, 2))
-                                {
-                                    var rad = toothAngle[i] * Math.PI / 180d;
-                                    var isRight = q == 2 || q == 3;
-
-                                    var x = MidX + (isRight ? 1 : -1) * Rx * Math.Sin(rad);
-                                    var y = isLower
-                                        ? LowerCy + Ry * Math.Cos(rad)
-                                        : UpperCy - Ry * Math.Cos(rad);
-
-                                    // Local "up" must point away from the arch centre.
-                                    var rot = q switch
-                                    {
-                                        1 => -toothAngle[i],
-                                        2 => toothAngle[i],
-                                        3 => 180d - toothAngle[i],
-                                        _ => 180d + toothAngle[i]
-                                    };
-
-                                    // Anterior numbers sit outside the arch, posterior ones
-                                    // inside it — the only placement where neither collides
-                                    // with a neighbouring crown.
-                                    var ly = (toothDepth[i] / 2d + LabelGap) * (i < 3 ? -1 : 1);
-                                    var num = q * 10 + i + 1;
-                                    var toothStr = num.ToString();
-                                    
-                                    var statusClass = "";
-                                    if (latestProcedures.TryGetValue(toothStr, out var status))
-                                    {
-                                        statusClass = status switch {
-                                            "Planned" => "status-planned",
-                                            "InProgress" => "status-inprogress",
-                                            "Completed" => "status-completed",
-                                            _ => ""
-                                        };
-                                    }
-
-                                    <button type="button" class="adm-tooth @statusClass" data-tooth="@num" data-type="@toothKind[i]"
-                                            style="--x:@N(x / BoxW * 100)%; --y:@N(y / BoxH * 100)%; --rot:@N(rot)deg; --w:@N(toothWidth[i] / Em)em; --d:@N(toothDepth[i] / Em)em; --ly:@N(ly / Em)em;">
-                                        <span class="adm-tooth-visual" aria-hidden="true"></span>
-                                        <span class="adm-tooth-num"><span class="adm-sr-only">Diş </span>@num</span>
-                                    </button>
-                                }
-                            </div>
-                        }
-                    </div>
-
-                    <ul class="odo-legend">
-                        <li><span class="odo-key" aria-hidden="true"></span> İşlem yok</li>
-                        <li><span class="odo-key odo-key--planned" aria-hidden="true"></span> Planlandı</li>
-                        <li><span class="odo-key odo-key--inprogress" aria-hidden="true"></span> Devam ediyor</li>
-                        <li><span class="odo-key odo-key--completed" aria-hidden="true"></span> Tamamlandı</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-
+        <partial name="_Odontogram" model="Model" />
         <!-- 2. NOT EKLEME -->
         <div class="adm-card adm-note-card">
             <form asp-action="AddNote" method="post" id="addNoteForm">
@@ -321,13 +188,13 @@
                 <label for="procedureName" class="adm-label">İşlem Türü *</label>
                 <select name="procedureName" id="procedureName" class="adm-input" required>
                     <option value="">-- Seçiniz --</option>
-                    <option value="Muayene">Muayene</option>
-                    <option value="Kanal Tedavisi">Kanal Tedavisi</option>
-                    <option value="Kompozit Dolgu">Kompozit Dolgu</option>
-                    <option value="Diş Çekimi">Diş Çekimi</option>
-                    <option value="İmplant">İmplant</option>
-                    <option value="Diş Taşı Temizliği">Diş Taşı Temizliği</option>
-                    <option value="Zirkonyum Kaplama">Zirkonyum Kaplama</option>
+                    @if(Model.AvailableProcedureTypes != null)
+                    {
+                        foreach(var type in Model.AvailableProcedureTypes)
+                        {
+                            <option value="@type.Name">@type.Name</option>
+                        }
+                    }
                 </select>
             </div>
 
@@ -442,301 +309,25 @@
 
 @section Scripts {
     <script src="~/js/admin-patient-details.js" asp-append-version="true"></script>
+    <script src="~/js/admin-patient-actions.js" asp-append-version="true"></script>
     <script>
         // Pass activities as JSON so JS can build odontogram state
         const initialActivities = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.Activities.Where(a => a.ActivityType == "Procedure" && !string.IsNullOrEmpty(a.ToothNumber)).Select(a => new { a.Id, a.ToothNumber, a.ProcedureStatus, a.ProcedureName, a.CreatedAt, a.UpdatedAt, a.Text })));
         AdminPatientDetails.init(initialActivities);
+        AdminPatientActions.init(initialActivities);
 
-        // Kebab menu JS logic
-        document.addEventListener('click', function(e) {
-            if (!e.target.closest('.adm-kebab-menu')) {
-                document.querySelectorAll('.adm-kebab-dropdown.show').forEach(el => el.classList.remove('show'));
-            }
-        });
-        
-        function toggleKebab(btn) {
-            document.querySelectorAll('.adm-kebab-dropdown.show').forEach(el => {
-                if (el !== btn.nextElementSibling) el.classList.remove('show');
-            });
-            btn.nextElementSibling.classList.toggle('show');
-        }
-
-        let currentEditCard = null;
-        let currentEditId = null;
-        let currentEditType = null;
-
-        function deleteActivity(id, type, btnEl) {
-            document.querySelectorAll('.adm-kebab-dropdown.show').forEach(el => el.classList.remove('show'));
-            
-            const dialog = document.getElementById('deleteConfirmDialog');
-            const btnConfirm = document.getElementById('btnConfirmDelete');
-            
-            // Olayı temizlemek için kopyasını oluştur
-            const newBtn = btnConfirm.cloneNode(true);
-            btnConfirm.parentNode.replaceChild(newBtn, btnConfirm);
-
-            dialog.showModal();
-
-            newBtn.addEventListener('click', function() {
-                const formId = type === 'Procedure' ? 'formDeleteProcedure' : 'formDeleteNote';
-                const form = document.getElementById(formId);
-                const input = form.querySelector('input[name="procedureId"]') || form.querySelector('input[name="noteId"]');
-                input.value = id;
-                
-                const formData = new FormData(form);
-                
-                newBtn.disabled = true;
-                newBtn.innerText = "Siliniyor...";
-
-                fetch(form.action, {
-                    method: 'POST',
-                    body: formData,
-                    headers: { 'X-Requested-With': 'XMLHttpRequest' }
-                })
-                .then(res => res.json())
-                .then(data => {
-                    if(data.success) {
-                        // Remove ALL instances of this card (main timeline + popup)
-                        document.querySelectorAll(`.adm-timeline-item[data-activity-id="${id}"]`).forEach(el => el.remove());
-
-                        // Check if popup timeline is empty
-                        const popupTimeline = document.getElementById('toothHistoryTimeline');
-                        if(popupTimeline && popupTimeline.querySelectorAll('.adm-timeline-item').length === 0) {
-                            popupTimeline.innerHTML = '<div style="text-align: center; color: #64748b; padding: 2rem 0;">Bu dişe ait geçmiş bir işlem bulunmamaktadır.</div>';
-                        }
-
-                        if(type === 'Procedure') {
-                            const idx = initialActivities.findIndex(a => (a.Id || a.id) == id);
-                            if(idx > -1) {
-                                initialActivities.splice(idx, 1);
-                                AdminPatientDetails.init(initialActivities);
-                            }
-                        }
-                        dialog.close();
-                        if(window.showToast) window.showToast(data.message || 'Başarıyla silindi');
-                    } else {
-                        if(window.showToast) window.showToast(data.message || 'Hata oluştu', true);
-                        else alert(data.message || 'Hata oluştu');
-                    }
-                })
-                .finally(() => {
-                    newBtn.disabled = false;
-                    newBtn.innerText = "Evet, Sil";
-                });
+        if (document.getElementById('procedureName')) {
+            new TomSelect('#procedureName', {
+                create: false,
+                placeholder: "Bir işlem türü arayın veya seçin..."
             });
         }
 
-        function openEditActivity(id, type, btnEl) {
-            document.querySelectorAll('.adm-kebab-dropdown.show').forEach(el => el.classList.remove('show'));
-            
-            currentEditCard = btnEl.closest('.adm-timeline-content');
-            currentEditId = id;
-            currentEditType = type;
-
-            const noteText = currentEditCard.querySelector('.adm-timeline-desc') || currentEditCard.querySelector('[style*="border-left"]');
-            const textValue = noteText ? noteText.innerText : '';
-
-            if (type === 'Procedure') {
-                document.getElementById('editProcedureId').value = id;
-                document.getElementById('editProcedureText').value = textValue;
-                
-                const badge = currentEditCard.querySelector('.adm-badge');
-                let statusVal = 'Planned';
-                if(badge) {
-                    if(badge.innerText.includes('Devam Ediyor')) statusVal = 'InProgress';
-                    if(badge.innerText.includes('Tamamlandı')) statusVal = 'Completed';
-                }
-                document.getElementById('editProcedureStatus').value = statusVal;
-                
-                document.getElementById('editProcedureDialog').showModal();
-            } else {
-                document.getElementById('editNoteId').value = id;
-                document.getElementById('editNoteText').value = textValue;
-                document.getElementById('editNoteDialog').showModal();
-            }
+        if (document.getElementById('toothNumber')) {
+            new TomSelect('#toothNumber', {
+                create: false,
+                placeholder: "Bir diş seçin (Örn: 11)..."
+            });
         }
-
-        // AJAX submit for Edit Procedure Form
-        document.querySelector('#editProcedureDialog form').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const form = this;
-            const formData = new FormData(form);
-            const btn = form.querySelector('button[type="submit"]');
-            btn.disabled = true;
-
-            fetch(form.action, {
-                method: 'POST',
-                body: formData,
-                headers: { 'X-Requested-With': 'XMLHttpRequest' }
-            })
-            .then(res => res.json())
-            .then(data => {
-                if(data.success && currentEditId) {
-                    
-                    // Update ALL instances of this activity card (main timeline + popup)
-                    document.querySelectorAll(`.adm-timeline-item[data-activity-id="${currentEditId}"]`).forEach(card => {
-                        let contentCard = card.querySelector('.adm-timeline-content');
-                        if (!contentCard) return;
-
-                        // Update text
-                        let noteContainer = contentCard.querySelector('[style*="border-left"]');
-                        if(data.updatedText) {
-                            if(noteContainer) noteContainer.innerText = data.updatedText;
-                            else {
-                                contentCard.insertAdjacentHTML('beforeend', `<div style="margin-top: 1rem; padding: 0.75rem 1rem; background: #f8fafc; border-radius: 6px; font-size: 0.9rem; color: #475569; border-left: 3px solid #3b82f6;">${data.updatedText}</div>`);
-                            }
-                        } else if(noteContainer) {
-                            noteContainer.remove();
-                        }
-
-                        // Update badge
-                        const badge = contentCard.querySelector('.adm-badge');
-                        if(badge) {
-                            badge.className = 'adm-badge adm-badge--' + (data.updatedStatus === 'Completed' ? 'ok' : data.updatedStatus === 'InProgress' ? 'wait' : 'new');
-                            badge.innerText = data.updatedStatus === 'Completed' ? 'Tamamlandı' : data.updatedStatus === 'InProgress' ? 'Devam Ediyor' : 'Planlandı';
-                        }
-
-                        // Update date
-                        if(data.updatedAt) {
-                            let rawDate = data.updatedAt;
-                            if (typeof rawDate === 'string' && !rawDate.endsWith('Z')) rawDate += 'Z';
-                            let dateContainer = contentCard.querySelector('.bi-calendar3').parentElement;
-                            let uDate = new Date(rawDate).toLocaleString('tr-TR', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-                            let existingUpdate = dateContainer.querySelector('.adm-updated-date');
-                            if(existingUpdate) {
-                                existingUpdate.innerText = `(Düzenlendi: ${uDate})`;
-                            } else {
-                                dateContainer.insertAdjacentHTML('beforeend', `<span class="adm-updated-date" style="font-style: italic; opacity: 0.8; margin-left: 0.5rem;">(Düzenlendi: ${uDate})</span>`);
-                            }
-                        }
-
-                        // Kartı bulunduğu zaman çizelgesinde animasyonla en üste taşı
-                        const mainTimeline = document.getElementById('activitiesTimeline');
-                        const toothTimeline = document.getElementById('toothHistoryTimeline');
-                        
-                        let targetTimeline = null;
-                        if (mainTimeline && mainTimeline.contains(card)) targetTimeline = mainTimeline;
-                        else if (toothTimeline && toothTimeline.contains(card)) targetTimeline = toothTimeline;
-
-                        if (targetTimeline) {
-                            card.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
-                            card.style.opacity = '0';
-                            card.style.transform = 'translateY(-10px)';
-                            setTimeout(() => {
-                                targetTimeline.prepend(card);
-                                setTimeout(() => {
-                                    card.style.opacity = '1';
-                                    card.style.transform = 'translateY(0)';
-                                }, 50);
-                            }, 400);
-                        }
-                    });
-
-                    // Update odontogram array
-                    const idx = initialActivities.findIndex(a => (a.Id || a.id) == currentEditId);
-                    if(idx > -1) {
-                        if(initialActivities[idx].ProcedureStatus !== undefined) initialActivities[idx].ProcedureStatus = data.updatedStatus;
-                        else initialActivities[idx].procedureStatus = data.updatedStatus;
-                        
-                        if(initialActivities[idx].UpdatedAt !== undefined) initialActivities[idx].UpdatedAt = data.updatedAt;
-                        else initialActivities[idx].updatedAt = data.updatedAt;
-                        
-                        AdminPatientDetails.init(initialActivities);
-                    }
-                    
-                    document.getElementById('editProcedureDialog').close();
-                    if(window.showToast) window.showToast(data.message || 'Başarıyla güncellendi');
-                } else {
-                    if(window.showToast) window.showToast(data.message || 'Hata oluştu', true);
-                    else alert(data.message || 'Hata oluştu');
-                }
-            })
-            .finally(() => btn.disabled = false);
-        });
-
-        // AJAX submit for Edit Note Form
-        document.querySelector('#editNoteDialog form').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const form = this;
-            const formData = new FormData(form);
-            const btn = form.querySelector('button[type="submit"]');
-            btn.disabled = true;
-
-            fetch(form.action, {
-                method: 'POST',
-                body: formData,
-                headers: { 'X-Requested-With': 'XMLHttpRequest' }
-            })
-            .then(res => res.json())
-            .then(data => {
-                if(data.success && currentEditId) {
-                    
-                    // Update ALL instances of this activity card (main timeline + popup)
-                    document.querySelectorAll(`.adm-timeline-item[data-activity-id="${currentEditId}"]`).forEach(card => {
-                        let contentCard = card.querySelector('.adm-timeline-content');
-                        if (!contentCard) return;
-
-                        // Update text
-                        let noteContainer = contentCard.querySelector('[style*="border-left"]');
-                        if(data.updatedText) {
-                            if(noteContainer) noteContainer.innerText = data.updatedText;
-                            else {
-                                contentCard.insertAdjacentHTML('beforeend', `<div style="margin-top: 1rem; padding: 0.75rem 1rem; background: #f8fafc; border-radius: 6px; font-size: 0.9rem; color: #475569; border-left: 3px solid #3b82f6;">${data.updatedText}</div>`);
-                            }
-                        } else if(noteContainer) {
-                            noteContainer.remove();
-                        }
-                        
-                        // Update date
-                        if(data.updatedAt) {
-                            let dateContainer = contentCard.querySelector('.bi-calendar3').parentElement;
-                            let uDate = new Date(data.updatedAt).toLocaleString('tr-TR', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-                            let existingUpdate = dateContainer.querySelector('.adm-updated-date');
-                            if(existingUpdate) {
-                                existingUpdate.innerText = `(Düzenlendi: ${uDate})`;
-                            } else {
-                                dateContainer.insertAdjacentHTML('beforeend', `<span class="adm-updated-date" style="font-style: italic; opacity: 0.8; margin-left: 0.5rem;">(Düzenlendi: ${uDate})</span>`);
-                            }
-                        }
-
-                        // Kartı bulunduğu zaman çizelgesinde animasyonla en üste taşı
-                        const mainTimeline = document.getElementById('activitiesTimeline');
-                        const toothTimeline = document.getElementById('toothHistoryTimeline');
-                        
-                        let targetTimeline = null;
-                        if (mainTimeline && mainTimeline.contains(card)) targetTimeline = mainTimeline;
-                        else if (toothTimeline && toothTimeline.contains(card)) targetTimeline = toothTimeline;
-
-                        if (targetTimeline) {
-                            card.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
-                            card.style.opacity = '0';
-                            card.style.transform = 'translateY(-10px)';
-                            setTimeout(() => {
-                                targetTimeline.prepend(card);
-                                setTimeout(() => {
-                                    card.style.opacity = '1';
-                                    card.style.transform = 'translateY(0)';
-                                }, 50);
-                            }, 400);
-                        }
-                    });
-
-                    // Update odontogram array for notes if needed
-                    const idx = initialActivities.findIndex(a => (a.Id || a.id) == currentEditId);
-                    if(idx > -1) {
-                        if(initialActivities[idx].UpdatedAt !== undefined) initialActivities[idx].UpdatedAt = data.updatedAt;
-                        else initialActivities[idx].updatedAt = data.updatedAt;
-                        AdminPatientDetails.init(initialActivities);
-                    }
-                    
-                    document.getElementById('editNoteDialog').close();
-                    if(window.showToast) window.showToast(data.message || 'Başarıyla güncellendi');
-                } else {
-                    if(window.showToast) window.showToast(data.message || 'Hata oluştu', true);
-                    else alert(data.message || 'Hata oluştu');
-                }
-            })
-            .finally(() => btn.disabled = false);
-        });
     </script>
 }

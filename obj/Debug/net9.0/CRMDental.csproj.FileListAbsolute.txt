@@ -2258,3 +2258,4 @@ C:\Users\kerim\.gemini\antigravity-ide\scratch\CRMDental\obj\Debug\net9.0\compre
 C:\Users\kerim\.gemini\antigravity-ide\scratch\CRMDental\obj\Debug\net9.0\compressed\mfaeq8i613-fhf9jsucv1.gz
 C:\Users\kerim\.gemini\antigravity-ide\scratch\CRMDental\obj\Debug\net9.0\compressed\aq70p5bkif-dcb0bjqhtn.gz
 C:\Users\kerim\.gemini\antigravity-ide\scratch\CRMDental\obj\Debug\net9.0\compressed\2c1u2vj7al-6mx8apqx3o.gz
+C:\Users\kerim\.gemini\antigravity-ide\scratch\CRMDental\obj\Debug\net9.0\compressed\lxzkr773j6-f6hliu2mqp.gz

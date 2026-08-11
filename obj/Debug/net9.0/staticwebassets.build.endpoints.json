@@ -1791,6 +1791,304 @@
       ]
     },
     {
+      "Route": "js/admin-patient-actions.f6hliu2mqp.js",
+      "AssetFile": "js/admin-patient-actions.js.gz",
+      "Selectors": [
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip",
+          "Quality": "0.000349772648"
+        }
+      ],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "2858"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"Cwda/jRfovZYBw8+d6y+/VKZzXKdoRloX0WOl3bl3v4=\""
+        },
+        {
+          "Name": "ETag",
+          "Value": "W/\"yYsu/IcrfYrmeaAO5jiZ2n7n5RXgYzydllaUvj3g/to=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 10 Aug 2026 22:57:28 GMT"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "f6hliu2mqp"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-yYsu/IcrfYrmeaAO5jiZ2n7n5RXgYzydllaUvj3g/to="
+        },
+        {
+          "Name": "label",
+          "Value": "js/admin-patient-actions.js"
+        }
+      ]
+    },
+    {
+      "Route": "js/admin-patient-actions.f6hliu2mqp.js",
+      "AssetFile": "js/admin-patient-actions.js",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "16379"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"yYsu/IcrfYrmeaAO5jiZ2n7n5RXgYzydllaUvj3g/to=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 10 Aug 2026 22:57:28 GMT"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "f6hliu2mqp"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-yYsu/IcrfYrmeaAO5jiZ2n7n5RXgYzydllaUvj3g/to="
+        },
+        {
+          "Name": "label",
+          "Value": "js/admin-patient-actions.js"
+        }
+      ]
+    },
+    {
+      "Route": "js/admin-patient-actions.f6hliu2mqp.js.gz",
+      "AssetFile": "js/admin-patient-actions.js.gz",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "2858"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"Cwda/jRfovZYBw8+d6y+/VKZzXKdoRloX0WOl3bl3v4=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 10 Aug 2026 22:57:28 GMT"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "f6hliu2mqp"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-Cwda/jRfovZYBw8+d6y+/VKZzXKdoRloX0WOl3bl3v4="
+        },
+        {
+          "Name": "label",
+          "Value": "js/admin-patient-actions.js.gz"
+        }
+      ]
+    },
+    {
+      "Route": "js/admin-patient-actions.js",
+      "AssetFile": "js/admin-patient-actions.js.gz",
+      "Selectors": [
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip",
+          "Quality": "0.000349772648"
+        }
+      ],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "2858"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"Cwda/jRfovZYBw8+d6y+/VKZzXKdoRloX0WOl3bl3v4=\""
+        },
+        {
+          "Name": "ETag",
+          "Value": "W/\"yYsu/IcrfYrmeaAO5jiZ2n7n5RXgYzydllaUvj3g/to=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 10 Aug 2026 22:57:28 GMT"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-yYsu/IcrfYrmeaAO5jiZ2n7n5RXgYzydllaUvj3g/to="
+        }
+      ]
+    },
+    {
+      "Route": "js/admin-patient-actions.js",
+      "AssetFile": "js/admin-patient-actions.js",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "16379"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"yYsu/IcrfYrmeaAO5jiZ2n7n5RXgYzydllaUvj3g/to=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 10 Aug 2026 22:57:28 GMT"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-yYsu/IcrfYrmeaAO5jiZ2n7n5RXgYzydllaUvj3g/to="
+        }
+      ]
+    },
+    {
+      "Route": "js/admin-patient-actions.js.gz",
+      "AssetFile": "js/admin-patient-actions.js.gz",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "2858"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"Cwda/jRfovZYBw8+d6y+/VKZzXKdoRloX0WOl3bl3v4=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 10 Aug 2026 22:57:28 GMT"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-Cwda/jRfovZYBw8+d6y+/VKZzXKdoRloX0WOl3bl3v4="
+        }
+      ]
+    },
+    {
       "Route": "js/admin-patient-details.6mx8apqx3o.js",
       "AssetFile": "js/admin-patient-details.js.gz",
       "Selectors": [
