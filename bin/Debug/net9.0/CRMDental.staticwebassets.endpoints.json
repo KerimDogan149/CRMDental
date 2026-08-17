@@ -301,6 +301,602 @@
       ]
     },
     {
+      "Route": "css/admin-calendar.css",
+      "AssetFile": "css/admin-calendar.css.gz",
+      "Selectors": [
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip",
+          "Quality": "0.001275510204"
+        }
+      ],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "783"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"Em8utQnuf/+R55ofVyAFen4cyKr01bX3ZysmlwaCOOQ=\""
+        },
+        {
+          "Name": "ETag",
+          "Value": "W/\"CQPkBtn4kL4zT1HmBsfkR/LFwnwVXklqhnRfiDKaAkI=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 17 Aug 2026 19:44:34 GMT"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-CQPkBtn4kL4zT1HmBsfkR/LFwnwVXklqhnRfiDKaAkI="
+        }
+      ]
+    },
+    {
+      "Route": "css/admin-calendar.css",
+      "AssetFile": "css/admin-calendar.css",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "2169"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"CQPkBtn4kL4zT1HmBsfkR/LFwnwVXklqhnRfiDKaAkI=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 17 Aug 2026 19:44:34 GMT"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-CQPkBtn4kL4zT1HmBsfkR/LFwnwVXklqhnRfiDKaAkI="
+        }
+      ]
+    },
+    {
+      "Route": "css/admin-calendar.css.gz",
+      "AssetFile": "css/admin-calendar.css.gz",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "783"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"Em8utQnuf/+R55ofVyAFen4cyKr01bX3ZysmlwaCOOQ=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 17 Aug 2026 19:44:34 GMT"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-Em8utQnuf/+R55ofVyAFen4cyKr01bX3ZysmlwaCOOQ="
+        }
+      ]
+    },
+    {
+      "Route": "css/admin-calendar.pwngm058rn.css",
+      "AssetFile": "css/admin-calendar.css.gz",
+      "Selectors": [
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip",
+          "Quality": "0.001275510204"
+        }
+      ],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "783"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"Em8utQnuf/+R55ofVyAFen4cyKr01bX3ZysmlwaCOOQ=\""
+        },
+        {
+          "Name": "ETag",
+          "Value": "W/\"CQPkBtn4kL4zT1HmBsfkR/LFwnwVXklqhnRfiDKaAkI=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 17 Aug 2026 19:44:34 GMT"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "pwngm058rn"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-CQPkBtn4kL4zT1HmBsfkR/LFwnwVXklqhnRfiDKaAkI="
+        },
+        {
+          "Name": "label",
+          "Value": "css/admin-calendar.css"
+        }
+      ]
+    },
+    {
+      "Route": "css/admin-calendar.pwngm058rn.css",
+      "AssetFile": "css/admin-calendar.css",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "2169"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"CQPkBtn4kL4zT1HmBsfkR/LFwnwVXklqhnRfiDKaAkI=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 17 Aug 2026 19:44:34 GMT"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "pwngm058rn"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-CQPkBtn4kL4zT1HmBsfkR/LFwnwVXklqhnRfiDKaAkI="
+        },
+        {
+          "Name": "label",
+          "Value": "css/admin-calendar.css"
+        }
+      ]
+    },
+    {
+      "Route": "css/admin-calendar.pwngm058rn.css.gz",
+      "AssetFile": "css/admin-calendar.css.gz",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "783"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"Em8utQnuf/+R55ofVyAFen4cyKr01bX3ZysmlwaCOOQ=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 17 Aug 2026 19:44:34 GMT"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "pwngm058rn"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-Em8utQnuf/+R55ofVyAFen4cyKr01bX3ZysmlwaCOOQ="
+        },
+        {
+          "Name": "label",
+          "Value": "css/admin-calendar.css.gz"
+        }
+      ]
+    },
+    {
+      "Route": "css/admin-dashboard.css",
+      "AssetFile": "css/admin-dashboard.css.gz",
+      "Selectors": [
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip",
+          "Quality": "0.001210653753"
+        }
+      ],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "825"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"6ONUEICB3t9DrFxSv5TZCMBYj5d/xjeOreMw9iRAOMI=\""
+        },
+        {
+          "Name": "ETag",
+          "Value": "W/\"GuYBDA4TbHqTYH+2TcckxTtUpA5jClGWT8Lh4DJChBg=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 17 Aug 2026 22:14:40 GMT"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-GuYBDA4TbHqTYH+2TcckxTtUpA5jClGWT8Lh4DJChBg="
+        }
+      ]
+    },
+    {
+      "Route": "css/admin-dashboard.css",
+      "AssetFile": "css/admin-dashboard.css",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "2356"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"GuYBDA4TbHqTYH+2TcckxTtUpA5jClGWT8Lh4DJChBg=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 17 Aug 2026 22:14:40 GMT"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-GuYBDA4TbHqTYH+2TcckxTtUpA5jClGWT8Lh4DJChBg="
+        }
+      ]
+    },
+    {
+      "Route": "css/admin-dashboard.css.gz",
+      "AssetFile": "css/admin-dashboard.css.gz",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "825"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"6ONUEICB3t9DrFxSv5TZCMBYj5d/xjeOreMw9iRAOMI=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 17 Aug 2026 22:14:40 GMT"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-6ONUEICB3t9DrFxSv5TZCMBYj5d/xjeOreMw9iRAOMI="
+        }
+      ]
+    },
+    {
+      "Route": "css/admin-dashboard.uqy02iubmp.css",
+      "AssetFile": "css/admin-dashboard.css.gz",
+      "Selectors": [
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip",
+          "Quality": "0.001210653753"
+        }
+      ],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "825"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"6ONUEICB3t9DrFxSv5TZCMBYj5d/xjeOreMw9iRAOMI=\""
+        },
+        {
+          "Name": "ETag",
+          "Value": "W/\"GuYBDA4TbHqTYH+2TcckxTtUpA5jClGWT8Lh4DJChBg=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 17 Aug 2026 22:14:40 GMT"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "uqy02iubmp"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-GuYBDA4TbHqTYH+2TcckxTtUpA5jClGWT8Lh4DJChBg="
+        },
+        {
+          "Name": "label",
+          "Value": "css/admin-dashboard.css"
+        }
+      ]
+    },
+    {
+      "Route": "css/admin-dashboard.uqy02iubmp.css",
+      "AssetFile": "css/admin-dashboard.css",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "2356"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"GuYBDA4TbHqTYH+2TcckxTtUpA5jClGWT8Lh4DJChBg=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 17 Aug 2026 22:14:40 GMT"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "uqy02iubmp"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-GuYBDA4TbHqTYH+2TcckxTtUpA5jClGWT8Lh4DJChBg="
+        },
+        {
+          "Name": "label",
+          "Value": "css/admin-dashboard.css"
+        }
+      ]
+    },
+    {
+      "Route": "css/admin-dashboard.uqy02iubmp.css.gz",
+      "AssetFile": "css/admin-dashboard.css.gz",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "825"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"6ONUEICB3t9DrFxSv5TZCMBYj5d/xjeOreMw9iRAOMI=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 17 Aug 2026 22:14:40 GMT"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "uqy02iubmp"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-6ONUEICB3t9DrFxSv5TZCMBYj5d/xjeOreMw9iRAOMI="
+        },
+        {
+          "Name": "label",
+          "Value": "css/admin-dashboard.css.gz"
+        }
+      ]
+    },
+    {
       "Route": "css/admin-doctors.css",
       "AssetFile": "css/admin-doctors.css.gz",
       "Selectors": [
@@ -1791,6 +2387,304 @@
       ]
     },
     {
+      "Route": "js/admin-calendar.js",
+      "AssetFile": "js/admin-calendar.js.gz",
+      "Selectors": [
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip",
+          "Quality": "0.000381970970"
+        }
+      ],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "2617"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"XkxHTVWenRb3bAaB5Br2bHf78AXNS/bh0z7APf0vs+c=\""
+        },
+        {
+          "Name": "ETag",
+          "Value": "W/\"eGdUHfSG5euhPpufnms7a3SS4abW/snP6uCBXftaMRA=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 17 Aug 2026 19:58:46 GMT"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-eGdUHfSG5euhPpufnms7a3SS4abW/snP6uCBXftaMRA="
+        }
+      ]
+    },
+    {
+      "Route": "js/admin-calendar.js",
+      "AssetFile": "js/admin-calendar.js",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "9600"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"eGdUHfSG5euhPpufnms7a3SS4abW/snP6uCBXftaMRA=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 17 Aug 2026 19:58:46 GMT"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-eGdUHfSG5euhPpufnms7a3SS4abW/snP6uCBXftaMRA="
+        }
+      ]
+    },
+    {
+      "Route": "js/admin-calendar.js.gz",
+      "AssetFile": "js/admin-calendar.js.gz",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "2617"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"XkxHTVWenRb3bAaB5Br2bHf78AXNS/bh0z7APf0vs+c=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 17 Aug 2026 19:58:46 GMT"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-XkxHTVWenRb3bAaB5Br2bHf78AXNS/bh0z7APf0vs+c="
+        }
+      ]
+    },
+    {
+      "Route": "js/admin-calendar.ogrq75fs7u.js",
+      "AssetFile": "js/admin-calendar.js.gz",
+      "Selectors": [
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip",
+          "Quality": "0.000381970970"
+        }
+      ],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "2617"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"XkxHTVWenRb3bAaB5Br2bHf78AXNS/bh0z7APf0vs+c=\""
+        },
+        {
+          "Name": "ETag",
+          "Value": "W/\"eGdUHfSG5euhPpufnms7a3SS4abW/snP6uCBXftaMRA=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 17 Aug 2026 19:58:46 GMT"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "ogrq75fs7u"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-eGdUHfSG5euhPpufnms7a3SS4abW/snP6uCBXftaMRA="
+        },
+        {
+          "Name": "label",
+          "Value": "js/admin-calendar.js"
+        }
+      ]
+    },
+    {
+      "Route": "js/admin-calendar.ogrq75fs7u.js",
+      "AssetFile": "js/admin-calendar.js",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "9600"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"eGdUHfSG5euhPpufnms7a3SS4abW/snP6uCBXftaMRA=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 17 Aug 2026 19:58:46 GMT"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "ogrq75fs7u"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-eGdUHfSG5euhPpufnms7a3SS4abW/snP6uCBXftaMRA="
+        },
+        {
+          "Name": "label",
+          "Value": "js/admin-calendar.js"
+        }
+      ]
+    },
+    {
+      "Route": "js/admin-calendar.ogrq75fs7u.js.gz",
+      "AssetFile": "js/admin-calendar.js.gz",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "2617"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"XkxHTVWenRb3bAaB5Br2bHf78AXNS/bh0z7APf0vs+c=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Mon, 17 Aug 2026 19:58:46 GMT"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "ogrq75fs7u"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-XkxHTVWenRb3bAaB5Br2bHf78AXNS/bh0z7APf0vs+c="
+        },
+        {
+          "Name": "label",
+          "Value": "js/admin-calendar.js.gz"
+        }
+      ]
+    },
+    {
       "Route": "js/admin-doctors.4op2ybjcvz.js",
       "AssetFile": "js/admin-doctors.js.gz",
       "Selectors": [
@@ -2393,7 +3287,7 @@
         {
           "Name": "Content-Encoding",
           "Value": "gzip",
-          "Quality": "0.000284010224"
+          "Quality": "0.000282805430"
         }
       ],
       "ResponseHeaders": [
@@ -2411,7 +3305,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "3520"
+          "Value": "3535"
         },
         {
           "Name": "Content-Type",
@@ -2419,15 +3313,15 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"Q8wkWGOXtgZN7YuErTumaNLIL6AzyswW0QDi3DQ1sHw=\""
+          "Value": "\"/eA5G3o/ZAJzbdPD+JUVYqfRoEHvcjOM/MtgR4IXy30=\""
         },
         {
           "Name": "ETag",
-          "Value": "W/\"DDBSNzfspOZBX209673B4ArtpT2cJZwTPwWEyd+FRTs=\""
+          "Value": "W/\"rhgQcNL6jYdKrc5RQCkU6o8sRS/uhP/7EmtLuKv36c0=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 11 Aug 2026 23:30:06 GMT"
+          "Value": "Mon, 17 Aug 2026 20:14:18 GMT"
         },
         {
           "Name": "Vary",
@@ -2437,7 +3331,7 @@
       "EndpointProperties": [
         {
           "Name": "integrity",
-          "Value": "sha256-DDBSNzfspOZBX209673B4ArtpT2cJZwTPwWEyd+FRTs="
+          "Value": "sha256-rhgQcNL6jYdKrc5RQCkU6o8sRS/uhP/7EmtLuKv36c0="
         }
       ]
     },
@@ -2456,7 +3350,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "17250"
+          "Value": "17573"
         },
         {
           "Name": "Content-Type",
@@ -2464,17 +3358,17 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"DDBSNzfspOZBX209673B4ArtpT2cJZwTPwWEyd+FRTs=\""
+          "Value": "\"rhgQcNL6jYdKrc5RQCkU6o8sRS/uhP/7EmtLuKv36c0=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 11 Aug 2026 23:30:06 GMT"
+          "Value": "Mon, 17 Aug 2026 20:14:18 GMT"
         }
       ],
       "EndpointProperties": [
         {
           "Name": "integrity",
-          "Value": "sha256-DDBSNzfspOZBX209673B4ArtpT2cJZwTPwWEyd+FRTs="
+          "Value": "sha256-rhgQcNL6jYdKrc5RQCkU6o8sRS/uhP/7EmtLuKv36c0="
         }
       ]
     },
@@ -2497,7 +3391,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "3520"
+          "Value": "3535"
         },
         {
           "Name": "Content-Type",
@@ -2505,11 +3399,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"Q8wkWGOXtgZN7YuErTumaNLIL6AzyswW0QDi3DQ1sHw=\""
+          "Value": "\"/eA5G3o/ZAJzbdPD+JUVYqfRoEHvcjOM/MtgR4IXy30=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 11 Aug 2026 23:30:06 GMT"
+          "Value": "Mon, 17 Aug 2026 20:14:18 GMT"
         },
         {
           "Name": "Vary",
@@ -2519,18 +3413,18 @@
       "EndpointProperties": [
         {
           "Name": "integrity",
-          "Value": "sha256-Q8wkWGOXtgZN7YuErTumaNLIL6AzyswW0QDi3DQ1sHw="
+          "Value": "sha256-/eA5G3o/ZAJzbdPD+JUVYqfRoEHvcjOM/MtgR4IXy30="
         }
       ]
     },
     {
-      "Route": "js/admin-patient-details.w7rtho7mrz.js",
+      "Route": "js/admin-patient-details.q5e01kqn6f.js",
       "AssetFile": "js/admin-patient-details.js.gz",
       "Selectors": [
         {
           "Name": "Content-Encoding",
           "Value": "gzip",
-          "Quality": "0.000284010224"
+          "Quality": "0.000282805430"
         }
       ],
       "ResponseHeaders": [
@@ -2548,7 +3442,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "3520"
+          "Value": "3535"
         },
         {
           "Name": "Content-Type",
@@ -2556,15 +3450,15 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"Q8wkWGOXtgZN7YuErTumaNLIL6AzyswW0QDi3DQ1sHw=\""
+          "Value": "\"/eA5G3o/ZAJzbdPD+JUVYqfRoEHvcjOM/MtgR4IXy30=\""
         },
         {
           "Name": "ETag",
-          "Value": "W/\"DDBSNzfspOZBX209673B4ArtpT2cJZwTPwWEyd+FRTs=\""
+          "Value": "W/\"rhgQcNL6jYdKrc5RQCkU6o8sRS/uhP/7EmtLuKv36c0=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 11 Aug 2026 23:30:06 GMT"
+          "Value": "Mon, 17 Aug 2026 20:14:18 GMT"
         },
         {
           "Name": "Vary",
@@ -2574,11 +3468,11 @@
       "EndpointProperties": [
         {
           "Name": "fingerprint",
-          "Value": "w7rtho7mrz"
+          "Value": "q5e01kqn6f"
         },
         {
           "Name": "integrity",
-          "Value": "sha256-DDBSNzfspOZBX209673B4ArtpT2cJZwTPwWEyd+FRTs="
+          "Value": "sha256-rhgQcNL6jYdKrc5RQCkU6o8sRS/uhP/7EmtLuKv36c0="
         },
         {
           "Name": "label",
@@ -2587,7 +3481,7 @@
       ]
     },
     {
-      "Route": "js/admin-patient-details.w7rtho7mrz.js",
+      "Route": "js/admin-patient-details.q5e01kqn6f.js",
       "AssetFile": "js/admin-patient-details.js",
       "Selectors": [],
       "ResponseHeaders": [
@@ -2601,7 +3495,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "17250"
+          "Value": "17573"
         },
         {
           "Name": "Content-Type",
@@ -2609,21 +3503,21 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"DDBSNzfspOZBX209673B4ArtpT2cJZwTPwWEyd+FRTs=\""
+          "Value": "\"rhgQcNL6jYdKrc5RQCkU6o8sRS/uhP/7EmtLuKv36c0=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 11 Aug 2026 23:30:06 GMT"
+          "Value": "Mon, 17 Aug 2026 20:14:18 GMT"
         }
       ],
       "EndpointProperties": [
         {
           "Name": "fingerprint",
-          "Value": "w7rtho7mrz"
+          "Value": "q5e01kqn6f"
         },
         {
           "Name": "integrity",
-          "Value": "sha256-DDBSNzfspOZBX209673B4ArtpT2cJZwTPwWEyd+FRTs="
+          "Value": "sha256-rhgQcNL6jYdKrc5RQCkU6o8sRS/uhP/7EmtLuKv36c0="
         },
         {
           "Name": "label",
@@ -2632,7 +3526,7 @@
       ]
     },
     {
-      "Route": "js/admin-patient-details.w7rtho7mrz.js.gz",
+      "Route": "js/admin-patient-details.q5e01kqn6f.js.gz",
       "AssetFile": "js/admin-patient-details.js.gz",
       "Selectors": [],
       "ResponseHeaders": [
@@ -2650,7 +3544,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "3520"
+          "Value": "3535"
         },
         {
           "Name": "Content-Type",
@@ -2658,11 +3552,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"Q8wkWGOXtgZN7YuErTumaNLIL6AzyswW0QDi3DQ1sHw=\""
+          "Value": "\"/eA5G3o/ZAJzbdPD+JUVYqfRoEHvcjOM/MtgR4IXy30=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 11 Aug 2026 23:30:06 GMT"
+          "Value": "Mon, 17 Aug 2026 20:14:18 GMT"
         },
         {
           "Name": "Vary",
@@ -2672,11 +3566,11 @@
       "EndpointProperties": [
         {
           "Name": "fingerprint",
-          "Value": "w7rtho7mrz"
+          "Value": "q5e01kqn6f"
         },
         {
           "Name": "integrity",
-          "Value": "sha256-Q8wkWGOXtgZN7YuErTumaNLIL6AzyswW0QDi3DQ1sHw="
+          "Value": "sha256-/eA5G3o/ZAJzbdPD+JUVYqfRoEHvcjOM/MtgR4IXy30="
         },
         {
           "Name": "label",

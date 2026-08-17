@@ -5,6 +5,14 @@
       "PackagePath": "staticwebassets\\CRMDental.j4bjt8as5q.bundle.scp.css"
     },
     {
+      "Id": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\wwwroot\\css\\admin-calendar.css",
+      "PackagePath": "staticwebassets\\css\\admin-calendar.css"
+    },
+    {
+      "Id": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\wwwroot\\css\\admin-dashboard.css",
+      "PackagePath": "staticwebassets\\css\\admin-dashboard.css"
+    },
+    {
       "Id": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\wwwroot\\css\\admin-doctors.css",
       "PackagePath": "staticwebassets\\css\\admin-doctors.css"
     },
@@ -23,6 +31,10 @@
     {
       "Id": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\wwwroot\\js\\admin-appointment-actions.js",
       "PackagePath": "staticwebassets\\js\\admin-appointment-actions.js"
+    },
+    {
+      "Id": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\wwwroot\\js\\admin-calendar.js",
+      "PackagePath": "staticwebassets\\js\\admin-calendar.js"
     },
     {
       "Id": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\wwwroot\\js\\admin-doctors.js",

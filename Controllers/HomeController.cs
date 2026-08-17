@@ -1,5 +1,6 @@
 using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Caching.Memory;
 using CRMDental.Web.Models;
 
 namespace CRMDental.Web.Controllers;
@@ -8,11 +9,14 @@ public class HomeController : Controller
 {
     private readonly ILogger<HomeController> _logger;
     private readonly CRMDental.Web.Data.ApplicationDbContext _context;
+    private readonly IMemoryCache _cache;
+    private static readonly object _ipLock = new object();
 
-    public HomeController(ILogger<HomeController> logger, CRMDental.Web.Data.ApplicationDbContext context)
+    public HomeController(ILogger<HomeController> logger, CRMDental.Web.Data.ApplicationDbContext context, IMemoryCache cache)
     {
         _logger = logger;
         _context = context;
+        _cache = cache;
     }
 
     public IActionResult Index()
@@ -29,11 +33,32 @@ public class HomeController : Controller
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> Appointment(AppointmentRequest request)
     {
+        // IP tabanlı bot koruması / Çift tıklama (Race condition) engelleme
+        var clientIp = HttpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown_ip";
+        var cacheKey = $"AppointmentRequest_{clientIp}";
+
+        lock (_ipLock)
+        {
+            if (_cache.TryGetValue(cacheKey, out _))
+            {
+                TempData["AppointmentError"] = "Kısa süre içinde birden fazla talep gönderemezsiniz. Lütfen 5 dakika sonra tekrar deneyin.";
+                return RedirectToAppointment();
+            }
+
+            // Çift tıklamaları anında engellemek için önce kısa süreli (10 sn) bir kilit koyuyoruz.
+            _cache.Set(cacheKey, true, TimeSpan.FromSeconds(10));
+        }
+
         if (!ModelState.IsValid)
         {
+            // Eğer form hatalıysa, kullanıcının düzeltip hemen gönderebilmesi için kilidi kaldırıyoruz.
+            _cache.Remove(cacheKey);
             TempData["AppointmentError"] = "Lütfen ad ve telefon alanlarını kontrol edin.";
             return RedirectToAppointment();
         }
+
+        // Talep başarıyla veritabanına işlenecek, süreyi 5 dakikaya uzatıyoruz.
+        _cache.Set(cacheKey, true, TimeSpan.FromMinutes(5));
 
         _logger.LogInformation(
             "Appointment request received for treatment {Treatment}",

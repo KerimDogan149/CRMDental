@@ -2445,7 +2445,6 @@ C:\Users\kerim\.gemini\antigravity-ide\scratch\CRMDental\obj\Debug\net9.0\compre
 C:\Users\kerim\.gemini\antigravity-ide\scratch\CRMDental\obj\Debug\net9.0\compressed\c580e5f2zd-ulh0kxmqp6.gz
 C:\Users\kerim\.gemini\antigravity-ide\scratch\CRMDental\obj\Debug\net9.0\compressed\64snwy1um3-uvabot1ak4.gz
 C:\Users\kerim\.gemini\antigravity-ide\scratch\CRMDental\obj\Debug\net9.0\compressed\vuvuyhajxq-7wzgxwtcye.gz
-C:\Users\kerim\.gemini\antigravity-ide\scratch\CRMDental\obj\Debug\net9.0\compressed\2c1u2vj7al-w7rtho7mrz.gz
 C:\Users\kerim\.gemini\antigravity-ide\scratch\CRMDental\obj\Debug\net9.0\compressed\hvfba4ixg6-tev2cocowu.gz
 C:\Users\kerim\.gemini\antigravity-ide\scratch\CRMDental\obj\Debug\net9.0\compressed\r7efdbapvf-up5j6ov763.gz
 C:\Users\kerim\.gemini\antigravity-ide\scratch\CRMDental\obj\Debug\net9.0\compressed\4jsrawzz73-7qtsfzg3n8.gz
@@ -2783,3 +2782,7 @@ C:\Users\kerim\.gemini\antigravity-ide\scratch\CRMDental\obj\Debug\net9.0\compre
 C:\Users\kerim\.gemini\antigravity-ide\scratch\CRMDental\obj\Debug\net9.0\compressed\mtug6dng7d-0bw31hw3jn.gz
 C:\Users\kerim\.gemini\antigravity-ide\scratch\CRMDental\obj\Debug\net9.0\compressed\rlvos04dmr-ajbd2rewq1.gz
 C:\Users\kerim\.gemini\antigravity-ide\scratch\CRMDental\obj\Debug\net9.0\compressed\z1da3vactu-9vdrbson3y.gz
+C:\Users\kerim\.gemini\antigravity-ide\scratch\CRMDental\obj\Debug\net9.0\compressed\nr3jpx9hab-pwngm058rn.gz
+C:\Users\kerim\.gemini\antigravity-ide\scratch\CRMDental\obj\Debug\net9.0\compressed\n18blk9w6v-ogrq75fs7u.gz
+C:\Users\kerim\.gemini\antigravity-ide\scratch\CRMDental\obj\Debug\net9.0\compressed\2c1u2vj7al-q5e01kqn6f.gz
+C:\Users\kerim\.gemini\antigravity-ide\scratch\CRMDental\obj\Debug\net9.0\compressed\223v74s0vx-uqy02iubmp.gz

@@ -1,0 +1,82 @@
+@model IEnumerable<CRMDental.Web.ViewModels.UserListViewModel>
+@{
+    ViewData["Title"] = "Sistem Kullanıcıları";
+}
+
+<div class="adm-container">
+    <div class="adm-page-head">
+        <div>
+            <h1 class="adm-title">Sistem Kullanıcıları</h1>
+        </div>
+        <div class="adm-head-actions">
+            <a asp-action="Create" class="adm-btn adm-btn--primary">
+                <i class="bi bi-plus-lg" aria-hidden="true"></i> Yeni Kullanıcı Ekle
+            </a>
+        </div>
+    </div>
+
+
+
+    <div class="adm-card" style="padding: 0;">
+        <div class="table-responsive">
+            <table class="adm-table">
+                <thead>
+                    <tr>
+                        <th>Kullanıcı Adı</th>
+                        <th>E-Posta</th>
+                        <th>Rol</th>
+                        <th class="adm-cell-center" style="width: 180px;">İşlem</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.Any())
+                    {
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <div style="display: flex; align-items: center; gap: 0.75rem;">
+                                        <div style="width: 36px; height: 36px; background-color: #f1f5f9; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #64748b; font-weight: 600; font-size: 1.1rem;">
+                                            @item.UserName?.Substring(0, 1).ToUpper()
+                                        </div>
+                                        <span style="font-weight: 500; color: #0f172a;">@item.UserName</span>
+                                    </div>
+                                </td>
+                                <td>@item.Email</td>
+                                <td>
+                                    @{
+                                        string badgeClass = item.Role == "Yönetici" ? "adm-badge--danger" : 
+                                                            item.Role == "Hekim" ? "adm-badge--success" : 
+                                                            item.Role == "Sekreter" ? "adm-badge--warning" : "adm-badge--muted";
+                                    }
+                                    <span class="adm-badge @badgeClass">@item.Role</span>
+                                </td>
+                                <td class="adm-cell-center" data-label="İşlem" style="white-space: nowrap;">
+                                    <span class="adm-actions" style="justify-content: center;">
+                                        <a asp-action="Edit" asp-route-id="@item.Id" class="adm-btn adm-btn--warning">
+                                            <i class="bi bi-pencil" aria-hidden="true"></i> Düzenle
+                                        </a>
+                                        <form asp-action="Delete" asp-route-id="@item.Id" method="post" style="display:inline;" onsubmit="return confirm('Bu kullanıcıyı silmek istediğinize emin misiniz?');">
+                                            <button type="submit" class="adm-btn adm-btn--danger">
+                                                <i class="bi bi-trash" aria-hidden="true"></i> Sil
+                                            </button>
+                                        </form>
+                                    </span>
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="3" style="text-align: center; padding: 3rem 1rem; color: #64748b;">
+                                <i class="bi bi-people" style="font-size: 2rem; color: #cbd5e1; margin-bottom: 1rem; display: block;"></i>
+                                Sistemde henüz hiçbir kullanıcı bulunmuyor.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

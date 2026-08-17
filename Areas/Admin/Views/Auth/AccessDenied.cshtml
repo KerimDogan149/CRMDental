@@ -1,0 +1,54 @@
+@{
+    ViewData["Title"] = "Yetkisiz Erişim";
+}
+
+<div class="access-denied-container" style="display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 70vh; text-align: center;">
+    <div style="font-size: 6rem; color: #ef4444; margin-bottom: 1.5rem; animation: float 3s ease-in-out infinite;">
+        <i class="bi bi-shield-lock"></i>
+    </div>
+    <h1 style="font-size: 2.5rem; color: #0f172a; font-weight: 800; margin-bottom: 1rem; letter-spacing: -0.02em;">
+        Erişim Reddedildi
+    </h1>
+    <p style="font-size: 1.1rem; color: #64748b; max-width: 500px; line-height: 1.6; margin-bottom: 2.5rem;">
+        Bu sayfayı görüntülemek veya bu işlemi yapmak için gerekli yetkilere sahip değilsiniz. Lütfen sistem yöneticiniz ile iletişime geçin.
+    </p>
+    <a href="/Admin/Dashboard/Index" class="btn-return-home">
+        <i class="bi bi-arrow-left"></i>
+        Kontrol Paneline Dön
+    </a>
+</div>
+
+<style>
+    @@keyframes float {
+        0% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+        100% { transform: translateY(0px); }
+    }
+
+    .btn-return-home {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        background-color: #0ba2bc;
+        color: #ffffff;
+        padding: 0.8rem 1.8rem;
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 1.05rem;
+        transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        box-shadow: 0 4px 6px rgba(11, 162, 188, 0.2);
+    }
+
+    .btn-return-home:hover {
+        background-color: #088b9e;
+        color: #ffffff;
+        transform: translateY(-3px);
+        box-shadow: 0 8px 12px rgba(11, 162, 188, 0.3);
+    }
+
+    .btn-return-home:active {
+        transform: translateY(0);
+        box-shadow: 0 2px 4px rgba(11, 162, 188, 0.2);
+    }
+</style>

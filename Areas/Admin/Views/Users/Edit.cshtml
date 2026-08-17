@@ -1,0 +1,102 @@
+@model CRMDental.Web.ViewModels.UserEditViewModel
+@{
+    ViewData["Title"] = "Kullanıcı Düzenle";
+}
+
+<div class="adm-page-head">
+    <div>
+        <h1 class="adm-title">Kullanıcı Düzenle</h1>
+    </div>
+    <div class="adm-head-actions">
+        <a asp-action="Index" class="adm-btn adm-btn--outline">
+            <i class="bi bi-arrow-left" aria-hidden="true"></i> Listeye Dön
+        </a>
+    </div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 1.5rem;">
+    
+    <!-- GENEL BİLGİLER FORMU -->
+    <div class="adm-card adm-card-pad adm-form-card">
+        <h3 class="adm-title" style="margin-bottom: 1.5rem; font-size: 1.25rem;">
+            <i class="bi bi-person-gear" style="color: var(--clr-accent); margin-right: 0.5rem;"></i> Genel Bilgiler
+        </h3>
+        
+        <form asp-action="EditEmail" method="post">
+            <input type="hidden" asp-for="Id" />
+            <div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
+            
+            <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+                <div class="adm-field">
+                    <label asp-for="UserName" class="adm-label">
+                        Kullanıcı Adı <span class="adm-req" aria-hidden="true">*</span>
+                    </label>
+                    <input asp-for="UserName" class="adm-input" required />
+                    <span asp-validation-for="UserName"></span>
+                </div>
+
+                <div class="adm-field">
+                    <label asp-for="Email" class="adm-label">
+                        E-Posta <span class="adm-req" aria-hidden="true">*</span>
+                    </label>
+                    <input asp-for="Email" type="email" class="adm-input" required />
+                    <span asp-validation-for="Email"></span>
+                </div>
+
+                <div class="adm-field">
+                    <label asp-for="Role" class="adm-label">
+                        Kullanıcı Rolü <span class="adm-req" aria-hidden="true">*</span>
+                    </label>
+                    <select asp-for="Role" asp-items="ViewBag.Roles" class="adm-input" required>
+                        <option value="">-- Rol Seçin --</option>
+                    </select>
+                    <span asp-validation-for="Role"></span>
+                </div>
+            </div>
+
+            <div class="adm-form-actions" style="margin-top: 1.5rem;">
+                <button type="submit" class="adm-btn adm-btn--primary">
+                    <i class="bi bi-check-lg" aria-hidden="true"></i> Bilgileri Güncelle
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- ŞİFRE DEĞİŞTİRME FORMU -->
+    <div class="adm-card adm-card-pad adm-form-card">
+        <h3 class="adm-title" style="margin-bottom: 1.5rem; font-size: 1.25rem;">
+            <i class="bi bi-shield-lock" style="color: var(--clr-success); margin-right: 0.5rem;"></i> Şifre Değiştir
+        </h3>
+        
+        <form asp-action="ChangePassword" method="post">
+            <input type="hidden" name="Id" value="@Model.Id" />
+            <div asp-validation-summary="All" class="validation-summary-errors"></div>
+            
+            <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+                <div class="adm-field">
+                    <label for="NewPassword" class="adm-label">
+                        Yeni Şifre <span class="adm-req" aria-hidden="true">*</span>
+                    </label>
+                    <input type="password" id="NewPassword" name="NewPassword" class="adm-input" placeholder="En az 8 karakter" required minlength="8" />
+                </div>
+
+                <div class="adm-field">
+                    <label for="ConfirmPassword" class="adm-label">
+                        Yeni Şifre Tekrar <span class="adm-req" aria-hidden="true">*</span>
+                    </label>
+                    <input type="password" id="ConfirmPassword" name="ConfirmPassword" class="adm-input" placeholder="Şifreyi doğrulayın" required minlength="8" />
+                </div>
+            </div>
+
+            <div class="adm-form-actions" style="margin-top: 1.5rem;">
+                <button type="submit" class="adm-btn adm-btn--primary">
+                    <i class="bi bi-shield-check" aria-hidden="true"></i> Şifreyi Güncelle
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

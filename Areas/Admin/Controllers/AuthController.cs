@@ -39,20 +39,23 @@ public class AuthController : Controller
 
         if (ModelState.IsValid)
         {
-            var result = await _signInManager.PasswordSignInAsync(email, password, isPersistent: false, lockoutOnFailure: false);
-            if (result.Succeeded)
+            var user = await _userManager.FindByEmailAsync(email) ?? await _userManager.FindByNameAsync(email);
+            
+            if (user != null)
             {
-                if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
+                var result = await _signInManager.PasswordSignInAsync(user, password, isPersistent: false, lockoutOnFailure: false);
+                if (result.Succeeded)
                 {
-                    return Redirect(returnUrl);
+                    if (!string.IsNullOrEmpty(returnUrl) && Url.IsLocalUrl(returnUrl))
+                    {
+                        return Redirect(returnUrl);
+                    }
+                    return RedirectToAction("Index", "Dashboard", new { area = "Admin" });
                 }
-                return RedirectToAction("Index", "Dashboard", new { area = "Admin" });
             }
-            else
-            {
-                ModelState.AddModelError(string.Empty, "Geçersiz giriş denemesi.");
-                return View();
-            }
+
+            ModelState.AddModelError(string.Empty, "Geçersiz giriş denemesi.");
+            return View();
         }
 
         return View();

@@ -1,0 +1,73 @@
+@model CRMDental.Web.ViewModels.UserCreateViewModel
+@{
+    ViewData["Title"] = "Yeni Kullanıcı Oluştur";
+}
+
+<div style="max-width: 800px; margin: 0 auto;">
+    <div class="adm-page-head">
+        <div>
+            <h1 class="adm-title">Yeni Kullanıcı Oluştur</h1>
+        </div>
+    </div>
+
+    <div class="adm-card adm-card-pad adm-form-card">
+        <form asp-action="Create" method="post">
+            <div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
+            
+            <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+                <div class="adm-field">
+                    <label asp-for="UserName" class="adm-label">
+                        Kullanıcı Adı <span class="adm-req" aria-hidden="true">*</span>
+                    </label>
+                    <input asp-for="UserName" class="adm-input" placeholder="Örn: ahmet123" required />
+                    <span asp-validation-for="UserName"></span>
+                </div>
+
+                <div class="adm-field">
+                    <label asp-for="Email" class="adm-label">
+                        E-Posta <span class="adm-req" aria-hidden="true">*</span>
+                    </label>
+                    <input asp-for="Email" type="email" class="adm-input" placeholder="Örn: ahmet@ornek.com" required />
+                    <span asp-validation-for="Email"></span>
+                </div>
+
+                <div class="adm-field">
+                    <label asp-for="Role" class="adm-label">
+                        Kullanıcı Rolü <span class="adm-req" aria-hidden="true">*</span>
+                    </label>
+                    <select asp-for="Role" asp-items="ViewBag.Roles" class="adm-input" required>
+                        <option value="">-- Rol Seçin --</option>
+                    </select>
+                    <span asp-validation-for="Role"></span>
+                </div>
+
+                <div class="adm-field">
+                    <label asp-for="Password" class="adm-label">
+                        Şifre <span class="adm-req" aria-hidden="true">*</span>
+                    </label>
+                    <input asp-for="Password" type="password" class="adm-input" placeholder="En az 8 karakter" required />
+                    <span asp-validation-for="Password"></span>
+                </div>
+
+                <div class="adm-field">
+                    <label asp-for="ConfirmPassword" class="adm-label">
+                        Şifre Tekrar <span class="adm-req" aria-hidden="true">*</span>
+                    </label>
+                    <input asp-for="ConfirmPassword" type="password" class="adm-input" placeholder="Şifrenizi doğrulayın" required />
+                    <span asp-validation-for="ConfirmPassword"></span>
+                </div>
+            </div>
+
+            <div class="adm-form-actions">
+                <a asp-action="Index" class="adm-btn">Vazgeç</a>
+                <button type="submit" class="adm-btn adm-btn--primary">
+                    <i class="bi bi-person-plus" aria-hidden="true"></i> Oluştur
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
