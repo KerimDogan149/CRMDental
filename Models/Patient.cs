@@ -1,7 +1,11 @@
 using System.ComponentModel.DataAnnotations;
+using Microsoft.EntityFrameworkCore;
 
 namespace CRMDental.Web.Models;
 
+[Index(nameof(FirstName))]
+[Index(nameof(LastName))]
+[Index(nameof(Phone))]
 public class Patient
 {
     public int Id { get; set; }

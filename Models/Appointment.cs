@@ -1,8 +1,11 @@
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using Microsoft.EntityFrameworkCore;
 
 namespace CRMDental.Web.Models;
 
+[Index(nameof(AppointmentDate))]
+[Index(nameof(Status))]
 public class Appointment
 {
     [Key]

@@ -22,19 +22,22 @@ public class DashboardController : Controller
         var today = DateTime.Today;
 
         var pendingRequests = await _context.AppointmentRequests
+            .AsNoTracking()
             .Where(r => r.IsRead == false)
             .CountAsync();
 
         var tomorrow = today.AddDays(1);
         var todaysAppointments = await _context.Appointments
+            .AsNoTracking()
             .Where(a => a.AppointmentDate >= today && a.AppointmentDate < tomorrow)
             .CountAsync();
 
-        var totalPatients = await _context.Patients.CountAsync();
+        var totalPatients = await _context.Patients.AsNoTracking().CountAsync();
         
-        var activeDoctors = await _context.Doctors.CountAsync();
+        var activeDoctors = await _context.Doctors.AsNoTracking().CountAsync();
 
         var upcomingAppointments = await _context.Appointments
+            .AsNoTracking()
             .Include(a => a.Patient)
             .Include(a => a.Doctor)
             .Include(a => a.PatientProcedure)

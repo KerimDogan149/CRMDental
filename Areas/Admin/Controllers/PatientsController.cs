@@ -42,14 +42,15 @@ public class PatientsController : Controller
 
         ViewBag.TotalCount = allStats?.Total ?? 0;
 
-        var query = _repository.Query();
+        var query = _repository.Query().AsNoTracking();
 
         if (!string.IsNullOrWhiteSpace(searchName))
         {
-            var lowerSearch = searchName.ToLower();
-            query = query.Where(p => (p.FirstName + " " + p.LastName).ToLower().Contains(lowerSearch) || 
-                                     p.FirstName.ToLower().Contains(lowerSearch) || 
-                                     p.LastName.ToLower().Contains(lowerSearch));
+            var searchTerms = searchName.Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries);
+            foreach (var term in searchTerms)
+            {
+                query = query.Where(p => p.FirstName.Contains(term) || p.LastName.Contains(term));
+            }
         }
 
         if (!string.IsNullOrWhiteSpace(searchPhone))
@@ -63,7 +64,16 @@ public class PatientsController : Controller
         var totalPages = (int)Math.Ceiling(totalRecords / (double)pageSize);
         page = Math.Max(1, Math.Min(page, Math.Max(1, totalPages)));
 
-        var items = await query.Skip((page - 1) * pageSize).Take(pageSize).ToListAsync();
+        var items = await query.Skip((page - 1) * pageSize).Take(pageSize).Select(p => new CRMDental.Web.ViewModels.PatientListDto {
+            Id = p.Id,
+            FirstName = p.FirstName,
+            LastName = p.LastName,
+            Phone = p.Phone,
+            Gender = p.Gender,
+            DateOfBirth = p.DateOfBirth,
+            IdentityNumber = p.IdentityNumber,
+            CreatedAt = p.CreatedAt
+        }).ToListAsync();
 
         ViewBag.CurrentPage = page;
         ViewBag.TotalPages = totalPages;

@@ -1,4 +1,4 @@
-@model IEnumerable<CRMDental.Web.Models.Appointment>
+@model IEnumerable<CRMDental.Web.ViewModels.AppointmentListDto>
 @{
     ViewData["Title"] = "Randevu Listesi";
 }
@@ -155,15 +155,15 @@
                                style="background-color: #e0f2fe; color: #0369a1; padding: 0.35rem 0.75rem; border-radius: 9999px; font-weight: 500; font-size: 0.85rem; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; transition: background-color 0.2s ease; border: 1px solid #bae6fd; min-width: 140px;"
                                onmouseover="this.style.backgroundColor='#bae6fd'" 
                                onmouseout="this.style.backgroundColor='#e0f2fe'">
-                                <i class="bi bi-person-hearts"></i> @(item.Patient?.FullName ?? "Bilinmiyor")
+                                <i class="bi bi-person-hearts"></i> @(!string.IsNullOrEmpty(item.PatientName) ? item.PatientName : "Bilinmiyor")
                                 <i class="bi bi-box-arrow-up-right" style="font-size: 0.7rem; margin-left: 2px;"></i>
                             </a>
                         </td>
                         <td style="text-align: center; vertical-align: middle;">
-                            @if (item.PatientProcedure != null)
+                            @if (item.PatientProcedureId != null)
                             {
                                 <span style="background-color: #f3e8ff; color: #7e22ce; padding: 0.35rem 0.75rem; border-radius: 9999px; font-weight: 500; font-size: 0.85rem; border: 1px solid #e9d5ff; display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; min-width: 140px;">
-                                    <i class="bi bi-bandaid"></i> @item.PatientProcedure.ProcedureName
+                                    <i class="bi bi-bandaid"></i> @item.ProcedureName
                                 </span>
                             }
                             else
@@ -175,7 +175,7 @@
                         </td>
                         <td style="text-align: center; vertical-align: middle;">
                             <span style="background-color: #e0e7ff; color: #4338ca; padding: 0.35rem 0.75rem; border-radius: 9999px; font-weight: 500; font-size: 0.85rem; border: 1px solid #c7d2fe; display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; min-width: 120px;">
-                                <i class="bi bi-person-badge"></i> @(item.Doctor?.FullName ?? "Bilinmiyor")
+                                <i class="bi bi-person-badge"></i> @(!string.IsNullOrEmpty(item.DoctorName) ? item.DoctorName : "Bilinmiyor")
                             </span>
                         </td>
                         <td style="text-align: center; vertical-align: middle;">

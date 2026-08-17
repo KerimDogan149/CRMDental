@@ -62,11 +62,15 @@ namespace CRMDental.Migrations
 
                     b.HasKey("Id");
 
+                    b.HasIndex("AppointmentDate");
+
                     b.HasIndex("DoctorId");
 
                     b.HasIndex("PatientId");
 
                     b.HasIndex("PatientProcedureId");
+
+                    b.HasIndex("Status");
 
                     b.ToTable("Appointments");
                 });
@@ -107,6 +111,12 @@ namespace CRMDental.Migrations
                         .HasColumnType("varchar(60)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("IsCalled");
+
+                    b.HasIndex("IsRead");
+
+                    b.HasIndex("Phone");
 
                     b.ToTable("AppointmentRequests");
                 });
@@ -189,6 +199,12 @@ namespace CRMDental.Migrations
                         .HasColumnType("datetime(6)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("FirstName");
+
+                    b.HasIndex("LastName");
+
+                    b.HasIndex("Phone");
 
                     b.ToTable("Patients");
                 });

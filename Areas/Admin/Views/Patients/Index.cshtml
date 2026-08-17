@@ -1,4 +1,4 @@
-@model IEnumerable<CRMDental.Web.Models.Patient>
+@model IEnumerable<CRMDental.Web.ViewModels.PatientListDto>
 @using System.Globalization
 @{
     ViewData["Title"] = "Hastalar";
@@ -10,7 +10,7 @@
 
     var tr = new CultureInfo("tr-TR");
 
-    static string Initials(CRMDental.Web.Models.Patient p)
+    static string Initials(CRMDental.Web.ViewModels.PatientListDto p)
     {
         var a = string.IsNullOrWhiteSpace(p.FirstName) ? "" : p.FirstName.Trim()[..1];
         var b = string.IsNullOrWhiteSpace(p.LastName) ? "" : p.LastName.Trim()[..1];

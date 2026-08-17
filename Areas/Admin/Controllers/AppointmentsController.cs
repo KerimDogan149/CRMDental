@@ -29,30 +29,20 @@ public class AppointmentsController : Controller
 
     public async Task<IActionResult> Index(string? searchPatient = null, List<int>? searchDoctorIds = null, string filterStatus = "all", DateTime? filterDate = null, int page = 1)
     {
-        var appointments = await _appointmentRepository.GetAllAsync();
+        ViewBag.Doctors = await _doctorRepository.Query().AsNoTracking().ToListAsync(); // Dropdown için hekim listesi
         
-        var patients = await _patientRepository.GetAllAsync();
-        var doctors = await _doctorRepository.GetAllAsync();
-        var procedures = await _procedureRepository.GetAllAsync();
-
-        ViewBag.Doctors = doctors; // Dropdown için hekim listesi
-
-        foreach (var app in appointments)
-        {
-            app.Patient = patients.FirstOrDefault(p => p.Id == app.PatientId);
-            app.Doctor = doctors.FirstOrDefault(d => d.Id == app.DoctorId);
-            if (app.PatientProcedureId.HasValue)
-            {
-                app.PatientProcedure = procedures.FirstOrDefault(p => p.Id == app.PatientProcedureId.Value);
-            }
-        }
+        var query = _appointmentRepository.Query()
+            .AsNoTracking()
+            .Include(a => a.Patient)
+            .Include(a => a.Doctor)
+            .Include(a => a.PatientProcedure)
+            .AsQueryable();
 
         // Apply filters
-        var query = appointments.AsQueryable();
-
         if (!string.IsNullOrWhiteSpace(searchPatient))
         {
-            query = query.Where(a => a.Patient != null && a.Patient.FullName.Contains(searchPatient, StringComparison.OrdinalIgnoreCase));
+            var lowerSearch = searchPatient.ToLower();
+            query = query.Where(a => a.Patient != null && (a.Patient.FirstName.Contains(lowerSearch) || a.Patient.LastName.Contains(lowerSearch)));
         }
         
         if (searchDoctorIds != null && searchDoctorIds.Any())
@@ -64,11 +54,11 @@ public class AppointmentsController : Controller
         {
             if (filterStatus == "Cancelled")
             {
-                query = query.Where(a => a.Status.Equals("Cancelled", StringComparison.OrdinalIgnoreCase) || a.Status.Equals("No-Show", StringComparison.OrdinalIgnoreCase));
+                query = query.Where(a => a.Status == "Cancelled" || a.Status == "No-Show");
             }
             else
             {
-                query = query.Where(a => a.Status.Equals(filterStatus, StringComparison.OrdinalIgnoreCase));
+                query = query.Where(a => a.Status == filterStatus);
             }
         }
 
@@ -78,34 +68,48 @@ public class AppointmentsController : Controller
         }
 
         // Stats after filtering
-        var filteredList = query.ToList();
-        ViewBag.TotalCount = filteredList.Count;
-        ViewBag.ScheduledCount = filteredList.Count(a => a.Status == "Scheduled");
-        ViewBag.CompletedCount = filteredList.Count(a => a.Status == "Completed");
-        ViewBag.CancelledCount = filteredList.Count(a => a.Status == "Cancelled" || a.Status == "No-Show");
+        var stats = await query.GroupBy(x => 1).Select(g => new {
+            Total = g.Count(),
+            ScheduledCount = g.Count(a => a.Status == "Scheduled"),
+            CompletedCount = g.Count(a => a.Status == "Completed"),
+            CancelledCount = g.Count(a => a.Status == "Cancelled" || a.Status == "No-Show")
+        }).FirstOrDefaultAsync();
+
+        ViewBag.TotalCount = stats?.Total ?? 0;
+        ViewBag.ScheduledCount = stats?.ScheduledCount ?? 0;
+        ViewBag.CompletedCount = stats?.CompletedCount ?? 0;
+        ViewBag.CancelledCount = stats?.CancelledCount ?? 0;
 
         // Mantıksal Sıralama (Clinic Logical Sorting):
         // 1. Önce "Planlandı" (Scheduled) olan aktif randevular gelsin. (Grup 0)
         // 2. Sonra "Tamamlandı", "İptal Edildi", "Gelmedi" gibi bitmiş/kapanmış randevular gelsin. (Grup 1)
         // 3. Kendi içlerinde ise tarihe göre eskiden yeniye (yaklaşanlar en üstte) sıralansın.
-        var sortedAppointments = filteredList
-            .OrderBy(a => (a.Status == "Scheduled") ? 0 : 1)
-            .ThenByDescending(a => a.AppointmentDate)
-            .ToList();
+        query = query.OrderBy(a => (a.Status == "Scheduled") ? 0 : 1)
+                     .ThenByDescending(a => a.AppointmentDate);
 
         int pageSize = 20;
-        int totalItems = sortedAppointments.Count;
+        int totalItems = ViewBag.TotalCount;
         int totalPages = (int)Math.Ceiling(totalItems / (double)pageSize);
         int pageNumber = page < 1 ? 1 : page;
 
-        var pagedAppointments = sortedAppointments
-            .Skip((pageNumber - 1) * pageSize)
-            .Take(pageSize)
-            .ToList();
+        var pagedAppointments = await query.Skip((pageNumber - 1) * pageSize).Take(pageSize).Select(a => new CRMDental.Web.ViewModels.AppointmentListDto {
+            Id = a.Id,
+            PatientId = a.PatientId,
+            PatientName = a.Patient != null ? a.Patient.FirstName + " " + a.Patient.LastName : "",
+            PatientPhone = a.Patient != null ? a.Patient.Phone : "",
+            DoctorId = a.DoctorId,
+            DoctorName = a.Doctor != null ? a.Doctor.FirstName + " " + a.Doctor.LastName : "",
+            PatientProcedureId = a.PatientProcedureId,
+            ProcedureName = a.PatientProcedure != null ? a.PatientProcedure.ProcedureName : "",
+            AppointmentDate = a.AppointmentDate,
+            DurationMinutes = a.DurationMinutes,
+            Status = a.Status
+        }).ToListAsync();
 
-        ViewBag.Doctors = doctors.OrderBy(d => d.FirstName).ToList();
+        ViewBag.CurrentPage = pageNumber;
+        ViewBag.TotalPages = totalPages;
         ViewBag.SearchPatient = searchPatient;
-        ViewBag.SearchDoctorIds = searchDoctorIds;
+        ViewBag.SearchDoctorIds = searchDoctorIds ?? new List<int>();
         ViewBag.FilterStatus = filterStatus;
         ViewBag.FilterDate = filterDate?.ToString("yyyy-MM-dd");
         ViewBag.CurrentPage = pageNumber;

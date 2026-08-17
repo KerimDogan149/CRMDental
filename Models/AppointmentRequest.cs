@@ -1,7 +1,11 @@
 using System.ComponentModel.DataAnnotations;
+using Microsoft.EntityFrameworkCore;
 
 namespace CRMDental.Web.Models;
 
+[Index(nameof(Phone))]
+[Index(nameof(IsRead))]
+[Index(nameof(IsCalled))]
 public class AppointmentRequest
 {
     public int Id { get; set; }

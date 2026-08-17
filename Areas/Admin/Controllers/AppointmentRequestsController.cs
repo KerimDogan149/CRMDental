@@ -23,6 +23,7 @@ public class AppointmentRequestsController : Controller
         int pageSize = 20;
 
         var stats = await _repository.Query()
+            .AsNoTracking()
             .GroupBy(x => 1)
             .Select(g => new {
                 TotalCount = g.Count(),
@@ -42,6 +43,8 @@ public class AppointmentRequestsController : Controller
 
         Func<IQueryable<AppointmentRequest>, IQueryable<AppointmentRequest>> queryBuilder = q => 
         {
+            q = q.AsNoTracking();
+
             if (filterRead == "unread") q = q.Where(r => !r.IsRead);
             else if (filterRead == "read") q = q.Where(r => r.IsRead);
 
