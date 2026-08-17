@@ -299,6 +299,22 @@
     @Html.AntiForgeryToken()
 </form>
 
+<style>
+    /* TomSelect Gün seçimi badge'lerini tablodaki .adm-chip rozetleriyle eşleştir */
+    #searchDays + .ts-wrapper.multi .ts-control > div.item {
+        background-color: var(--clr-secondary) !important;
+        color: var(--clr-accent-text) !important;
+        border: none !important;
+        border-radius: var(--radius-full) !important;
+        font-weight: 500 !important;
+    }
+    
+    /* Çarpı ikonunun ayarları */
+    #searchDays + .ts-wrapper.multi .ts-control > div.item .remove {
+        border-left-color: rgba(13, 148, 136, 0.2) !important; /* accent rengin açığı */
+    }
+</style>
+
 @section Scripts {
     <script src="~/js/admin-doctors.js" asp-append-version="true"></script>
     <script src="~/lib/tom-select/tom-select.complete.min.js"></script>
@@ -309,7 +325,13 @@
             plugins: ['remove_button'],
             create: false,
             placeholder: "Gün seçin...",
-            maxOptions: null
+            hidePlaceholder: true,
+            closeAfterSelect: true,
+            maxOptions: null,
+            onItemAdd: function() {
+                this.setTextboxValue(''); // Arama kutusundaki yazıyı temizler
+                this.refreshOptions(false); // Listeyi orijinal haline döndürür
+            }
         });
     </script>
 }

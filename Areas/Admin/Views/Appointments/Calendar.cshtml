@@ -1,0 +1,83 @@
+@{
+    ViewData["Title"] = "Randevu Takvimi";
+}
+
+<div class="adm-page-header">
+    <div>
+        <h1 class="adm-page-title">
+            <i class="bi bi-calendar-range"></i> Randevu Takvimi
+        </h1>
+        <p class="adm-page-desc">Randevularınızı haftalık ve aylık görünümde yönetin.</p>
+    </div>
+    <div style="display: flex; gap: 10px;">
+        <a asp-action="Index" class="adm-btn adm-btn--secondary">
+            <i class="bi bi-list-task"></i> Liste Görünümü
+        </a>
+        <a asp-action="Create" class="adm-btn adm-btn--primary">
+            <i class="bi bi-plus-lg"></i> Yeni Randevu
+        </a>
+    </div>
+</div>
+
+<div class="adm-card" style="padding: 1.5rem;">
+    <div id="calendar"></div>
+</div>
+
+@section Scripts {
+    <!-- FullCalendar CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.css" rel="stylesheet" />
+    
+    <!-- FullCalendar JS -->
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@@fullcalendar/core@6.1.10/locales/tr.global.min.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var calendarEl = document.getElementById('calendar');
+            
+            var calendar = new FullCalendar.Calendar(calendarEl, {
+                locale: 'tr',
+                initialView: 'timeGridWeek', // Varsayılan görünüm Haftalık
+                headerToolbar: {
+                    left: 'prev,next today',
+                    center: 'title',
+                    right: 'dayGridMonth,timeGridWeek,timeGridDay'
+                },
+                slotMinTime: '08:00:00', // Doktorların muhtemel başlama saati
+                slotMaxTime: '20:00:00', // Doktorların muhtemel bitiş saati
+                allDaySlot: false,
+                height: 800,
+                events: '/Admin/Appointments/GetAppointments', // JSON veri kaynağı
+                eventClick: function(info) {
+                    info.jsEvent.preventDefault(); // Don't navigate immediately
+                    if (info.event.url) {
+                        window.location.href = info.event.url;
+                    }
+                }
+            });
+            
+            calendar.render();
+        });
+    </script>
+    
+    <style>
+        .fc-event {
+            cursor: pointer;
+            border: none;
+            padding: 2px 4px;
+            border-radius: 4px;
+        }
+        .fc-toolbar-title {
+            font-size: 1.25rem !important;
+            font-weight: 600;
+        }
+        .fc .fc-button-primary {
+            background-color: var(--adm-primary);
+            border-color: var(--adm-primary);
+        }
+        .fc .fc-button-primary:not(:disabled):active, .fc .fc-button-primary:not(:disabled).fc-button-active {
+            background-color: #2563eb;
+            border-color: #2563eb;
+        }
+    </style>
+}

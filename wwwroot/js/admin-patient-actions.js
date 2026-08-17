@@ -46,6 +46,24 @@ const AdminPatientActions = (function () {
         dialog.showModal();
 
         newBtn.addEventListener('click', function () {
+            if (type === 'Appointment') {
+                // Dynamically create a form and submit it to the delete action
+                const form = document.createElement('form');
+                form.method = 'POST';
+                form.action = `/Admin/Appointments/Delete/${id}?fromDetails=true`;
+                
+                // Try to get CSRF token from page
+                const tokenInput = document.querySelector('input[name="__RequestVerificationToken"]');
+                if (tokenInput) {
+                    const tokenClone = tokenInput.cloneNode();
+                    form.appendChild(tokenClone);
+                }
+                
+                document.body.appendChild(form);
+                form.submit();
+                return;
+            }
+
             const formId = type === 'Procedure' ? 'formDeleteProcedure' : 'formDeleteNote';
             const form = document.getElementById(formId);
             const input = form.querySelector('input[name="procedureId"]') || form.querySelector('input[name="noteId"]');
@@ -103,8 +121,14 @@ const AdminPatientActions = (function () {
         currentEditId = id;
         currentEditType = type;
 
-        const noteText = currentEditCard.querySelector('.adm-timeline-desc') || currentEditCard.querySelector('[style*="border-left"]');
-        const textValue = noteText ? noteText.innerText : '';
+        let textValue = '';
+        const preWrapNode = currentEditCard.querySelector('[style*="white-space: pre-wrap"]');
+        if (preWrapNode) {
+            textValue = preWrapNode.innerText;
+        } else {
+            const legacyNode = currentEditCard.querySelector('.adm-timeline-desc') || currentEditCard.querySelector('[style*="border-left"]');
+            textValue = legacyNode ? legacyNode.innerText : '';
+        }
 
         if (type === 'Procedure') {
             document.getElementById('editProcedureId').value = id;
@@ -119,6 +143,8 @@ const AdminPatientActions = (function () {
             document.getElementById('editProcedureStatus').value = statusVal;
 
             document.getElementById('editProcedureDialog').showModal();
+        } else if (type === 'Appointment') {
+            window.location.href = `/Admin/Appointments/Edit/${id}?fromDetails=true`;
         } else {
             document.getElementById('editNoteId').value = id;
             document.getElementById('editNoteText').value = textValue;
@@ -148,14 +174,28 @@ const AdminPatientActions = (function () {
                         if (!contentCard) return;
 
                         // Update text
-                        let noteContainer = contentCard.querySelector('[style*="border-left"]');
+                        let preWrapNode = contentCard.querySelector('[style*="white-space: pre-wrap"]');
+                        let legacyNoteContainer = contentCard.querySelector('[style*="border-left"]');
+                        
                         if (data.updatedText) {
-                            if (noteContainer) noteContainer.innerText = data.updatedText;
-                            else {
-                                contentCard.insertAdjacentHTML('beforeend', `<div style="margin-top: 1rem; padding: 0.75rem 1rem; background: #f8fafc; border-radius: 6px; font-size: 0.9rem; color: #475569; border-left: 3px solid #3b82f6;">${data.updatedText}</div>`);
+                            if (preWrapNode) {
+                                preWrapNode.innerText = data.updatedText;
+                            } else if (legacyNoteContainer) {
+                                legacyNoteContainer.innerText = data.updatedText;
+                            } else {
+                                let titleStr = (currentEditType === "Procedure" ? "İşlem Notu" : "Not");
+                                contentCard.insertAdjacentHTML('beforeend', `
+                                    <div style="margin-top: 1rem; padding: 0.75rem 1rem; background: #f8fafc; border-radius: 6px; border-left: 3px solid #3b82f6;">
+                                        <div style="font-size: 0.75rem; color: #3b82f6; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.25rem;">${titleStr}</div>
+                                        <div style="display: flex; align-items: flex-start; gap: 0.5rem; color: #475569; font-size: 0.95rem;">
+                                            <i class="bi bi-chat-left-text" style="color: #3b82f6; margin-top: 0.1rem;"></i>
+                                            <div style="white-space: pre-wrap; word-break: break-word; line-height: 1.6;">${data.updatedText}</div>
+                                        </div>
+                                    </div>
+                                `);
                             }
-                        } else if (noteContainer) {
-                            noteContainer.remove();
+                        } else if (legacyNoteContainer) {
+                            legacyNoteContainer.remove();
                         }
 
                         // Update badge
@@ -247,14 +287,28 @@ const AdminPatientActions = (function () {
                         if (!contentCard) return;
 
                         // Update text
-                        let noteContainer = contentCard.querySelector('[style*="border-left"]');
+                        let preWrapNode = contentCard.querySelector('[style*="white-space: pre-wrap"]');
+                        let legacyNoteContainer = contentCard.querySelector('[style*="border-left"]');
+                        
                         if (data.updatedText) {
-                            if (noteContainer) noteContainer.innerText = data.updatedText;
-                            else {
-                                contentCard.insertAdjacentHTML('beforeend', `<div style="margin-top: 1rem; padding: 0.75rem 1rem; background: #f8fafc; border-radius: 6px; font-size: 0.9rem; color: #475569; border-left: 3px solid #3b82f6;">${data.updatedText}</div>`);
+                            if (preWrapNode) {
+                                preWrapNode.innerText = data.updatedText;
+                            } else if (legacyNoteContainer) {
+                                legacyNoteContainer.innerText = data.updatedText;
+                            } else {
+                                let titleStr = (currentEditType === "Procedure" ? "İşlem Notu" : "Not");
+                                contentCard.insertAdjacentHTML('beforeend', `
+                                    <div style="margin-top: 1rem; padding: 0.75rem 1rem; background: #f8fafc; border-radius: 6px; border-left: 3px solid #3b82f6;">
+                                        <div style="font-size: 0.75rem; color: #3b82f6; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.25rem;">${titleStr}</div>
+                                        <div style="display: flex; align-items: flex-start; gap: 0.5rem; color: #475569; font-size: 0.95rem;">
+                                            <i class="bi bi-chat-left-text" style="color: #3b82f6; margin-top: 0.1rem;"></i>
+                                            <div style="white-space: pre-wrap; word-break: break-word; line-height: 1.6;">${data.updatedText}</div>
+                                        </div>
+                                    </div>
+                                `);
                             }
-                        } else if (noteContainer) {
-                            noteContainer.remove();
+                        } else if (legacyNoteContainer) {
+                            legacyNoteContainer.remove();
                         }
 
                         // Update date

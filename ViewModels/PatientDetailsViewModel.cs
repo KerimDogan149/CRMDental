@@ -20,4 +20,11 @@ public class ActivityDto
     public string? Text { get; set; }
     public DateTime CreatedAt { get; set; }
     public DateTime? UpdatedAt { get; set; }
+    
+    // Properties for custom Appointment UI
+    public DateTime? AppointmentDate { get; set; }
+    public string? DoctorName { get; set; }
+    public string? AppointmentNotes { get; set; }
+    public int? DurationMinutes { get; set; }
+    public string? RelatedProcedureName { get; set; }
 }

@@ -1,0 +1,14 @@
+{
+  "version": "3.0",
+  "defaultProvider": "unpkg",
+  "libraries": [
+    {
+      "library": "tom-select@latest",
+      "destination": "wwwroot/lib/tom-select"
+    },
+    {
+      "library": "sweetalert2@11.26.25",
+      "destination": "wwwroot/lib/sweetalert2"
+    }
+  ]
+}

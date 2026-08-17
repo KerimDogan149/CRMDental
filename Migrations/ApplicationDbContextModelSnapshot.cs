@@ -22,6 +22,55 @@ namespace CRMDental.Migrations
 
             MySqlModelBuilderExtensions.AutoIncrementColumns(modelBuilder);
 
+            modelBuilder.Entity("CRMDental.Web.Models.Appointment", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    MySqlPropertyBuilderExtensions.UseMySqlIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("AppointmentDate")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.Property<int>("DoctorId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("DurationMinutes")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Notes")
+                        .HasMaxLength(1000)
+                        .HasColumnType("varchar(1000)");
+
+                    b.Property<int>("PatientId")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("PatientProcedureId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("varchar(50)");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime(6)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("DoctorId");
+
+                    b.HasIndex("PatientId");
+
+                    b.HasIndex("PatientProcedureId");
+
+                    b.ToTable("Appointments");
+                });
+
             modelBuilder.Entity("CRMDental.Web.Models.AppointmentRequest", b =>
                 {
                     b.Property<int>("Id")
@@ -424,6 +473,31 @@ namespace CRMDental.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("CRMDental.Web.Models.Appointment", b =>
+                {
+                    b.HasOne("CRMDental.Web.Models.Doctor", "Doctor")
+                        .WithMany("Appointments")
+                        .HasForeignKey("DoctorId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("CRMDental.Web.Models.Patient", "Patient")
+                        .WithMany("Appointments")
+                        .HasForeignKey("PatientId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("CRMDental.Web.Models.PatientProcedure", "PatientProcedure")
+                        .WithMany("Appointments")
+                        .HasForeignKey("PatientProcedureId");
+
+                    b.Navigation("Doctor");
+
+                    b.Navigation("Patient");
+
+                    b.Navigation("PatientProcedure");
+                });
+
             modelBuilder.Entity("CRMDental.Web.Models.PatientNote", b =>
                 {
                     b.HasOne("CRMDental.Web.Models.Patient", "Patient")
@@ -497,11 +571,23 @@ namespace CRMDental.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("CRMDental.Web.Models.Doctor", b =>
+                {
+                    b.Navigation("Appointments");
+                });
+
             modelBuilder.Entity("CRMDental.Web.Models.Patient", b =>
                 {
+                    b.Navigation("Appointments");
+
                     b.Navigation("Notes");
 
                     b.Navigation("Procedures");
+                });
+
+            modelBuilder.Entity("CRMDental.Web.Models.PatientProcedure", b =>
+                {
+                    b.Navigation("Appointments");
                 });
 #pragma warning restore 612, 618
         }

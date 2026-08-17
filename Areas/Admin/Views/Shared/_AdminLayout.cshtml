@@ -239,6 +239,7 @@
                 var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
                 var isDashboard = string.Equals(currentController, "Dashboard", StringComparison.OrdinalIgnoreCase);
                 var isRequests = string.Equals(currentController, "AppointmentRequests", StringComparison.OrdinalIgnoreCase);
+                var isAppointments = string.Equals(currentController, "Appointments", StringComparison.OrdinalIgnoreCase);
                 var isDoctors = string.Equals(currentController, "Doctors", StringComparison.OrdinalIgnoreCase);
                 var isPatients = string.Equals(currentController, "Patients", StringComparison.OrdinalIgnoreCase);
                 var isProcedureTypes = string.Equals(currentController, "ProcedureTypes", StringComparison.OrdinalIgnoreCase);
@@ -251,6 +252,14 @@
                 <a href="/Admin/AppointmentRequests" class="admin-nav-link @(isRequests ? "active" : "")" aria-current="@(isRequests ? "page" : null)">
                     <i class="bi bi-envelope-paper"></i>
                     Randevu Talepleri
+                </a>
+                <a href="/Admin/Appointments" class="admin-nav-link @(isAppointments && ViewContext.RouteData.Values["action"]?.ToString() != "Calendar" ? "active" : "")">
+                    <i class="bi bi-calendar-check"></i>
+                    Randevular
+                </a>
+                <a href="/Admin/Appointments/Calendar" class="admin-nav-link @(isAppointments && ViewContext.RouteData.Values["action"]?.ToString() == "Calendar" ? "active" : "")">
+                    <i class="bi bi-calendar-range"></i>
+                    Takvim
                 </a>
                 <a href="/Admin/Doctors" class="admin-nav-link @(isDoctors ? "active" : "")" aria-current="@(isDoctors ? "page" : null)">
                     <i class="bi bi-people-fill"></i>

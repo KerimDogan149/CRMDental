@@ -79,9 +79,9 @@
             <div class="adm-timeline-header">
                 <h3><i class="bi bi-clock-history" aria-hidden="true"></i> Geçmiş ve İşlemler</h3>
                 <div class="adm-timeline-actions">
-                    <button type="button" class="adm-btn adm-btn--outline" onclick="alert('Randevu modülü yakında aktif olacak!')">
+                    <a asp-action="Create" asp-controller="Appointments" asp-area="Admin" asp-route-patientId="@Model.Patient.Id" class="adm-btn adm-btn--outline">
                         <i class="bi bi-calendar-plus" aria-hidden="true"></i> Randevu Oluştur
-                    </button>
+                    </a>
                     <button type="button" class="adm-btn adm-btn--primary" id="btnOpenProcedureModal">
                         <i class="bi bi-plus-circle" aria-hidden="true"></i> İşlem Ekle
                     </button>
@@ -92,65 +92,148 @@
                 @foreach(var activity in Model.Activities)
                 {
                     <div class="adm-timeline-item" data-activity-id="@activity.Id" data-type="@activity.ActivityType" data-tooth="@activity.ToothNumber" style="padding-bottom: 1.5rem;">
-                        <div class="adm-timeline-marker @(activity.ActivityType == "Procedure" ? "adm-timeline-marker--procedure" : "")">
+                        <div class="adm-timeline-marker @(activity.ActivityType == "Procedure" ? "adm-timeline-marker--procedure" : activity.ActivityType == "Appointment" ? "adm-timeline-marker--appointment" : "")">
                             @if(activity.ActivityType == "Procedure") { <i class="bi bi-bandaid"></i> }
+                            else if(activity.ActivityType == "Appointment") { <i class="bi bi-calendar-event"></i> }
                             else { <i class="bi bi-chat-left-text"></i> }
                         </div>
-                        <div class="adm-timeline-content adm-card" style="padding: 1.25rem; box-shadow: 0 4px 12px rgba(0,0,0,0.03); border: 1px solid #e2e8f0;">
-                            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;">
-                                <div>
-                                    <h4 style="margin: 0 0 0.25rem 0; font-size: 1.1rem; color: #0f172a; font-weight: 600;">
-                                        @if(activity.ActivityType == "Procedure")
-                                        {
-                                            @if(!string.IsNullOrEmpty(activity.ToothNumber)) {
-                                                <span style="color: #3b82f6;">(Diş @activity.ToothNumber)</span> 
-                                            } else {
-                                                <span style="color: #10b981;">(Tüm Ağız)</span> 
+                        @if (activity.ActivityType == "Appointment")
+                        {
+                            <div class="adm-timeline-content adm-card" style="padding: 1.25rem; box-shadow: 0 4px 12px rgba(0,0,0,0.03); border: 1px solid #e2e8f0; border-left: 4px solid #8b5cf6;">
+                                <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 1.25rem;">
+                                    <div>
+                                        <h4 style="margin: 0 0 0.25rem 0; font-size: 1.1rem; color: #0f172a; font-weight: 600;">
+                                            <span style="color: #8b5cf6;">Randevu</span>
+                                        </h4>
+                                        <span style="font-size: 0.85rem; color: #64748b;">
+                                            <i class="bi bi-calendar3" style="margin-right: 0.25rem;"></i>@activity.CreatedAt.ToString("dd MMM yyyy HH:mm", tr) tarihinde oluşturuldu
+                                            @if(activity.UpdatedAt.HasValue)
+                                            {
+                                                <span class="adm-updated-date" style="font-style: italic; opacity: 0.8; margin-left: 0.5rem;">(Düzenlendi: @activity.UpdatedAt.Value.ToString("dd MMM yyyy HH:mm", tr))</span>
                                             }
-                                            @activity.ProcedureName
-                                        }
-                                        else
-                                        {
-                                            @("Not")
-                                        }
-                                    </h4>
-                                    <span style="font-size: 0.85rem; color: #64748b;">
-                                        <i class="bi bi-calendar3" style="margin-right: 0.25rem;"></i>@activity.CreatedAt.ToString("dd MMM yyyy HH:mm", tr)
-                                        @if(activity.UpdatedAt.HasValue)
-                                        {
-                                            <span class="adm-updated-date" style="font-style: italic; opacity: 0.8; margin-left: 0.5rem;">(Düzenlendi: @activity.UpdatedAt.Value.ToLocalTime().ToString("dd MMM yyyy HH:mm", tr))</span>
-                                        }
-                                    </span>
-                                </div>
-                                <div style="display: flex; align-items: center; gap: 0.5rem;">
-                                    @if(activity.ActivityType == "Procedure")
-                                    {
-                                        <span class="adm-badge adm-badge--@(activity.ProcedureStatus == "Completed" ? "ok" : activity.ProcedureStatus == "InProgress" ? "wait" : "new")" style="white-space: nowrap;">
-                                            @(activity.ProcedureStatus == "Completed" ? "Tamamlandı" : activity.ProcedureStatus == "InProgress" ? "Devam Ediyor" : "Planlandı")
                                         </span>
-                                    }
-                                    <div class="adm-kebab-menu" onclick="event.stopPropagation();">
-                                        <button type="button" class="adm-kebab-btn" onclick="toggleKebab(this)">
-                                            <i class="bi bi-three-dots-vertical"></i>
-                                        </button>
-                                        <div class="adm-kebab-dropdown">
-                                            <a class="adm-kebab-item" onclick="openEditActivity('@activity.Id', '@activity.ActivityType', this)">
-                                                <i class="bi bi-pencil" style="font-size: 1rem;"></i> Düzenle
-                                            </a>
-                                            <a class="adm-kebab-item adm-kebab-item--danger" onclick="deleteActivity('@activity.Id', '@activity.ActivityType', this)">
-                                                <i class="bi bi-trash" style="font-size: 1rem;"></i> Sil
-                                            </a>
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                        <span class="adm-badge adm-badge--@(activity.ProcedureStatus == "Completed" ? "ok" : activity.ProcedureStatus == "InProgress" ? "wait" : activity.ProcedureStatus == "Scheduled" ? "new" : "danger")" style="white-space: nowrap;">
+                                            @(activity.ProcedureStatus == "Scheduled" ? "Planlandı" : activity.ProcedureStatus == "Completed" ? "Tamamlandı" : activity.ProcedureStatus == "InProgress" ? "Devam Ediyor" : activity.ProcedureStatus == "Cancelled" ? "İptal Edildi" : "Gelmedi")
+                                        </span>
+                                        <div class="adm-kebab-menu" onclick="event.stopPropagation();">
+                                            <button type="button" class="adm-kebab-btn" onclick="toggleKebab(this)">
+                                                <i class="bi bi-three-dots-vertical"></i>
+                                            </button>
+                                            <div class="adm-kebab-dropdown">
+                                                <a class="adm-kebab-item" onclick="openEditActivity('@activity.Id', '@activity.ActivityType', this)">
+                                                    <i class="bi bi-pencil" style="font-size: 1rem;"></i> Düzenle
+                                                </a>
+                                                <a class="adm-kebab-item adm-kebab-item--danger" onclick="deleteActivity('@activity.Id', '@activity.ActivityType', this)">
+                                                    <i class="bi bi-trash" style="font-size: 1rem;"></i> Sil
+                                                </a>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-                            @if(!string.IsNullOrEmpty(activity.Text))
-                            {
-                                <div style="margin-top: 1rem; padding: 0.75rem 1rem; background: #f8fafc; border-radius: 6px; font-size: 0.9rem; color: #475569; border-left: 3px solid #3b82f6;">
-                                    @activity.Text
+
+                                <div style="background-color: #f8fafc; border-radius: 6px; padding: 1rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; border: 1px solid #f1f5f9; margin-bottom: 1rem;">
+                                    <div>
+                                        <div style="font-size: 0.75rem; color: #64748b; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.25rem;">Tarih & Saat</div>
+                                        <div style="color: #1e293b; font-size: 0.95rem; font-weight: 500;">
+                                            <i class="bi bi-calendar-check" style="color: #8b5cf6; margin-right: 0.25rem;"></i> @(activity.AppointmentDate?.ToString("dd MMM yyyy", tr)) <span style="margin: 0 0.25rem; color: #cbd5e1;">|</span> @(activity.AppointmentDate?.ToString("HH:mm"))
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div style="font-size: 0.75rem; color: #64748b; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.25rem;">İşlem Süresi</div>
+                                        <div style="color: #1e293b; font-size: 0.95rem; font-weight: 500;">
+                                            <i class="bi bi-clock" style="color: #8b5cf6; margin-right: 0.25rem;"></i> @activity.DurationMinutes Dk
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div style="font-size: 0.75rem; color: #64748b; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.25rem;">Hekim</div>
+                                        <div style="color: #1e293b; font-size: 0.95rem; font-weight: 500;">
+                                            <i class="bi bi-person-badge" style="color: #8b5cf6; margin-right: 0.25rem;"></i> @activity.DoctorName
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div style="font-size: 0.75rem; color: #64748b; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.25rem;">İlişkili İşlem</div>
+                                        <div style="color: #1e293b; font-size: 0.95rem; font-weight: 500;">
+                                            <i class="bi bi-bandaid" style="color: #8b5cf6; margin-right: 0.25rem;"></i> @activity.RelatedProcedureName
+                                        </div>
+                                    </div>
+                                    
+                                    @if(!string.IsNullOrEmpty(activity.AppointmentNotes))
+                                    {
+                                        <div style="grid-column: span 4; margin-top: 0.5rem; padding-top: 1rem; border-top: 1px dashed #e2e8f0;">
+                                            <div style="font-size: 0.75rem; color: #64748b; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.25rem;">Randevu Notu</div>
+                                            <div style="display: flex; align-items: flex-start; gap: 0.5rem; color: #475569; font-size: 0.95rem;">
+                                                <i class="bi bi-chat-left-text" style="color: #8b5cf6; margin-top: 0.1rem;"></i>
+                                                <div style="white-space: pre-wrap; word-break: break-word;">@activity.AppointmentNotes</div>
+                                            </div>
+                                        </div>
+                                    }
                                 </div>
-                            }
-                        </div>
+                            </div>
+                        }
+                        else
+                        {
+                            <div class="adm-timeline-content adm-card" style="padding: 1.25rem; box-shadow: 0 4px 12px rgba(0,0,0,0.03); border: 1px solid #e2e8f0;">
+                                <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;">
+                                    <div>
+                                        <h4 style="margin: 0 0 0.25rem 0; font-size: 1.1rem; color: #0f172a; font-weight: 600;">
+                                            @if(activity.ActivityType == "Procedure")
+                                            {
+                                                @if(!string.IsNullOrEmpty(activity.ToothNumber)) {
+                                                    <span style="color: #3b82f6;">(Diş @activity.ToothNumber)</span> 
+                                                } else {
+                                                    <span style="color: #10b981;">(Tüm Ağız)</span> 
+                                                }
+                                                @activity.ProcedureName
+                                            }
+                                            else
+                                            {
+                                                @("Not")
+                                            }
+                                        </h4>
+                                        <span style="font-size: 0.85rem; color: #64748b;">
+                                            <i class="bi bi-calendar3" style="margin-right: 0.25rem;"></i>@activity.CreatedAt.ToString("dd MMM yyyy HH:mm", tr) tarihinde oluşturuldu
+                                            @if(activity.UpdatedAt.HasValue)
+                                            {
+                                                <span class="adm-updated-date" style="font-style: italic; opacity: 0.8; margin-left: 0.5rem;">(Düzenlendi: @activity.UpdatedAt.Value.ToString("dd MMM yyyy HH:mm", tr))</span>
+                                            }
+                                        </span>
+                                    </div>
+                                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                                        @if(activity.ActivityType == "Procedure")
+                                        {
+                                            <span class="adm-badge adm-badge--@(activity.ProcedureStatus == "Completed" ? "ok" : activity.ProcedureStatus == "InProgress" ? "wait" : "new")" style="white-space: nowrap;">
+                                                @(activity.ProcedureStatus == "Completed" ? "Tamamlandı" : activity.ProcedureStatus == "InProgress" ? "Devam Ediyor" : "Planlandı")
+                                            </span>
+                                        }
+                                        <div class="adm-kebab-menu" onclick="event.stopPropagation();">
+                                            <button type="button" class="adm-kebab-btn" onclick="toggleKebab(this)">
+                                                <i class="bi bi-three-dots-vertical"></i>
+                                            </button>
+                                            <div class="adm-kebab-dropdown">
+                                                <a class="adm-kebab-item" onclick="openEditActivity('@activity.Id', '@activity.ActivityType', this)">
+                                                    <i class="bi bi-pencil" style="font-size: 1rem;"></i> Düzenle
+                                                </a>
+                                                <a class="adm-kebab-item adm-kebab-item--danger" onclick="deleteActivity('@activity.Id', '@activity.ActivityType', this)">
+                                                    <i class="bi bi-trash" style="font-size: 1rem;"></i> Sil
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                @if(!string.IsNullOrEmpty(activity.Text))
+                                {
+                                    <div style="margin-top: 1rem; padding: 0.75rem 1rem; background: #f8fafc; border-radius: 6px; border-left: 3px solid #3b82f6;">
+                                        <div style="font-size: 0.75rem; color: #3b82f6; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.25rem;">@(activity.ActivityType == "Procedure" ? "İşlem Notu" : "Not")</div>
+                                        <div style="display: flex; align-items: flex-start; gap: 0.5rem; color: #475569; font-size: 0.95rem;">
+                                            <i class="bi bi-chat-left-text" style="color: #3b82f6; margin-top: 0.1rem;"></i>
+                                            <div style="white-space: pre-wrap; word-break: break-word; line-height: 1.6;">@activity.Text</div>
+                                        </div>
+                                    </div>
+                                }
+                            </div>
+                        }
                     </div>
                 }
             </div>

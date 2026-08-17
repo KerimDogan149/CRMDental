@@ -1,0 +1,290 @@
+@model IEnumerable<CRMDental.Web.Models.Appointment>
+@{
+    ViewData["Title"] = "Randevu Listesi";
+}
+
+<link href="~/lib/tom-select/tom-select.css" rel="stylesheet">
+<link href="~/css/admin-doctors.css" rel="stylesheet" asp-append-version="true" />
+
+<div class="adm-page-head">
+    <div>
+        <h1 class="adm-title">Randevu Listesi</h1>
+    </div>
+    <div class="adm-head-actions">
+        <a asp-action="Calendar" class="adm-btn adm-btn--secondary">
+            <i class="bi bi-calendar-event"></i> Takvim Görünümü
+        </a>
+        <a asp-action="Create" class="adm-btn adm-btn--primary">
+            <i class="bi bi-plus-lg"></i> Yeni Randevu
+        </a>
+    </div>
+</div>
+
+@{
+    var searchDoctorIds = ViewBag.SearchDoctorIds as List<int>;
+    bool isFiltered = !string.IsNullOrWhiteSpace(ViewBag.SearchPatient) ||
+                      (searchDoctorIds != null && searchDoctorIds.Any()) ||
+                      ViewBag.FilterStatus != "all" ||
+                      !string.IsNullOrWhiteSpace(ViewBag.FilterDate as string);
+}
+
+<div class="adm-stats">
+    <div class="adm-stat">
+        <span class="adm-stat-icon"><i class="bi bi-calendar-check" aria-hidden="true"></i></span>
+        <div>
+            <div class="adm-stat-value">@ViewBag.TotalCount</div>
+            <div class="adm-stat-label">Toplam Randevu</div>
+        </div>
+    </div>
+    <div class="adm-stat adm-stat--new">
+        <span class="adm-stat-icon"><i class="bi bi-clock-history" aria-hidden="true"></i></span>
+        <div>
+            <div class="adm-stat-value">@ViewBag.ScheduledCount</div>
+            <div class="adm-stat-label">Aktif / Bekleyen</div>
+        </div>
+    </div>
+    <div class="adm-stat adm-stat--ok">
+        <span class="adm-stat-icon"><i class="bi bi-check-circle" aria-hidden="true"></i></span>
+        <div>
+            <div class="adm-stat-value">@ViewBag.CompletedCount</div>
+            <div class="adm-stat-label">Tamamlanan</div>
+        </div>
+    </div>
+    <div class="adm-stat" style="border-left-color: #f43f5e; background-color: #fff1f2;">
+        <span class="adm-stat-icon" style="background-color: #ffe4e6; color: #e11d48;"><i class="bi bi-x-circle" aria-hidden="true"></i></span>
+        <div>
+            <div class="adm-stat-value" style="color: #be123c;">@ViewBag.CancelledCount</div>
+            <div class="adm-stat-label">İptal Edildi</div>
+        </div>
+    </div>
+</div>
+
+
+<div class="adm-card">
+    <form class="adm-toolbar" method="get" action="/Admin/Appointments">
+        <div class="adm-search" style="flex: 1 1 200px; max-width: 250px;">
+            <i class="bi bi-search" aria-hidden="true" style="color: #64748b; margin-left: 0.5rem;"></i>
+            <label for="searchPatient" class="adm-sr-only">Hasta Ara</label>
+            <input type="search" id="searchPatient" name="searchPatient" value="@ViewBag.SearchPatient" placeholder="Hasta adı ara…" autocomplete="off" />
+        </div>
+        
+        <div class="adm-search" style="flex: 1 1 200px; max-width: 250px; position: relative;">
+            <i class="bi bi-person-badge" aria-hidden="true" style="position: absolute; top: 11px; left: 12px; z-index: 10; color: #94a3b8;"></i>
+            <label for="searchDoctorIds" class="adm-sr-only">Hekim Ara</label>
+            <select id="searchDoctorIds" name="searchDoctorIds" multiple placeholder="Hekim Seçiniz...">
+                @foreach (var doc in ViewBag.Doctors)
+                {
+                    var isSelected = searchDoctorIds != null && searchDoctorIds.Contains(doc.Id);
+                    if (isSelected) {
+                        <option value="@doc.Id" selected>@doc.FullName</option>
+                    } else {
+                        <option value="@doc.Id">@doc.FullName</option>
+                    }
+                }
+            </select>
+        </div>
+
+        <div class="adm-search" style="flex: 1 1 200px; max-width: 250px; position: relative;">
+            <i class="bi bi-clipboard-check" aria-hidden="true" style="color: #64748b; margin-left: 0.5rem;"></i>
+            <label for="filterStatus" class="adm-sr-only">Durum</label>
+            <select id="filterStatus" name="filterStatus" style="padding-right: 2rem; -webkit-appearance: none; -moz-appearance: none; appearance: none; background: transparent; cursor: pointer;">
+                <option value="all" selected="@(ViewBag.FilterStatus == "all" ? "selected" : null)">Randevu Durumu: Tümü</option>
+                <option value="Scheduled" selected="@(ViewBag.FilterStatus == "Scheduled" ? "selected" : null)">Planlandı</option>
+                <option value="Completed" selected="@(ViewBag.FilterStatus == "Completed" ? "selected" : null)">Tamamlandı</option>
+                <option value="Cancelled" selected="@(ViewBag.FilterStatus == "Cancelled" ? "selected" : null)">İptal Edildi</option>
+            </select>
+            <i class="bi bi-chevron-down" style="position: absolute; right: 0.8rem; left: auto; pointer-events: none; color: #64748b;" aria-hidden="true"></i>
+        </div>
+
+        <div class="adm-search" style="flex: 1 1 200px; max-width: 250px; position: relative;">
+            <i class="bi bi-calendar-date" aria-hidden="true" style="color: #64748b; margin-left: 0.5rem; position: absolute; left: 0.5rem; top: 50%; transform: translateY(-50%); pointer-events: none; z-index: 10;"></i>
+            <label for="filterDate" class="adm-sr-only">Tarih</label>
+            <input type="date" id="filterDate" name="filterDate" value="@ViewBag.FilterDate" style="width: 100%; border: 1px solid #e2e8f0; border-radius: 6px; outline: none; background: #fff; padding: 0.45rem 0.75rem 0.45rem 2.25rem; color: #334155; font-family: inherit; font-size: 0.875rem; cursor: pointer; min-height: 40px;" />
+        </div>
+
+        <div style="display: flex; gap: 0.5rem; margin-left: auto;">
+            <button type="submit" class="adm-btn adm-btn--primary">
+                <i class="bi bi-funnel" aria-hidden="true"></i> Filtrele
+            </button>
+            @if (isFiltered)
+            {
+                <a href="/Admin/Appointments" class="adm-btn adm-btn--danger" style="text-decoration: none;">
+                    <i class="bi bi-x-circle" aria-hidden="true"></i> Temizle
+                </a>
+            }
+        </div>
+    </form>
+
+    @if (Model.Any())
+    {
+        <div class="table-responsive">
+            <table class="adm-table">
+            <thead>
+                <tr>
+                    <th style="text-align: center; vertical-align: middle;">Tarih</th>
+                    <th style="text-align: center; vertical-align: middle;">Başlangıç Saati</th>
+                    <th style="text-align: center; vertical-align: middle;">Bitiş Saati</th>
+                    <th style="text-align: center; vertical-align: middle;">Hasta</th>
+                    <th style="text-align: center; vertical-align: middle;">İşlem Türü</th>
+                    <th style="text-align: center; vertical-align: middle;">Hekim</th>
+                    <th style="text-align: center; vertical-align: middle;">Durum</th>
+                    <th style="text-align: center; vertical-align: middle; width: 180px;">İşlemler</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td style="text-align: center; vertical-align: middle;">
+                            <span style="background-color: #f8fafc; color: #334155; padding: 0.35rem 0.75rem; border-radius: 6px; font-size: 0.85rem; font-weight: 500; border: 1px solid #e2e8f0; display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; min-width: 110px;">
+                                <i class="bi bi-calendar3"></i> @item.AppointmentDate.ToString("dd.MM.yyyy")
+                            </span>
+                        </td>
+                        <td style="text-align: center; vertical-align: middle;">
+                            <span style="background-color: #ecfdf5; color: #047857; padding: 0.35rem 0.75rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600; border: 1px solid #a7f3d0; display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; min-width: 90px;">
+                                <i class="bi bi-clock"></i> @item.AppointmentDate.ToString("HH:mm")
+                            </span>
+                        </td>
+                        <td style="text-align: center; vertical-align: middle;">
+                            <span style="background-color: #fef2f2; color: #e11d48; padding: 0.35rem 0.75rem; border-radius: 6px; font-size: 0.85rem; font-weight: 600; border: 1px solid #fecdd3; display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; min-width: 90px;">
+                                <i class="bi bi-clock-history"></i> @item.AppointmentDate.AddMinutes(item.DurationMinutes).ToString("HH:mm")
+                            </span>
+                        </td>
+                        <td style="text-align: center; vertical-align: middle;">
+                            <a asp-area="Admin" asp-controller="Patients" asp-action="Details" asp-route-id="@item.PatientId" 
+                               style="background-color: #e0f2fe; color: #0369a1; padding: 0.35rem 0.75rem; border-radius: 9999px; font-weight: 500; font-size: 0.85rem; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; transition: background-color 0.2s ease; border: 1px solid #bae6fd; min-width: 140px;"
+                               onmouseover="this.style.backgroundColor='#bae6fd'" 
+                               onmouseout="this.style.backgroundColor='#e0f2fe'">
+                                <i class="bi bi-person-hearts"></i> @(item.Patient?.FullName ?? "Bilinmiyor")
+                                <i class="bi bi-box-arrow-up-right" style="font-size: 0.7rem; margin-left: 2px;"></i>
+                            </a>
+                        </td>
+                        <td style="text-align: center; vertical-align: middle;">
+                            @if (item.PatientProcedure != null)
+                            {
+                                <span style="background-color: #f3e8ff; color: #7e22ce; padding: 0.35rem 0.75rem; border-radius: 9999px; font-weight: 500; font-size: 0.85rem; border: 1px solid #e9d5ff; display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; min-width: 140px;">
+                                    <i class="bi bi-bandaid"></i> @item.PatientProcedure.ProcedureName
+                                </span>
+                            }
+                            else
+                            {
+                                <span style="background-color: #f8fafc; color: #64748b; padding: 0.35rem 0.75rem; border-radius: 9999px; font-style: italic; font-size: 0.85rem; border: 1px dashed #cbd5e1; display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; min-width: 140px;">
+                                    <i class="bi bi-dash-circle"></i> İşlem Planlanmadı
+                                </span>
+                            }
+                        </td>
+                        <td style="text-align: center; vertical-align: middle;">
+                            <span style="background-color: #e0e7ff; color: #4338ca; padding: 0.35rem 0.75rem; border-radius: 9999px; font-weight: 500; font-size: 0.85rem; border: 1px solid #c7d2fe; display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; min-width: 120px;">
+                                <i class="bi bi-person-badge"></i> @(item.Doctor?.FullName ?? "Bilinmiyor")
+                            </span>
+                        </td>
+                        <td style="text-align: center; vertical-align: middle;">
+                            @if (item.Status == "Scheduled") { <span class="adm-badge adm-badge--new" style="min-width: 100px; justify-content: center;">Planlandı</span> }
+                            else if (item.Status == "Completed") { <span class="adm-badge adm-badge--ok" style="min-width: 100px; justify-content: center;">Tamamlandı</span> }
+                            else if (item.Status == "Cancelled") { <span class="adm-badge" style="background-color: #e11d48; color: white; min-width: 100px; justify-content: center; display: inline-flex;">İptal Edildi</span> }
+                            else if (item.Status == "No-Show") { <span class="adm-badge" style="background-color: #64748b; color: white; min-width: 100px; justify-content: center; display: inline-flex;">İptal Edildi</span> }
+                            else { <span class="adm-badge" style="min-width: 100px; justify-content: center;">@item.Status</span> }
+                        </td>
+                        <td class="adm-cell-actions" style="text-align: center; vertical-align: middle;">
+                            <span class="adm-actions" style="justify-content: center;">
+                                <a asp-action="Edit" asp-route-id="@item.Id" class="adm-btn adm-btn--warning">
+                                    <i class="bi bi-pencil" aria-hidden="true"></i> Düzenle
+                                </a>
+                                <form asp-action="Delete" asp-route-id="@item.Id" method="post" onsubmit="return confirm('Bu randevuyu silmek istediğinize emin misiniz?');" style="margin: 0; display: inline-block;">
+                                    <button type="submit" class="adm-btn adm-btn--danger">
+                                        <i class="bi bi-trash" aria-hidden="true"></i> Sil
+                                    </button>
+                                </form>
+                            </span>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    }
+    else
+    {
+        <div class="adm-empty" id="noResults">
+            <i class="bi bi-search" aria-hidden="true"></i>
+            <h3>Sonuç bulunamadı</h3>
+            <p>Arama kriterlerinize uyan randevu yok. Filtreleri temizleyip tekrar deneyin.</p>
+            <a href="/Admin/Appointments" class="adm-btn adm-btn--danger" style="margin-top: 1rem;">
+                <i class="bi bi-x-circle" aria-hidden="true" style="font-size: 1.1rem; color: inherit; margin-bottom: 0;"></i> Filtreleri Temizle
+            </a>
+        </div>
+    }
+</div>
+
+@{
+    int totalPages = ViewBag.TotalPages ?? 1;
+    int currentPage = ViewBag.CurrentPage ?? 1;
+
+    if (totalPages > 1)
+    {
+        string BuildUrl(int pageIndex)
+        {
+            var qs = $"?page={pageIndex}";
+            if (!string.IsNullOrEmpty(ViewBag.SearchPatient)) qs += $"&searchPatient={Uri.EscapeDataString(ViewBag.SearchPatient)}";
+            if (searchDoctorIds != null) { foreach(var d in searchDoctorIds) qs += $"&searchDoctorIds={d}"; }
+            if (ViewBag.FilterStatus != "all") qs += $"&filterStatus={Uri.EscapeDataString(ViewBag.FilterStatus)}";
+            if (!string.IsNullOrEmpty(ViewBag.FilterDate)) qs += $"&filterDate={Uri.EscapeDataString(ViewBag.FilterDate)}";
+            return qs;
+        }
+
+        <nav class="adm-pagination" aria-label="Sayfalar" style="display: flex; flex-direction: column; align-items: center; gap: 1rem; padding: 1.5rem 0; border-top: 1px solid var(--clr-border);">
+            <div class="adm-pages" style="display: flex; gap: 0.5rem; justify-content: center; align-items: center;">
+                <a href="@(currentPage > 1 ? BuildUrl(currentPage - 1) : "#")" 
+                   class="adm-btn" 
+                   style="min-width: 40px; padding: 0.5rem; justify-content: center; @(currentPage <= 1 ? "pointer-events: none; opacity: 0.5;" : "")"
+                   aria-label="Önceki sayfa">
+                    <i class="bi bi-chevron-left" aria-hidden="true"></i>
+                </a>
+
+                <form method="get" action="/Admin/Appointments" style="display: flex; margin: 0; align-items: center;">
+                    @if (!string.IsNullOrEmpty(ViewBag.SearchPatient)) { <input type="hidden" name="searchPatient" value="@ViewBag.SearchPatient" /> }
+                    @if (searchDoctorIds != null) { foreach (var d in searchDoctorIds) { <input type="hidden" name="searchDoctorIds" value="@d" /> } }
+                    @if (ViewBag.FilterStatus != "all") { <input type="hidden" name="filterStatus" value="@ViewBag.FilterStatus" /> }
+                    @if (!string.IsNullOrEmpty(ViewBag.FilterDate)) { <input type="hidden" name="filterDate" value="@ViewBag.FilterDate" /> }
+                    <input type="number" name="page" value="@currentPage" min="1" max="@totalPages" 
+                           class="adm-input" 
+                           style="width: 60px; text-align: center; padding: 0.5rem; border-radius: 6px; border: 1px solid #cbd5e1; background: #fff;"
+                           aria-label="Gitmek istediğiniz sayfa" />
+                </form>
+
+                <a href="@(currentPage < totalPages ? BuildUrl(currentPage + 1) : "#")" 
+                   class="adm-btn" 
+                   style="min-width: 40px; padding: 0.5rem; justify-content: center; @(currentPage >= totalPages ? "pointer-events: none; opacity: 0.5;" : "")"
+                   aria-label="Sonraki sayfa">
+                    <i class="bi bi-chevron-right" aria-hidden="true"></i>
+                </a>
+            </div>
+
+            <div class="adm-pagination-info" style="color: var(--clr-text-muted); font-size: 0.875rem;">
+                Sayfa @currentPage / @totalPages
+            </div>
+        </nav>
+    }
+}
+
+@section Scripts {
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            new TomSelect("#searchDoctorIds", {
+                plugins: ['remove_button'],
+                placeholder: 'Hekim Seçiniz...',
+                hidePlaceholder: true,
+                closeAfterSelect: true,
+                onItemAdd: function() {
+                    this.setTextboxValue(''); // Arama kutusundaki yazıyı ("ker" vb.) temizler
+                    this.refreshOptions(false); // Listeyi orijinal haline döndürür
+                },
+                render: {
+                    item: function(data, escape) {
+                        return '<div><i class="bi bi-person-badge" style="margin-right: 5px; font-size: 0.9rem;"></i>' + escape(data.text) + '</div>';
+                    }
+                }
+            });
+        });
+    </script>
+}

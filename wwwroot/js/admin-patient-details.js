@@ -98,7 +98,14 @@ const AdminPatientDetails = (function () {
                     updatedDateHTML = `<span class="adm-updated-date" style="font-style: italic; opacity: 0.8; margin-left: 0.5rem;">(Düzenlendi: ${uDate})</span>`;
                 }
 
-                let textHTML = activity.Text ? `<div style="margin-top: 1rem; padding: 0.75rem 1rem; background: #f8fafc; border-radius: 6px; font-size: 0.9rem; color: #475569; border-left: 3px solid #3b82f6;">${activity.Text}</div>` : '';
+                let textHTML = activity.Text ? `
+                    <div style="margin-top: 1rem; padding: 0.75rem 1rem; background: #f8fafc; border-radius: 6px; border-left: 3px solid #3b82f6;">
+                        <div style="font-size: 0.75rem; color: #3b82f6; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.25rem;">İşlem Notu</div>
+                        <div style="display: flex; align-items: flex-start; gap: 0.5rem; color: #475569; font-size: 0.95rem;">
+                            <i class="bi bi-chat-left-text" style="color: #3b82f6; margin-top: 0.1rem;"></i>
+                            <div style="white-space: pre-wrap; word-break: break-word; line-height: 1.6;">${activity.Text}</div>
+                        </div>
+                    </div>` : '';
                 
                 const html = `
                     <div class="adm-timeline-item" data-activity-id="${activity.Id || activity.id}" style="padding-bottom: 1.5rem;">
@@ -109,7 +116,7 @@ const AdminPatientDetails = (function () {
                             <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;">
                                 <div>
                                     <h4 style="margin: 0 0 0.25rem 0; font-size: 1.1rem; color: #0f172a; font-weight: 600;">${activity.ProcedureName}</h4>
-                                    <span style="font-size: 0.85rem; color: #64748b;"><i class="bi bi-calendar3" style="margin-right: 0.25rem;"></i>${cDate}${updatedDateHTML}</span>
+                                    <span style="font-size: 0.85rem; color: #64748b;"><i class="bi bi-calendar3" style="margin-right: 0.25rem;"></i>${cDate} tarihinde oluşturuldu${updatedDateHTML}</span>
                                 </div>
                                 <div style="display: flex; align-items: center; gap: 0.5rem;">
                                     <span class="adm-badge adm-badge--${badgeClass}" style="white-space: nowrap;">${badgeText}</span>

@@ -27,28 +27,32 @@
     width: 100%;
 }
 
-/* Seçili öğe (pill) tasarımı */
-.ts-wrapper.multi .ts-control > div {
-    background-color: #eff6ff;
-    color: #1d4ed8;
-    border: 1px solid #bfdbfe;
-    border-radius: 9999px; /* Tam yuvarlak (pill) */
-    padding: 2px 8px;
-    margin: 2px 4px 2px 0;
-    font-weight: 500;
-    display: inline-flex;
-    align-items: center;
+/* Seçili öğe (kutu) tasarımı */
+.ts-wrapper.multi .ts-control > div.item {
+    background: #e0e7ff !important;
+    color: #4338ca !important;
+    border: 1px solid #c7d2fe !important;
+    border-radius: 9999px !important; /* Tam yuvarlak pill */
+    padding: 3px 10px 3px 12px !important;
+    margin: 2px 4px 2px 0 !important;
+    font-weight: 500 !important;
+    font-size: 0.85rem !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    text-shadow: none !important;
+    box-shadow: none !important;
 }
 
 /* Çarpı butonu tasarımı */
 .ts-wrapper.plugin-remove_button .item .remove {
-    border-left: 1px solid #bfdbfe;
-    margin-left: 6px;
-    padding-left: 6px;
-    color: #2563eb;
-    text-decoration: none;
+    border-left: 1px solid #c7d2fe !important;
+    margin-left: 6px !important;
+    padding-left: 8px !important;
+    padding-right: 4px !important;
+    color: #4338ca !important;
+    text-decoration: none !important;
 }
 .ts-wrapper.plugin-remove_button .item .remove:hover {
-    background: transparent;
-    color: #1e3a8a;
+    background: transparent !important;
+    color: #312e81 !important;
 }

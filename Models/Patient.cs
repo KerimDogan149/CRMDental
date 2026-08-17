@@ -42,6 +42,7 @@ public class Patient
 
     public ICollection<PatientNote> Notes { get; set; } = new List<PatientNote>();
     public ICollection<PatientProcedure> Procedures { get; set; } = new List<PatientProcedure>();
+    public ICollection<Appointment> Appointments { get; set; } = new List<Appointment>();
 
     [Display(Name = "Kayıt Tarihi")]
     public DateTime CreatedAt { get; set; } = DateTime.UtcNow;

@@ -17,12 +17,21 @@ public class ProcedureTypesController : Controller
         _repository = repository;
     }
 
-    public async Task<IActionResult> Index(int page = 1)
+    public async Task<IActionResult> Index(string? searchName, int page = 1)
     {
         int pageSize = 20;
+        ViewData["SearchName"] = searchName;
+
+        System.Linq.Expressions.Expression<Func<ProcedureType, bool>>? filter = null;
+        if (!string.IsNullOrWhiteSpace(searchName))
+        {
+            filter = p => p.Name.Contains(searchName);
+        }
+
         var result = await _repository.GetPagedAsync(
             page, 
             pageSize, 
+            filter,
             orderBy: q => q.OrderByDescending(x => x.Id)
         );
         

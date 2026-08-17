@@ -1,0 +1,152 @@
+@model CRMDental.Web.Models.Appointment
+@{
+    ViewData["Title"] = "Randevu Düzenle";
+}
+<style>
+    /* Hide placeholder options from the TomSelect dropdown list */
+    .ts-dropdown .option[data-value=""] {
+        display: none !important;
+    }
+</style>
+<div style="display: flex; justify-content: center; width: 100%;">
+    <div style="width: 100%; max-width: 800px;">
+        
+        <div style="margin-bottom: 1.5rem;">
+            <h1 class="adm-page-title" style="margin: 0; display: inline-flex; align-items: center; gap: 0.5rem;"> Randevu Düzenle</h1>
+        </div>
+
+        <div class="adm-card" style="padding: 2.5rem 3rem;">
+            @{
+                bool fromDetails = Context.Request.Query.ContainsKey("fromDetails");
+            }
+            <form asp-action="Edit" asp-route-fromDetails="@(fromDetails ? "true" : null)" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" asp-for="Id" />
+        <input type="hidden" asp-for="CreatedAt" />
+        
+        <div asp-validation-summary="ModelOnly" class="text-danger" style="margin-bottom: 1rem; color: #ef4444;"></div>
+        
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+            
+            <div class="adm-field">
+                <label asp-for="PatientId" class="adm-label">Hasta <span class="text-danger">*</span></label>
+                <input type="hidden" asp-for="PatientId" id="PatientId_Hidden" />
+                <select asp-for="PatientId" asp-items="ViewBag.Patients" class="adm-input ts-select" disabled>
+                    <option value="">-- Hasta Seçin --</option>
+                </select>
+                <span asp-validation-for="PatientId" class="text-danger" style="font-size: 0.85rem; color: #ef4444;"></span>
+            </div>
+
+            <div class="adm-field">
+                <label asp-for="DoctorId" class="adm-label">Hekim *</label>
+                <select asp-for="DoctorId" asp-items="ViewBag.Doctors" class="adm-input ts-select" required>
+                    <option value="">-- Hekim Seçin --</option>
+                </select>
+                <span asp-validation-for="DoctorId" class="text-danger" style="font-size: 0.85rem; color: #ef4444;"></span>
+            </div>
+
+            <div id="doctorWorkingDaysContainer" style="display:none; grid-column: span 2; padding: 0.75rem 1rem; background: linear-gradient(to right, #f8fafc, #f1f5f9); border-radius: 8px; border-left: 4px solid #3b82f6; align-items: center; gap: 0.75rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05); transition: all 0.3s ease;">
+                <div style="background-color: #dbeafe; color: #2563eb; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                    <i class="bi bi-calendar-check" style="font-size: 1.1rem;"></i>
+                </div>
+                <div>
+                    <div style="font-size: 0.75rem; color: #64748b; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px;">HEKİMİN ÇALIŞMA GÜNLERİ</div>
+                    <div id="doctorWorkingDaysText" style="font-size: 0.9rem; color: #334155; font-weight: 600; margin-top: 0.15rem;"></div>
+                </div>
+            </div>
+
+            <div class="adm-field" style="grid-column: span 2;">
+                <input type="hidden" id="hiddenPatientProcedureId" value="@Model?.PatientProcedureId" />
+                <label asp-for="PatientProcedureId" class="adm-label">İlişkili İşlem (Opsiyonel)</label>
+                <div style="display: flex; gap: 1rem; align-items: flex-start;">
+                    <div style="flex: 1;">
+                        <!-- We use data-selected to remember the selected procedure during ajax load -->
+                        <select asp-for="PatientProcedureId" id="PatientProcedureId" class="adm-input" data-selected="@Model.PatientProcedureId" disabled>
+                            <option value="">-- Önce Hasta Seçin --</option>
+                        </select>
+                    </div>
+                    <button type="button" id="btnNoProcedure" class="adm-btn adm-btn--secondary" style="white-space: nowrap;">
+                        <i class="bi bi-slash-circle"></i> İşlem Planlanmadı
+                    </button>
+                </div>
+                <span class="adm-help-text" style="font-size: 0.8rem; color: #64748b; margin-top: 0.25rem; display: block;">
+                    Hastanın devam eden veya planlanan bir işlemine bu randevuyu bağlayabilirsiniz.
+                </span>
+            </div>
+
+            <div class="adm-field">
+                <label asp-for="AppointmentDatePart" class="adm-label">Tarih *</label>
+                <div style="display: flex; gap: 0.5rem; align-items: stretch;">
+                    <input asp-for="AppointmentDatePart" type="date" class="adm-input" style="flex: 1;" required />
+                    <button type="button" id="btnCheckDoctorAppointments" class="adm-btn adm-btn--secondary" style="white-space: nowrap; padding: 0 1rem;" title="Hekimin bu tarihteki randevularını göster">
+                        <i class="bi bi-search"></i>
+                    </button>
+                </div>
+                <span asp-validation-for="AppointmentDatePart" class="text-danger" style="font-size: 0.85rem; color: #ef4444;"></span>
+            </div>
+
+            <div class="adm-field">
+                <label asp-for="AppointmentTimePart" class="adm-label">Saat *</label>
+                <input asp-for="AppointmentTimePart" type="time" class="adm-input" required />
+                <span asp-validation-for="AppointmentTimePart" class="text-danger" style="font-size: 0.85rem; color: #ef4444;"></span>
+            </div>
+
+            <div class="adm-field">
+                <label asp-for="DurationMinutes" class="adm-label">Süre (Dakika) *</label>
+                <input asp-for="DurationMinutes" type="number" min="5" step="5" class="adm-input" required />
+                <span asp-validation-for="DurationMinutes" class="text-danger" style="font-size: 0.85rem; color: #ef4444;"></span>
+            </div>
+
+            <div class="adm-field">
+                <label asp-for="Status" class="adm-label">Durum *</label>
+                <select asp-for="Status" class="adm-input ts-select" required>
+                    <option value="Scheduled">Planlandı</option>
+                    <option value="Completed">Tamamlandı</option>
+                    <option value="Cancelled">İptal Edildi</option>
+                </select>
+                <span asp-validation-for="Status" class="text-danger" style="font-size: 0.85rem; color: #ef4444;"></span>
+            </div>
+
+            <div class="adm-field" style="grid-column: span 2;">
+                <label asp-for="Notes" class="adm-label">Randevu Notu</label>
+                <textarea asp-for="Notes" class="adm-input" rows="3" placeholder="Randevu ile ilgili özel bir not ekleyebilirsiniz..."></textarea>
+                <span asp-validation-for="Notes" class="text-danger" style="font-size: 0.85rem; color: #ef4444;"></span>
+            </div>
+
+        </div>
+
+        <div style="margin-top: 2rem; display: flex; gap: 1rem; justify-content: flex-end;">
+            @if (fromDetails)
+            {
+                <a asp-controller="Patients" asp-action="Details" asp-route-id="@Model.PatientId" class="adm-btn adm-btn--secondary">İptal</a>
+            }
+            else
+            {
+                <a asp-action="Index" class="adm-btn adm-btn--secondary">İptal</a>
+            }
+            <button type="submit" class="adm-btn adm-btn--primary">
+                <i class="bi bi-check2-circle"></i> Kaydet
+            </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/js/admin-appointment-actions.js"></script>
+
+    <!-- SweetAlert2 local library for Validation Popup -->
+    <script src="~/lib/sweetalert2/dist/sweetalert2.all.min.js"></script>
+    
+    @if (TempData["ValidationPopupErrors"] != null)
+    {
+        var popupErrorsJson = TempData["ValidationPopupErrors"].ToString();
+        <script>
+            document.addEventListener('DOMContentLoaded', function() {
+                var errors = @Html.Raw(popupErrorsJson);
+                showAppointmentValidationErrors(errors);
+            });
+        </script>
+    }
+}

@@ -18,4 +18,5 @@ public class ApplicationDbContext : IdentityDbContext<IdentityUser>
     public DbSet<PatientNote> PatientNotes { get; set; } = null!;
     public DbSet<PatientProcedure> PatientProcedures { get; set; } = null!;
     public DbSet<ProcedureType> ProcedureTypes { get; set; } = null!;
+    public DbSet<Appointment> Appointments { get; set; } = null!;
 }

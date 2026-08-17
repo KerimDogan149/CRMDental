@@ -24,4 +24,6 @@ public class Doctor
     
     // Convenience property for UI
     public string FullName => $"{FirstName} {LastName}";
+
+    public ICollection<Appointment> Appointments { get; set; } = new List<Appointment>();
 }

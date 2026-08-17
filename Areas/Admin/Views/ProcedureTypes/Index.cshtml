@@ -5,6 +5,8 @@
     var total = (int)(ViewBag.TotalCount ?? 0);
     var currentPage = (int)(ViewBag.CurrentPage ?? 1);
     var totalPages = (int)(ViewBag.TotalPages ?? 1);
+    string? searchName = ViewData["SearchName"] as string;
+    bool isFiltered = !string.IsNullOrWhiteSpace(searchName);
 }
 
 <div class="adm-page-head">
@@ -19,6 +21,29 @@
 </div>
 
 <div class="adm-card">
+    @if (total > 0 || isFiltered)
+    {
+        <form class="adm-toolbar" method="get" action="/Admin/ProcedureTypes">
+            <div class="adm-search" style="flex: 1 1 300px; max-width: 400px;">
+                <i class="bi bi-search" aria-hidden="true"></i>
+                <label for="searchName" class="adm-sr-only">İşlem Adı Ara</label>
+                <input type="search" id="searchName" name="searchName" value="@searchName" placeholder="İşlem adı ara…" autocomplete="off" />
+            </div>
+
+            <div style="display: flex; gap: 0.5rem; margin-left: auto;">
+                <button type="submit" class="adm-btn adm-btn--primary">
+                    <i class="bi bi-funnel" aria-hidden="true"></i> Filtrele
+                </button>
+                @if (isFiltered)
+                {
+                    <a href="/Admin/ProcedureTypes" class="adm-btn adm-btn--danger" style="text-decoration: none;">
+                        <i class="bi bi-x-circle" aria-hidden="true"></i> Temizle
+                    </a>
+                }
+            </div>
+        </form>
+    }
+
     <div class="adm-table-wrap">
         <table class="adm-table">
             <thead>
@@ -64,12 +89,17 @@
                 <a class="adm-btn"
                    asp-action="Index"
                    asp-route-page="@(currentPage - 1)"
+                   asp-route-searchName="@searchName"
                    style="min-width: 40px; padding: 0.5rem; justify-content: center; @(currentPage <= 1 ? "pointer-events: none; opacity: 0.5;" : "")"
                    aria-label="Önceki sayfa">
                     <i class="bi bi-chevron-left" aria-hidden="true"></i>
                 </a>
 
                 <form method="get" action="/Admin/ProcedureTypes" style="display: flex; margin: 0; align-items: center;">
+                    @if (!string.IsNullOrWhiteSpace(searchName))
+                    {
+                        <input type="hidden" name="searchName" value="@searchName" />
+                    }
                     <input type="number" name="page" value="@currentPage" min="1" max="@totalPages" 
                            class="adm-input" 
                            style="width: 60px; text-align: center; padding: 0.5rem; border-radius: 6px;"
@@ -79,6 +109,7 @@
                 <a class="adm-btn"
                    asp-action="Index"
                    asp-route-page="@(currentPage + 1)"
+                   asp-route-searchName="@searchName"
                    style="min-width: 40px; padding: 0.5rem; justify-content: center; @(currentPage >= totalPages ? "pointer-events: none; opacity: 0.5;" : "")"
                    aria-label="Sonraki sayfa">
                     <i class="bi bi-chevron-right" aria-hidden="true"></i>

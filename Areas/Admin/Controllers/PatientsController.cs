@@ -14,13 +14,15 @@ public class PatientsController : Controller
     private readonly IRepository<PatientNote> _noteRepository;
     private readonly IRepository<PatientProcedure> _procedureRepository;
     private readonly IRepository<ProcedureType> _procedureTypeRepository;
+    private readonly IRepository<Appointment> _appointmentRepository;
 
-    public PatientsController(IRepository<Patient> repository, IRepository<PatientNote> noteRepository, IRepository<PatientProcedure> procedureRepository, IRepository<ProcedureType> procedureTypeRepository)
+    public PatientsController(IRepository<Patient> repository, IRepository<PatientNote> noteRepository, IRepository<PatientProcedure> procedureRepository, IRepository<ProcedureType> procedureTypeRepository, IRepository<Appointment> appointmentRepository)
     {
         _repository = repository;
         _noteRepository = noteRepository;
         _procedureRepository = procedureRepository;
         _procedureTypeRepository = procedureTypeRepository;
+        _appointmentRepository = appointmentRepository;
     }
 
     // GET: Admin/Patients
@@ -77,13 +79,16 @@ public class PatientsController : Controller
 
         var notesResult = await _noteRepository.GetPagedAsync(1, 20, a => a.PatientId == id, q => q.OrderByDescending(x => x.UpdatedAt ?? x.CreatedAt));
         var proceduresResult = await _procedureRepository.GetPagedAsync(1, 20, a => a.PatientId == id, q => q.OrderByDescending(x => x.UpdatedAt ?? x.CreatedAt));
+        var appointmentsResult = await _appointmentRepository.GetPagedAsync(1, 20, a => a.PatientId == id, q => q.OrderByDescending(x => x.UpdatedAt), "PatientProcedure,Doctor");
 
+        var tzTurkey = TimeZoneInfo.FindSystemTimeZoneById("Turkey Standard Time");
+        
         var combined = notesResult.Items.Select(n => new CRMDental.Web.ViewModels.ActivityDto {
             Id = n.Id,
             ActivityType = "Note",
             Text = n.Text,
-            CreatedAt = n.CreatedAt,
-            UpdatedAt = n.UpdatedAt
+            CreatedAt = TimeZoneInfo.ConvertTimeFromUtc(n.CreatedAt, tzTurkey),
+            UpdatedAt = n.UpdatedAt.HasValue && n.UpdatedAt.Value.Subtract(n.CreatedAt).TotalSeconds > 1 ? TimeZoneInfo.ConvertTimeFromUtc(n.UpdatedAt.Value, tzTurkey) : null
         }).Concat(proceduresResult.Items.Select(p => new CRMDental.Web.ViewModels.ActivityDto {
             Id = p.Id,
             ActivityType = "Procedure",
@@ -91,15 +96,27 @@ public class PatientsController : Controller
             ToothNumber = p.ToothNumber,
             ProcedureStatus = p.Status,
             Text = p.Note,
-            CreatedAt = p.CreatedAt,
-            UpdatedAt = p.UpdatedAt
+            CreatedAt = TimeZoneInfo.ConvertTimeFromUtc(p.CreatedAt, tzTurkey),
+            UpdatedAt = p.UpdatedAt.HasValue && p.UpdatedAt.Value.Subtract(p.CreatedAt).TotalSeconds > 1 ? TimeZoneInfo.ConvertTimeFromUtc(p.UpdatedAt.Value, tzTurkey) : null
+        })).Concat(appointmentsResult.Items.Select(a => new CRMDental.Web.ViewModels.ActivityDto {
+            Id = a.Id,
+            ActivityType = "Appointment",
+            ProcedureName = "Randevu",
+            ProcedureStatus = a.Status,
+            AppointmentDate = a.AppointmentDate,
+            DoctorName = a.Doctor != null ? a.Doctor.FirstName + " " + a.Doctor.LastName : "Belirtilmedi",
+            DurationMinutes = a.DurationMinutes,
+            AppointmentNotes = a.Notes,
+            RelatedProcedureName = a.PatientProcedure != null ? (string.IsNullOrEmpty(a.PatientProcedure.ToothNumber) ? "Tüm Ağız" : $"Diş {a.PatientProcedure.ToothNumber}") + " - " + a.PatientProcedure.ProcedureName : "İşlem Planlanmadı",
+            CreatedAt = TimeZoneInfo.ConvertTimeFromUtc(a.CreatedAt, tzTurkey),
+            UpdatedAt = Math.Abs(a.UpdatedAt.Subtract(a.CreatedAt).TotalSeconds) > 1 ? TimeZoneInfo.ConvertTimeFromUtc(a.UpdatedAt, tzTurkey) : null
         })).OrderByDescending(x => x.UpdatedAt ?? x.CreatedAt).Take(20).ToList();
 
         var viewModel = new CRMDental.Web.ViewModels.PatientDetailsViewModel
         {
             Patient = patient,
             Activities = combined,
-            TotalActivities = notesResult.TotalCount + proceduresResult.TotalCount,
+            TotalActivities = notesResult.TotalCount + proceduresResult.TotalCount + appointmentsResult.TotalCount,
             AvailableProcedureTypes = await _procedureTypeRepository.GetAllAsync(orderBy: q => q.OrderBy(pt => pt.Name))
         };
 
@@ -112,13 +129,16 @@ public class PatientsController : Controller
     {
         var notesResult = await _noteRepository.GetPagedAsync(page, 20, a => a.PatientId == patientId, q => q.OrderByDescending(x => x.UpdatedAt ?? x.CreatedAt));
         var proceduresResult = await _procedureRepository.GetPagedAsync(page, 20, a => a.PatientId == patientId, q => q.OrderByDescending(x => x.UpdatedAt ?? x.CreatedAt));
+        var appointmentsResult = await _appointmentRepository.GetPagedAsync(page, 20, a => a.PatientId == patientId, q => q.OrderByDescending(x => x.UpdatedAt), "PatientProcedure,Doctor");
+
+        var tzTurkey = TimeZoneInfo.FindSystemTimeZoneById("Turkey Standard Time");
 
         var combined = notesResult.Items.Select(n => new CRMDental.Web.ViewModels.ActivityDto {
             Id = n.Id,
             ActivityType = "Note",
             Text = n.Text,
-            CreatedAt = n.CreatedAt,
-            UpdatedAt = n.UpdatedAt
+            CreatedAt = TimeZoneInfo.ConvertTimeFromUtc(n.CreatedAt, tzTurkey),
+            UpdatedAt = n.UpdatedAt.HasValue && n.UpdatedAt.Value.Subtract(n.CreatedAt).TotalSeconds > 1 ? TimeZoneInfo.ConvertTimeFromUtc(n.UpdatedAt.Value, tzTurkey) : null
         }).Concat(proceduresResult.Items.Select(p => new CRMDental.Web.ViewModels.ActivityDto {
             Id = p.Id,
             ActivityType = "Procedure",
@@ -126,13 +146,25 @@ public class PatientsController : Controller
             ToothNumber = p.ToothNumber,
             ProcedureStatus = p.Status,
             Text = p.Note,
-            CreatedAt = p.CreatedAt,
-            UpdatedAt = p.UpdatedAt
+            CreatedAt = TimeZoneInfo.ConvertTimeFromUtc(p.CreatedAt, tzTurkey),
+            UpdatedAt = p.UpdatedAt.HasValue && p.UpdatedAt.Value.Subtract(p.CreatedAt).TotalSeconds > 1 ? TimeZoneInfo.ConvertTimeFromUtc(p.UpdatedAt.Value, tzTurkey) : null
+        })).Concat(appointmentsResult.Items.Select(a => new CRMDental.Web.ViewModels.ActivityDto {
+            Id = a.Id,
+            ActivityType = "Appointment",
+            ProcedureName = "Randevu",
+            ProcedureStatus = a.Status,
+            AppointmentDate = a.AppointmentDate,
+            DoctorName = a.Doctor != null ? a.Doctor.FirstName + " " + a.Doctor.LastName : "Belirtilmedi",
+            DurationMinutes = a.DurationMinutes,
+            AppointmentNotes = a.Notes,
+            RelatedProcedureName = a.PatientProcedure != null ? (string.IsNullOrEmpty(a.PatientProcedure.ToothNumber) ? "Tüm Ağız" : $"Diş {a.PatientProcedure.ToothNumber}") + " - " + a.PatientProcedure.ProcedureName : "İşlem Planlanmadı",
+            CreatedAt = TimeZoneInfo.ConvertTimeFromUtc(a.CreatedAt, tzTurkey),
+            UpdatedAt = Math.Abs(a.UpdatedAt.Subtract(a.CreatedAt).TotalSeconds) > 1 ? TimeZoneInfo.ConvertTimeFromUtc(a.UpdatedAt, tzTurkey) : null
         })).OrderByDescending(x => x.UpdatedAt ?? x.CreatedAt).Take(20).ToList();
 
         return Json(new { 
             items = combined, 
-            hasMore = (page * 20) < (notesResult.TotalCount + proceduresResult.TotalCount)
+            hasMore = (page * 20) < (notesResult.TotalCount + proceduresResult.TotalCount + appointmentsResult.TotalCount)
         });
     }
 
