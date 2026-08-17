@@ -9,6 +9,14 @@
     {
       "library": "sweetalert2@11.26.25",
       "destination": "wwwroot/lib/sweetalert2"
+    },
+    {
+      "library": "fullcalendar@6.1.10",
+      "destination": "wwwroot/lib/fullcalendar"
+    },
+    {
+      "library": "@fullcalendar/core@6.1.10",
+      "destination": "wwwroot/lib/fullcalendar-core"
     }
   ]
 }

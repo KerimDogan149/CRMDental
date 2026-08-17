@@ -1,0 +1,74 @@
+.fc-event {
+    cursor: pointer;
+    border: none;
+    padding: 2px 4px;
+    border-radius: 4px;
+}
+.fc-toolbar-title {
+    font-size: 1.25rem !important;
+    font-weight: 600;
+}
+:root {
+    --fc-button-bg-color: #0ea5e9 !important;
+    --fc-button-border-color: #0ea5e9 !important;
+    --fc-button-text-color: #ffffff !important;
+    --fc-button-hover-bg-color: #0284c7 !important;
+    --fc-button-hover-border-color: #0284c7 !important;
+    --fc-button-active-bg-color: #0369a1 !important;
+    --fc-button-active-border-color: #0369a1 !important;
+    --fc-today-bg-color: #f0f9ff !important;
+}
+
+/* Ekstra olarak ikonların rengini kesinleştirelim */
+.fc-icon {
+    color: #ffffff !important;
+}
+
+/* Devre dışı butonlar (Örn: zaten bugün'deyseniz Bugün butonu) */
+.fc-button:disabled {
+    opacity: 0.6 !important;
+    background-color: #94a3b8 !important;
+    border-color: #94a3b8 !important;
+}
+
+/* Bugün rozeti için EZİCİ (Bulletproof) CSS */
+.fc-col-header-cell.fc-day-today .fc-col-header-cell-cushion::after {
+    content: "BUGÜN" !important;
+    background-color: #0ea5e9 !important;
+    color: #ffffff !important;
+    font-size: 11px !important;
+    padding: 3px 6px !important;
+    border-radius: 4px !important;
+    margin-left: 6px !important;
+    font-weight: bold !important;
+    display: inline-block !important;
+    vertical-align: middle !important;
+    line-height: 1 !important;
+}
+
+/* Kart tasarımı için varsayılan FullCalendar etkinlik stillerini temizle */
+.fc-daygrid-event-harness {
+    margin-bottom: 8px !important;
+}
+.fc-event {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    margin-left: -2px !important;
+    margin-right: -2px !important;
+}
+
+/* Remove ugly blue focus outline from FullCalendar buttons */
+.fc .fc-button:focus,
+.fc .fc-button-primary:focus,
+.fc .fc-button:active,
+.fc .fc-button-primary:active,
+.fc .fc-button-primary:not(:disabled):active:focus,
+.fc .fc-button-primary:not(:disabled).fc-button-active:focus {
+    box-shadow: none !important;
+    outline: none !important;
+}
+.fc-event-main {
+    padding: 0 !important;
+    color: inherit !important;
+}

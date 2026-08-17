@@ -114,32 +114,51 @@ public class AppointmentsController : Controller
         return View(pagedAppointments);
     }
 
-    public IActionResult Calendar()
+    public async Task<IActionResult> Calendar()
     {
+        ViewBag.Doctors = await _doctorRepository.GetAllAsync();
         return View();
     }
 
     [HttpGet]
-    public async Task<IActionResult> GetAppointments(DateTime start, DateTime end)
+    public async Task<IActionResult> GetAppointments(DateTime start, DateTime end, int? doctorId, string? status)
     {
         var appointments = await _appointmentRepository.GetAllAsync();
         var patients = await _patientRepository.GetAllAsync();
         var doctors = await _doctorRepository.GetAllAsync();
+        var procedures = await _procedureRepository.GetAllAsync();
         
         var filtered = appointments
-            .Where(a => a.AppointmentDate >= start && a.AppointmentDate <= end)
-            .ToList();
+            .Where(a => a.AppointmentDate >= start && a.AppointmentDate <= end);
 
-        var events = filtered.Select(a => {
+        if (doctorId.HasValue && doctorId.Value > 0)
+        {
+            filtered = filtered.Where(a => a.DoctorId == doctorId.Value);
+        }
+
+        if (!string.IsNullOrEmpty(status) && status != "all")
+        {
+            filtered = filtered.Where(a => a.Status == status);
+        }
+
+        var events = filtered.ToList().Select(a => {
             var p = patients.FirstOrDefault(x => x.Id == a.PatientId);
             var d = doctors.FirstOrDefault(x => x.Id == a.DoctorId);
+            var proc = procedures.FirstOrDefault(x => x.Id == a.PatientProcedureId);
+            
             return new {
                 id = a.Id,
                 title = $"{p?.FullName} - {d?.FullName}",
                 start = a.AppointmentDate.ToString("yyyy-MM-ddTHH:mm:ss"),
                 end = a.AppointmentDate.AddMinutes(a.DurationMinutes).ToString("yyyy-MM-ddTHH:mm:ss"),
-                url = $"/Admin/Appointments/Edit/{a.Id}",
-                className = GetStatusClass(a.Status)
+                url = $"/Admin/Patients/Details/{a.PatientId}",
+                className = GetStatusClass(a.Status),
+                doctorName = d?.FullName,
+                patientName = p?.FullName,
+                procedureName = proc?.ProcedureName,
+                timeString = a.AppointmentDate.ToString("HH:mm"),
+                endTimeString = a.AppointmentDate.AddMinutes(a.DurationMinutes).ToString("HH:mm"),
+                status = a.Status
             };
         });
 

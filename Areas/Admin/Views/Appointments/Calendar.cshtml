@@ -2,14 +2,50 @@
     ViewData["Title"] = "Randevu Takvimi";
 }
 
-<div class="adm-page-header">
+<div class="adm-page-head">
     <div>
-        <h1 class="adm-page-title">
-            <i class="bi bi-calendar-range"></i> Randevu Takvimi
-        </h1>
-        <p class="adm-page-desc">Randevularınızı haftalık ve aylık görünümde yönetin.</p>
+        <h1 class="adm-title">Randevu Takvimi</h1>
     </div>
-    <div style="display: flex; gap: 10px;">
+    <div class="adm-head-actions" style="display: flex; align-items: center; gap: 15px; flex-wrap: wrap;">
+        <!-- Filters -->
+        <div style="display: flex; align-items: center; gap: 8px;">
+            <label for="filterDoctor" style="font-size: 0.85rem; color: #64748b; font-weight: 500;">Hekim:</label>
+            <select id="filterDoctor" class="adm-input" style="padding: 0.4rem 2rem 0.4rem 0.75rem; font-size: 0.85rem; height: auto;">
+                <option value="0">Tüm Hekimler</option>
+                @if (ViewBag.Doctors != null)
+                {
+                    foreach (var doctor in ViewBag.Doctors)
+                    {
+                        <option value="@doctor.Id">@doctor.FirstName @doctor.LastName</option>
+                    }
+                }
+            </select>
+            <button type="button" id="clearDoctor" title="Temizle" style="display: none; background: none; border: none; padding: 0; color: #ef4444; cursor: pointer; font-size: 1rem;">
+                <i class="bi bi-x-circle-fill"></i>
+            </button>
+        </div>
+        
+        <div style="display: flex; align-items: center; gap: 8px;">
+            <label for="filterStatus" style="font-size: 0.85rem; color: #64748b; font-weight: 500;">Durum:</label>
+            <select id="filterStatus" class="adm-input" style="padding: 0.4rem 2rem 0.4rem 0.75rem; font-size: 0.85rem; height: auto;">
+                <option value="all">Tüm Durumlar</option>
+                <option value="Scheduled">Planlandı</option>
+                <option value="Completed">Tamamlandı</option>
+                <option value="Cancelled">İptal Edildi</option>
+            </select>
+            <button type="button" id="clearStatus" title="Temizle" style="display: none; background: none; border: none; padding: 0; color: #ef4444; cursor: pointer; font-size: 1rem;">
+                <i class="bi bi-x-circle-fill"></i>
+            </button>
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 8px; margin-right: 5px; border-right: 1px solid #e2e8f0; padding-right: 15px;">
+            <label for="gotoDate" style="font-size: 0.85rem; color: #64748b; font-weight: 500;">Hafta Seç:</label>
+            <input type="week" id="gotoDate" class="adm-input" style="padding: 0.4rem 0.75rem; font-size: 0.85rem; height: auto;" />
+            <button type="button" id="clearDate" title="Temizle" style="display: none; background: none; border: none; padding: 0; color: #ef4444; cursor: pointer; font-size: 1rem;">
+                <i class="bi bi-x-circle-fill"></i>
+            </button>
+        </div>
+
         <a asp-action="Index" class="adm-btn adm-btn--secondary">
             <i class="bi bi-list-task"></i> Liste Görünümü
         </a>
@@ -24,60 +60,9 @@
 </div>
 
 @section Scripts {
-    <!-- FullCalendar CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.css" rel="stylesheet" />
-    
-    <!-- FullCalendar JS -->
-    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@@fullcalendar/core@6.1.10/locales/tr.global.min.js"></script>
-
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            var calendarEl = document.getElementById('calendar');
-            
-            var calendar = new FullCalendar.Calendar(calendarEl, {
-                locale: 'tr',
-                initialView: 'timeGridWeek', // Varsayılan görünüm Haftalık
-                headerToolbar: {
-                    left: 'prev,next today',
-                    center: 'title',
-                    right: 'dayGridMonth,timeGridWeek,timeGridDay'
-                },
-                slotMinTime: '08:00:00', // Doktorların muhtemel başlama saati
-                slotMaxTime: '20:00:00', // Doktorların muhtemel bitiş saati
-                allDaySlot: false,
-                height: 800,
-                events: '/Admin/Appointments/GetAppointments', // JSON veri kaynağı
-                eventClick: function(info) {
-                    info.jsEvent.preventDefault(); // Don't navigate immediately
-                    if (info.event.url) {
-                        window.location.href = info.event.url;
-                    }
-                }
-            });
-            
-            calendar.render();
-        });
-    </script>
-    
-    <style>
-        .fc-event {
-            cursor: pointer;
-            border: none;
-            padding: 2px 4px;
-            border-radius: 4px;
-        }
-        .fc-toolbar-title {
-            font-size: 1.25rem !important;
-            font-weight: 600;
-        }
-        .fc .fc-button-primary {
-            background-color: var(--adm-primary);
-            border-color: var(--adm-primary);
-        }
-        .fc .fc-button-primary:not(:disabled):active, .fc .fc-button-primary:not(:disabled).fc-button-active {
-            background-color: #2563eb;
-            border-color: #2563eb;
-        }
-    </style>
+    <!-- FullCalendar JS (Local) -->
+    <script src="~/lib/fullcalendar/index.global.min.js"></script>
+    <script src="~/lib/fullcalendar-core/locales/tr.global.min.js"></script>
+    <link rel="stylesheet" href="~/css/admin-calendar.css" asp-append-version="true" />
+    <script src="~/js/admin-calendar.js" asp-append-version="true"></script>
 }
