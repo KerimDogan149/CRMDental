@@ -27,14 +27,14 @@
     <StaticWebAssetEndpoint Include="_content/CRMDental/css/admin-dashboard.css">
       <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\admin-dashboard.css'))</AssetFile>
       <Selectors><![CDATA[[]]]></Selectors>
-      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-GuYBDA4TbHqTYH\u002B2TcckxTtUpA5jClGWT8Lh4DJChBg="}]]]></EndpointProperties>
-      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"2356"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022GuYBDA4TbHqTYH\u002B2TcckxTtUpA5jClGWT8Lh4DJChBg=\u0022"},{"Name":"Last-Modified","Value":"Mon, 17 Aug 2026 22:14:40 GMT"}]]]></ResponseHeaders>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-A0czG/HEBacu7p/0RnSLv5F3wjYVuzB1mFynB\u002BuyHtU="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"2747"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022A0czG/HEBacu7p/0RnSLv5F3wjYVuzB1mFynB\u002BuyHtU=\u0022"},{"Name":"Last-Modified","Value":"Mon, 17 Aug 2026 23:07:30 GMT"}]]]></ResponseHeaders>
     </StaticWebAssetEndpoint>
-    <StaticWebAssetEndpoint Include="_content/CRMDental/css/admin-dashboard.uqy02iubmp.css">
+    <StaticWebAssetEndpoint Include="_content/CRMDental/css/admin-dashboard.fp7shshm4p.css">
       <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\admin-dashboard.css'))</AssetFile>
       <Selectors><![CDATA[[]]]></Selectors>
-      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"uqy02iubmp"},{"Name":"integrity","Value":"sha256-GuYBDA4TbHqTYH\u002B2TcckxTtUpA5jClGWT8Lh4DJChBg="},{"Name":"label","Value":"_content/CRMDental/css/admin-dashboard.css"}]]]></EndpointProperties>
-      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"2356"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022GuYBDA4TbHqTYH\u002B2TcckxTtUpA5jClGWT8Lh4DJChBg=\u0022"},{"Name":"Last-Modified","Value":"Mon, 17 Aug 2026 22:14:40 GMT"}]]]></ResponseHeaders>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"fp7shshm4p"},{"Name":"integrity","Value":"sha256-A0czG/HEBacu7p/0RnSLv5F3wjYVuzB1mFynB\u002BuyHtU="},{"Name":"label","Value":"_content/CRMDental/css/admin-dashboard.css"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"2747"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022A0czG/HEBacu7p/0RnSLv5F3wjYVuzB1mFynB\u002BuyHtU=\u0022"},{"Name":"Last-Modified","Value":"Mon, 17 Aug 2026 23:07:30 GMT"}]]]></ResponseHeaders>
     </StaticWebAssetEndpoint>
     <StaticWebAssetEndpoint Include="_content/CRMDental/css/admin-doctors.css">
       <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\admin-doctors.css'))</AssetFile>
@@ -48,17 +48,29 @@
       <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"xovwmue3dg"},{"Name":"integrity","Value":"sha256-j\u002BlagE/5D\u002B/c2pCkZy9oecJRoSf0uoh8FH2lS7HYtNk="},{"Name":"label","Value":"_content/CRMDental/css/admin-doctors.css"}]]]></EndpointProperties>
       <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"1744"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022j\u002BlagE/5D\u002B/c2pCkZy9oecJRoSf0uoh8FH2lS7HYtNk=\u0022"},{"Name":"Last-Modified","Value":"Mon, 17 Aug 2026 15:32:38 GMT"}]]]></ResponseHeaders>
     </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/CRMDental/css/admin-responsive.css">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\admin-responsive.css'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-uX4HlsK3/kuM\u002BCq2oNNyi9U5PXueVM7p\u002Bfhlb9OBmOk="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"26254"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022uX4HlsK3/kuM\u002BCq2oNNyi9U5PXueVM7p\u002Bfhlb9OBmOk=\u0022"},{"Name":"Last-Modified","Value":"Tue, 18 Aug 2026 00:19:27 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/CRMDental/css/admin-responsive.v6htxhyn9g.css">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\admin-responsive.css'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"v6htxhyn9g"},{"Name":"integrity","Value":"sha256-uX4HlsK3/kuM\u002BCq2oNNyi9U5PXueVM7p\u002Bfhlb9OBmOk="},{"Name":"label","Value":"_content/CRMDental/css/admin-responsive.css"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"26254"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022uX4HlsK3/kuM\u002BCq2oNNyi9U5PXueVM7p\u002Bfhlb9OBmOk=\u0022"},{"Name":"Last-Modified","Value":"Tue, 18 Aug 2026 00:19:27 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
     <StaticWebAssetEndpoint Include="_content/CRMDental/css/admin.css">
       <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\admin.css'))</AssetFile>
       <Selectors><![CDATA[[]]]></Selectors>
-      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-bTA3zmP5tcMy7M8lv\u002BDEJnJtU3XeOlI820eYypSGDP0="}]]]></EndpointProperties>
-      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"53655"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022bTA3zmP5tcMy7M8lv\u002BDEJnJtU3XeOlI820eYypSGDP0=\u0022"},{"Name":"Last-Modified","Value":"Mon, 10 Aug 2026 01:07:27 GMT"}]]]></ResponseHeaders>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-DBQUNvRdqNGjVOXgtyhBeACEGuEXocKZXQCZTHQpxDo="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"54016"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022DBQUNvRdqNGjVOXgtyhBeACEGuEXocKZXQCZTHQpxDo=\u0022"},{"Name":"Last-Modified","Value":"Tue, 18 Aug 2026 00:11:12 GMT"}]]]></ResponseHeaders>
     </StaticWebAssetEndpoint>
-    <StaticWebAssetEndpoint Include="_content/CRMDental/css/admin.dcb0bjqhtn.css">
+    <StaticWebAssetEndpoint Include="_content/CRMDental/css/admin.k0uwgjhdv6.css">
       <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\admin.css'))</AssetFile>
       <Selectors><![CDATA[[]]]></Selectors>
-      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"dcb0bjqhtn"},{"Name":"integrity","Value":"sha256-bTA3zmP5tcMy7M8lv\u002BDEJnJtU3XeOlI820eYypSGDP0="},{"Name":"label","Value":"_content/CRMDental/css/admin.css"}]]]></EndpointProperties>
-      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"53655"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022bTA3zmP5tcMy7M8lv\u002BDEJnJtU3XeOlI820eYypSGDP0=\u0022"},{"Name":"Last-Modified","Value":"Mon, 10 Aug 2026 01:07:27 GMT"}]]]></ResponseHeaders>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"k0uwgjhdv6"},{"Name":"integrity","Value":"sha256-DBQUNvRdqNGjVOXgtyhBeACEGuEXocKZXQCZTHQpxDo="},{"Name":"label","Value":"_content/CRMDental/css/admin.css"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"54016"},{"Name":"Content-Type","Value":"text/css"},{"Name":"ETag","Value":"\u0022DBQUNvRdqNGjVOXgtyhBeACEGuEXocKZXQCZTHQpxDo=\u0022"},{"Name":"Last-Modified","Value":"Tue, 18 Aug 2026 00:11:12 GMT"}]]]></ResponseHeaders>
     </StaticWebAssetEndpoint>
     <StaticWebAssetEndpoint Include="_content/CRMDental/css/site.4w5unf5h4v.css">
       <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\site.css'))</AssetFile>
@@ -96,17 +108,17 @@
       <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-vjlHmdM852CidhWzL1raDkazJN4j1PdkyUMgXWZWeBQ="}]]]></EndpointProperties>
       <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"16590"},{"Name":"Content-Type","Value":"text/javascript"},{"Name":"ETag","Value":"\u0022vjlHmdM852CidhWzL1raDkazJN4j1PdkyUMgXWZWeBQ=\u0022"},{"Name":"Last-Modified","Value":"Mon, 17 Aug 2026 13:50:38 GMT"}]]]></ResponseHeaders>
     </StaticWebAssetEndpoint>
+    <StaticWebAssetEndpoint Include="_content/CRMDental/js/admin-calendar.btfpeirie7.js">
+      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\js\admin-calendar.js'))</AssetFile>
+      <Selectors><![CDATA[[]]]></Selectors>
+      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"btfpeirie7"},{"Name":"integrity","Value":"sha256-T6LJaVbRQS9KUsOsMl4f9b6DNcg2JNUsDJXAsySGrI8="},{"Name":"label","Value":"_content/CRMDental/js/admin-calendar.js"}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"11896"},{"Name":"Content-Type","Value":"text/javascript"},{"Name":"ETag","Value":"\u0022T6LJaVbRQS9KUsOsMl4f9b6DNcg2JNUsDJXAsySGrI8=\u0022"},{"Name":"Last-Modified","Value":"Mon, 17 Aug 2026 23:59:57 GMT"}]]]></ResponseHeaders>
+    </StaticWebAssetEndpoint>
     <StaticWebAssetEndpoint Include="_content/CRMDental/js/admin-calendar.js">
       <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\js\admin-calendar.js'))</AssetFile>
       <Selectors><![CDATA[[]]]></Selectors>
-      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-eGdUHfSG5euhPpufnms7a3SS4abW/snP6uCBXftaMRA="}]]]></EndpointProperties>
-      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"9600"},{"Name":"Content-Type","Value":"text/javascript"},{"Name":"ETag","Value":"\u0022eGdUHfSG5euhPpufnms7a3SS4abW/snP6uCBXftaMRA=\u0022"},{"Name":"Last-Modified","Value":"Mon, 17 Aug 2026 19:58:46 GMT"}]]]></ResponseHeaders>
-    </StaticWebAssetEndpoint>
-    <StaticWebAssetEndpoint Include="_content/CRMDental/js/admin-calendar.ogrq75fs7u.js">
-      <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\js\admin-calendar.js'))</AssetFile>
-      <Selectors><![CDATA[[]]]></Selectors>
-      <EndpointProperties><![CDATA[[{"Name":"fingerprint","Value":"ogrq75fs7u"},{"Name":"integrity","Value":"sha256-eGdUHfSG5euhPpufnms7a3SS4abW/snP6uCBXftaMRA="},{"Name":"label","Value":"_content/CRMDental/js/admin-calendar.js"}]]]></EndpointProperties>
-      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"max-age=31536000, immutable"},{"Name":"Content-Length","Value":"9600"},{"Name":"Content-Type","Value":"text/javascript"},{"Name":"ETag","Value":"\u0022eGdUHfSG5euhPpufnms7a3SS4abW/snP6uCBXftaMRA=\u0022"},{"Name":"Last-Modified","Value":"Mon, 17 Aug 2026 19:58:46 GMT"}]]]></ResponseHeaders>
+      <EndpointProperties><![CDATA[[{"Name":"integrity","Value":"sha256-T6LJaVbRQS9KUsOsMl4f9b6DNcg2JNUsDJXAsySGrI8="}]]]></EndpointProperties>
+      <ResponseHeaders><![CDATA[[{"Name":"Accept-Ranges","Value":"bytes"},{"Name":"Cache-Control","Value":"no-cache"},{"Name":"Content-Length","Value":"11896"},{"Name":"Content-Type","Value":"text/javascript"},{"Name":"ETag","Value":"\u0022T6LJaVbRQS9KUsOsMl4f9b6DNcg2JNUsDJXAsySGrI8=\u0022"},{"Name":"Last-Modified","Value":"Mon, 17 Aug 2026 23:59:57 GMT"}]]]></ResponseHeaders>
     </StaticWebAssetEndpoint>
     <StaticWebAssetEndpoint Include="_content/CRMDental/js/admin-doctors.4op2ybjcvz.js">
       <AssetFile>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\js\admin-doctors.js'))</AssetFile>

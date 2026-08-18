@@ -77,7 +77,7 @@
                        placeholder="Telefon Ara..." inputmode="tel" autocomplete="off" />
             </div>
 
-            <div style="display: flex; gap: 0.5rem; margin-left: auto;">
+            <div class="adm-toolbar-actions">
                 <button type="submit" class="adm-btn adm-btn--primary">
                     <i class="bi bi-funnel" aria-hidden="true"></i> Filtrele
                 </button>
@@ -143,7 +143,10 @@
                             }
                         </td>
 
-                        <td class="adm-cell-center" data-label="Yaş" class="adm-cell-muted">
+                        @* Two class attributes on one element: the browser keeps the
+                           first and silently drops the second, so adm-cell-muted was
+                           never applied. Merged. *@
+                        <td class="adm-cell-center adm-cell-muted" data-label="Yaş">
                             @if (age is not null)
                             {
                                 <text>@age</text>
@@ -154,13 +157,15 @@
                             }
                         </td>
 
-                        <td class="adm-cell-center" data-label="Kayıt Tarihi" class="adm-cell-muted">
+                        <td class="adm-cell-center adm-cell-muted" data-label="Kayıt Tarihi">
                             <time datetime="@item.CreatedAt.ToString("s", CultureInfo.InvariantCulture)">
                                 @item.CreatedAt.ToString("dd.MM.yyyy", tr)
                             </time>
                         </td>
 
-                        <td class="adm-cell-center" data-label="İşlem" style="white-space: nowrap;">
+                        @* white-space: nowrap kept three buttons on one line, which is
+                           wider than a phone card; adm-cell-actions lets them wrap. *@
+                        <td class="adm-cell-center adm-cell-actions" data-label="İşlem">
                             <span class="adm-actions" style="justify-content: center;">
                                 <a asp-action="Edit" asp-route-id="@item.Id" class="adm-btn adm-btn--warning">
                                     <i class="bi bi-pencil" aria-hidden="true"></i> Düzenle

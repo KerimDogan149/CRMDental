@@ -30,7 +30,7 @@
                 <input type="search" id="searchName" name="searchName" value="@searchName" placeholder="İşlem adı ara…" autocomplete="off" />
             </div>
 
-            <div style="display: flex; gap: 0.5rem; margin-left: auto;">
+            <div class="adm-toolbar-actions">
                 <button type="submit" class="adm-btn adm-btn--primary">
                     <i class="bi bi-funnel" aria-hidden="true"></i> Filtrele
                 </button>
@@ -58,8 +58,8 @@
                     foreach (var item in Model)
                     {
                         <tr>
-                            <td><strong>@item.Name</strong></td>
-                            <td style="text-align: center;">
+                            <td class="adm-cell-name" data-label="İşlem Adı"><strong>@item.Name</strong></td>
+                            <td class="adm-cell-actions" data-label="İşlemler" style="text-align: center;">
                                 <span class="adm-actions" style="justify-content: center;">
                                     <a asp-action="Edit" asp-route-id="@item.Id" class="adm-btn adm-btn--warning">
                                         <i class="bi bi-pencil" aria-hidden="true"></i> Düzenle
@@ -75,7 +75,15 @@
                 else
                 {
                     <tr>
-                        <td colspan="2" style="text-align: center; padding: 2rem;">Henüz işlem türü eklenmemiş.</td>
+                        @* adm-table-empty keeps this cell out of the label/value card
+                           treatment that admin.css applies below 860px. *@
+                        <td colspan="2" class="adm-table-empty">
+                            <div class="adm-empty-state">
+                                <i class="bi bi-bandaid" aria-hidden="true"></i>
+                                <h3>Henüz işlem türü yok</h3>
+                                <p>Randevulara işlem bağlayabilmek için en az bir işlem türü ekleyin.</p>
+                            </div>
+                        </td>
                     </tr>
                 }
             </tbody>

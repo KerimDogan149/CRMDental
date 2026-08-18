@@ -1393,7 +1393,12 @@ select.adm-input {
     }
 }
 
-@media (max-width: 860px) {
+/* 640px, not 860px: measured at 768px, a card row spreads its label and value
+   to opposite edges of a ~1000px-wide card, which visually disconnects the
+   pair and stretches one appointment over most of a tablet screen. Between
+   640px and 860px the real table in its scroll wrapper is far more scannable,
+   so the card fallback is reserved for phones. */
+@media (max-width: 640px) {
 
     /* Below this width the table stops being a table and each row becomes a
        card. Header cells are hidden and re-introduced per cell via

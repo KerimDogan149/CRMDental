@@ -38,7 +38,12 @@
             display: flex;
             align-items: center;
             justify-content: center;
+            /* 100vh on mobile is the viewport WITHOUT the browser chrome, so a
+               100vh body is taller than the visible area and the card sits
+               partly under the URL bar. dvh tracks the real height; the vh
+               line stays as the fallback for browsers that lack dvh. */
             min-height: 100vh;
+            min-height: 100dvh;
             /* Keeps the card off the notch/home-indicator on iOS. */
             padding: max(1.25rem, env(safe-area-inset-top)) 1.25rem max(1.25rem, env(safe-area-inset-bottom));
             margin: 0;

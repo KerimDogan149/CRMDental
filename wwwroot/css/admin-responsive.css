@@ -1,0 +1,971 @@
+/* ==========================================================================
+   ADMIN RESPONSIVE LAYER
+
+   Loaded AFTER admin.css so equal-specificity rules here win. admin.css
+   already carries the big structural switches (detail grid at 1024px, the
+   table -> card flip at 860px, the odontogram fallback at 480px); this file
+   fills the gaps that were left and holds the responsive rules for the
+   blocks that were previously written as inline styles in the views.
+
+   Breakpoint ladder used across the admin area:
+     1200px  small laptop
+     1024px  tablet landscape   (detail/sidebar layouts collapse)
+      860px  data tables become cards
+      768px  tablet portrait    (two-column forms collapse)
+      560px  phone              (actions go full width)
+      400px  small phone        (tightest padding)
+
+   Tested against the widths the guideline set calls for: 320, 375, 414,
+   768, 1024, 1440.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   0. OVERFLOW GUARDS
+
+   site.css sets `overflow-x: clip` on <body>, which HIDES sideways overflow
+   rather than fixing it — content simply gets cut off with no scrollbar to
+   reveal it. Every rule below removes a real source of overflow so nothing
+   has to be clipped in the first place.
+
+   The `min-width: 0` declarations matter because a grid/flex item defaults
+   to `min-width: auto`, i.e. it refuses to shrink below its content. A long
+   patient name or a wide table inside one is enough to push the whole page.
+   -------------------------------------------------------------------------- */
+.admin-content,
+.admin-main,
+.adm-card,
+.adm-detail > *,
+.adm-details-layout > *,
+.adm-form-grid > *,
+.adm-fields > *,
+.adm-field,
+.adm-form-row {
+    min-width: 0;
+}
+
+/* A table is the one element that legitimately needs to be wider than the
+   viewport, so its wrapper is the only place sideways scrolling is allowed. */
+.adm-table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+}
+
+/* Long unbroken strings — e-mail addresses, TC numbers, notes typed without
+   spaces — must wrap rather than widen their column. */
+.adm-info-value,
+.adm-timeline-desc,
+.adm-person-name,
+.adm-field dd {
+    overflow-wrap: anywhere;
+}
+
+/* In card mode a cell is as narrow as the phone, so values must wrap. */
+@media (max-width: 640px) {
+    .adm-table td {
+        overflow-wrap: anywhere;
+    }
+}
+
+/* In table mode the wrapper scrolls horizontally, so a cell should size to its
+   content instead of wrapping. Measured at 768px, "19.08.2026" was breaking
+   after "19.08.202" and pushing the row to 126px tall. */
+@media (min-width: 641px) {
+    .adm-table tbody td {
+        white-space: nowrap;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   1. TOUCH TARGETS
+
+   `pointer: coarse` is the semantically correct test — a 1024px tablet is
+   finger-driven while a 900px desktop window is not, so width alone gets both
+   cases wrong. It is OR'd with a width query for two reasons: some Windows
+   touch laptops report `pointer: fine` with only `any-pointer: coarse`, and a
+   desktop window narrowed to phone width loses nothing by having comfortable
+   controls.
+
+   Every size below was measured in Chrome rather than guessed; the values in
+   the comments are what the control rendered at before the fix.
+   -------------------------------------------------------------------------- */
+@media (pointer: coarse), (max-width: 768px) {
+
+    .adm-btn,          /* 38px */
+    .adm-page,         /* 38px */
+    .adm-filter,       /* 38px */
+    .adm-back,
+    .adm-day,          /* 34px */
+    .admin-nav-link,   /* 36px */
+    .admin-logout-btn, /* 32px */
+    .admin-brand,      /* 35px */
+    .btn-view-all {    /* 42px */
+        min-height: 44px;
+    }
+
+    .adm-icon-btn {
+        width: 44px;
+        height: 44px;
+    }
+
+    .adm-kebab-btn {
+        min-width: 44px;
+        min-height: 44px;
+    }
+
+    /* Form controls. 0.65rem padding + a 1rem line box lands at 43px, and the
+       calendar's filter controls carry inline padding that puts them at 33px.
+       min-height beats an inline `height: auto`, so no !important is needed.
+       textarea.adm-input keeps its 90px floor from admin.css on specificity. */
+    .adm-input,
+    .adm-search input,
+    .adm-search select {
+        min-height: 44px;
+    }
+
+    /* TomSelect builds its own control element; the inner caret input is only
+       18px but is not the hit target, the control is. */
+    .ts-wrapper:not(.locked) .ts-control {
+        min-height: 44px;
+    }
+
+    /* Bare tel:/mailto: links. The one in the patient sidebar was a 19px line
+       box — the smallest target in the whole admin area. Tables already use
+       .adm-phone-link, which carries its own 44px floor. */
+    .adm-info-value a,
+    .adm-table td a[href] {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+    }
+
+    /* FullCalendar ships its own buttons at 33-34px. */
+    .fc .fc-button {
+        min-height: 44px;
+    }
+
+    /* Adjacent targets need >= 8px between them so a thumb cannot hit two. */
+    .adm-actions,
+    .adm-head-actions,
+    .adm-dialog-actions,
+    .adm-timeline-actions {
+        gap: 0.6rem;
+    }
+}
+
+/* Kills the 300ms tap delay without disabling pinch-zoom on the page. */
+.adm-btn,
+.adm-icon-btn,
+.adm-page,
+.adm-filter,
+.adm-day,
+.adm-switch,
+.adm-tooth,
+.adm-kebab-btn,
+.admin-nav-link {
+    touch-action: manipulation;
+}
+
+/* --------------------------------------------------------------------------
+   2. PAGE SHELL
+
+   The layout jumped straight from 2rem side padding to 1rem at 560px, so
+   tablets got desktop gutters on a much narrower canvas. This adds the two
+   missing steps.
+   -------------------------------------------------------------------------- */
+@media (max-width: 1024px) {
+    .admin-content {
+        padding: 2rem 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .admin-content {
+        padding: 1.75rem 1.15rem;
+    }
+
+    .adm-card-pad {
+        padding: 1.25rem;
+    }
+}
+
+@media (max-width: 400px) {
+    .admin-content {
+        padding: 1.25rem 0.85rem;
+    }
+
+    .adm-card-pad {
+        padding: 1rem;
+    }
+
+    .adm-title {
+        font-size: 1.15rem;
+    }
+}
+
+/* The topbar is two rows below 900px, so a `position: sticky` element that
+   offsets by the desktop 64px slides under it. */
+@media (max-width: 1024px) {
+    .adm-side {
+        position: static;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   2b. TOPBAR
+
+   The bar only started wrapping at 900px, but its own min-content width is
+   roughly 1500px for a Yönetici (brand + six nav links + "Sistem
+   Kullanıcıları" + the greeting + logout). That means it overflowed on every
+   laptop and tablet between 900px and ~1500px — the exact range the previous
+   rules assumed was safe.
+
+   Fixed in three stages instead of one hard breakpoint:
+     1. the nav is allowed to shrink and scroll, so it can never push the bar
+        wider than the viewport at any width;
+     2. secondary chrome (the greeting, then link labels) drops out as space
+        runs short;
+     3. below 900px the existing two-row treatment in the layout takes over.
+   -------------------------------------------------------------------------- */
+.admin-topbar {
+    /* Without this the bar itself becomes as wide as its content and the
+       whole page scrolls sideways with it. */
+    max-width: 100%;
+}
+
+.admin-topbar-left {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.admin-topbar-right {
+    flex: 0 0 auto;
+}
+
+.admin-nav {
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+
+    /* Scroll affordance. Measured in Chrome, the six nav labels need 815px and
+       only fit whole at >= 1600px; at 1280-1440 the row is clipped by 76-206px.
+       Scrolling prevents the page from breaking, but a silently clipped nav is
+       a discoverability problem, so the edges are shadowed.
+
+       The classic CSS-only scroll-shadow: two `local` cover gradients scroll
+       with the content and hide the two `scroll` shadows underneath, so each
+       shadow only appears on the side that actually has content off-screen.
+       No JS, and it stays correct as labels or roles change. */
+    background:
+        linear-gradient(to right, #fff 35%, rgba(255, 255, 255, 0)) left center / 28px 100% no-repeat local,
+        linear-gradient(to left, #fff 35%, rgba(255, 255, 255, 0)) right center / 28px 100% no-repeat local,
+        radial-gradient(farthest-side at 0 50%, rgba(15, 23, 42, 0.16), rgba(15, 23, 42, 0)) left center / 12px 100% no-repeat scroll,
+        radial-gradient(farthest-side at 100% 50%, rgba(15, 23, 42, 0.16), rgba(15, 23, 42, 0)) right center / 12px 100% no-repeat scroll;
+}
+
+.admin-nav::-webkit-scrollbar {
+    display: none;
+}
+
+/* Keyboard users must still be able to reach a link scrolled out of view. */
+.admin-nav-link:focus-visible {
+    outline: 2px solid var(--clr-accent);
+    outline-offset: -2px;
+}
+
+.admin-nav-link {
+    flex: 0 0 auto;
+}
+
+@media (max-width: 1400px) {
+
+    .admin-topbar {
+        padding: 0 1.25rem;
+    }
+
+    .admin-topbar-left,
+    .admin-topbar-right {
+        gap: 1rem;
+    }
+}
+
+/* Claws back ~60px of the clipped range before anything has to be hidden. */
+@media (max-width: 1550px) {
+    .admin-nav {
+        gap: 0.1rem;
+    }
+
+    .admin-nav-link {
+        padding: 0.4rem 0.55rem;
+    }
+}
+
+@media (max-width: 1180px) {
+
+    /* The greeting is the first thing to go: the avatar already says who is
+       signed in and the logout button is right beside it. */
+    .admin-user-info span {
+        display: none;
+    }
+
+    .admin-nav-link {
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 1000px) {
+
+    /* Labels drop, icons stay — with an accessible name kept via title/aria
+       on the anchors in the layout. */
+    .admin-topbar-right .admin-nav-link {
+        padding: 0.4rem 0.7rem;
+    }
+
+    .admin-topbar-right .admin-nav-link .nav-label {
+        display: none;
+    }
+}
+
+@media (max-width: 560px) {
+
+    /* Last label to go. Both the title and aria-label stay, so the control
+       keeps its name for screen readers and on hover. */
+    .admin-logout-btn .btn-label {
+        display: none;
+    }
+
+    .admin-logout-btn {
+        padding: 0.4rem 0.75rem;
+    }
+}
+
+/* Below 900px the layout's own rules wrapped the bar with flexbox, which put
+   the brand alone on row 1 (with a wide empty gap to its right), the nav on
+   row 2 and the account controls on row 3 — three rows, ~155px of chrome on a
+   375px phone, measured in Chrome.
+   A two-row grid seats the brand and the account controls on the same line and
+   gives the scrolling nav the row underneath. */
+@media (max-width: 900px) {
+    .admin-topbar {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        grid-template-areas:
+            "brand actions"
+            "nav   nav";
+        align-items: center;
+        column-gap: 0.75rem;
+        row-gap: 0.35rem;
+    }
+
+    /* `display: contents` promotes the brand and the nav to grid items of the
+       bar itself. The wrapper is a presentational <div> with no semantics, so
+       removing its own box costs nothing in the accessibility tree. */
+    .admin-topbar-left {
+        display: contents;
+    }
+
+    .admin-brand {
+        grid-area: brand;
+    }
+
+    .admin-nav {
+        grid-area: nav;
+    }
+
+    .admin-topbar-right {
+        grid-area: actions;
+        justify-self: end;
+        margin-left: 0;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   3. TOOLBARS / FILTER BARS
+
+   Every list page uses the same shape: N search fields, then an action group
+   that was pushed right with an inline `margin-left: auto`. Below 560px the
+   bar stacks and that action group goes full width instead of clinging to
+   the right edge of a wrapped row.
+   -------------------------------------------------------------------------- */
+.adm-toolbar-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-left: auto;
+}
+
+/* The `max-width: 250px` / `flex: 1 1 200px` on each search field is written
+   inline in the views, and an inline declaration outranks any selector here.
+   `!important` in an author stylesheet is the one thing that does outrank it,
+   so it is used deliberately and only inside these media queries — the
+   desktop sizing is left exactly as the views specify it. */
+@media (max-width: 768px) {
+    .adm-toolbar .adm-search {
+        max-width: none !important;
+    }
+}
+
+@media (max-width: 560px) {
+    .adm-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 0.85rem;
+    }
+
+    .adm-toolbar .adm-search {
+        flex: 1 1 auto !important;
+        max-width: none !important;
+        width: 100%;
+    }
+
+    .adm-toolbar-actions {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .adm-toolbar-actions .adm-btn {
+        flex: 1;
+        justify-content: center;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   4. DATA TABLES
+
+   admin.css flips rows into cards at 860px. Two things it did not cover:
+   action clusters that are too wide for a phone card, and the pagination
+   strip.
+   -------------------------------------------------------------------------- */
+/* A cell can be both centred and an action cell: the action class is carried
+   only for the card-mode treatment below 860px, so centring must still win at
+   desktop widths. */
+.adm-table td.adm-cell-center.adm-cell-actions {
+    text-align: center;
+}
+
+@media (max-width: 860px) {
+
+    /* These rode along in admin.css's card block, which now starts at
+       640px. They are about a narrow viewport rather than the card layout, so
+       they keep their original 860px threshold here. */
+    .adm-page-empty {
+        padding: 4rem 1.5rem;
+    }
+
+    .adm-toolbar {
+        padding: 0.85rem 1rem;
+    }
+
+    .adm-pagination {
+        justify-content: center;
+        padding: 0.85rem 1rem;
+    }
+}
+
+@media (max-width: 640px) {
+
+    /* Card mode only. Left at 860px this stacked the two action buttons in a
+       real table row and pushed every row to 126px tall at 700-860px. */
+    .adm-actions {
+        flex-wrap: wrap;
+    }
+
+    /* Every cell in card mode is a label/value flex row; without this the
+       value column cannot shrink and long values push the card wider. */
+    .adm-table tbody td > * {
+        min-width: 0;
+    }
+}
+
+@media (max-width: 560px) {
+
+    /* Three stacked action buttons (Düzenle / İncele / Sil) do not fit side
+       by side at 375px, so they share the row evenly instead of overflowing. */
+    .adm-cell-actions .adm-actions {
+        width: 100%;
+    }
+
+    .adm-cell-actions .adm-btn {
+        flex: 1 1 auto;
+        justify-content: center;
+    }
+
+    .adm-pagination {
+        padding: 1rem 0.85rem;
+    }
+
+    .adm-pages {
+        justify-content: center;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   5. FORMS
+
+   `.adm-form-2col` replaces the hardcoded inline `grid-template-columns:
+   1fr 1fr` on the appointment forms. The important part is `.adm-span-2`:
+   the old markup used `grid-column: span 2`, which in a collapsed
+   single-column grid creates an *implicit* second column and overflows the
+   card. `1 / -1` spans whatever the grid actually has.
+   -------------------------------------------------------------------------- */
+.adm-form-2col {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+.adm-span-2 {
+    grid-column: 1 / -1;
+}
+
+/* Form shell padding: 3rem side padding on a 375px phone left ~250px of
+   usable width. */
+.adm-form-shell {
+    padding: 2.5rem 3rem;
+}
+
+@media (max-width: 900px) {
+    .adm-form-shell {
+        padding: 1.75rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .adm-form-2col {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.15rem;
+    }
+}
+
+@media (max-width: 560px) {
+    .adm-form-shell {
+        padding: 1.25rem 1rem;
+    }
+}
+
+/* A control paired with a button on the same line (date + lookup, procedure
+   select + "İşlem Planlanmadı"). Wraps instead of squeezing the control. */
+.adm-pair {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+
+.adm-pair > .adm-pair-grow {
+    flex: 1 1 200px;
+    min-width: 0;
+}
+
+.adm-pair > .adm-btn {
+    flex: 0 0 auto;
+}
+
+@media (max-width: 560px) {
+    .adm-pair > .adm-btn {
+        flex: 1 1 100%;
+        justify-content: center;
+    }
+}
+
+/* Card pairs (Users/Edit) — `minmax(350px, 1fr)` is wider than a 375px
+   phone's content box, so the track overflowed. `min()` caps the floor at
+   the available width. */
+.adm-card-pair {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(350px, 100%), 1fr));
+    gap: 1.5rem;
+    align-items: start;
+}
+
+/* Stacked-field forms (Users create/edit) share this. */
+.adm-field-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+@media (max-width: 560px) {
+    .adm-form-actions {
+        margin-top: 1.25rem;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   6. DASHBOARD
+   -------------------------------------------------------------------------- */
+.dash-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.dash-split {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+@media (max-width: 1100px) {
+    .dash-split {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 560px) {
+    .dash-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.75rem;
+        margin-bottom: 1.5rem;
+    }
+
+    /* At two-up the icon + number + label no longer fit on one line. */
+    .dash-stats .adm-card {
+        flex-direction: column;
+        align-items: flex-start !important;
+        gap: 0.6rem !important;
+        padding: 1rem !important;
+    }
+}
+
+@media (max-width: 380px) {
+    .dash-stats {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* --------------------------------------------------------------------------
+   7. PATIENT DETAILS — timeline
+   -------------------------------------------------------------------------- */
+.adm-timeline-header {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.adm-timeline-actions {
+    flex-wrap: wrap;
+}
+
+/* Padding used to be inline on every card, which no media query could reach. */
+.adm-timeline-content {
+    padding: 1.25rem;
+}
+
+/* Title block on the left, status badge + kebab on the right. Without wrap the
+   two blocks fight for a ~230px card on a phone. */
+.adm-timeline-cardhead {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+}
+
+.adm-timeline-cardhead > *:first-child {
+    flex: 1 1 200px;
+    min-width: 0;
+}
+
+/* Replaces the inline `repeat(4, 1fr)` on appointment cards: four fixed
+   columns meant ~70px each once the layout stacked on a phone. */
+.adm-appt-meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+    gap: 1rem;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    background-color: #f8fafc;
+    border: 1px solid #f1f5f9;
+    border-radius: 6px;
+}
+
+.adm-appt-meta-note {
+    grid-column: 1 / -1;
+    margin-top: 0.5rem;
+    padding-top: 1rem;
+    border-top: 1px dashed #e2e8f0;
+}
+
+@media (max-width: 640px) {
+    .adm-timeline-container {
+        padding: 1rem;
+    }
+
+    /* Rail, marker and indent shrink together — moving one alone leaves the
+       dot floating off the line. */
+    .adm-timeline::before {
+        left: 14px;
+    }
+
+    .adm-timeline-item {
+        padding-left: 2.4rem;
+    }
+
+    .adm-timeline-marker {
+        width: 30px;
+        height: 30px;
+        font-size: 0.85rem;
+    }
+
+    .adm-timeline-actions {
+        width: 100%;
+    }
+
+    .adm-timeline-actions .adm-btn {
+        flex: 1;
+        justify-content: center;
+    }
+
+    .adm-timeline-content {
+        padding: 1rem;
+    }
+
+    .adm-appt-meta {
+        padding: 0.85rem;
+        gap: 0.85rem;
+    }
+}
+
+@media (max-width: 420px) {
+    .adm-timeline-item {
+        padding-left: 0;
+    }
+
+    /* Below this width an indented card is unreadable, so the marker moves
+       above the card and the rail is dropped rather than left dangling. */
+    .adm-timeline::before {
+        display: none;
+    }
+
+    .adm-timeline-marker {
+        position: static;
+        margin-bottom: 0.6rem;
+    }
+}
+
+/* Patient sidebar: full width above the main column below 900px (admin.css),
+   so the avatar block should not stay locked to a 280px reading measure. */
+@media (max-width: 900px) {
+    .adm-details-sidebar .adm-card {
+        padding: 1.25rem;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   8. DIALOGS
+
+   admin.css declares `.adm-dialog` twice and the later block wins with
+   `width: 100%; max-width: 500px`, which on a 360px phone puts the dialog
+   edge-to-edge. `min()` keeps a gutter at every width.
+   -------------------------------------------------------------------------- */
+.adm-dialog {
+    width: min(500px, calc(100vw - 2rem));
+    max-width: none;
+    max-height: calc(100dvh - 2rem);
+    overflow-y: auto;
+}
+
+/* Short confirmation dialogs. Previously carried fixed pixel widths inline
+   (380px / 400px), which beat every media query. */
+.adm-dialog--sm {
+    width: min(420px, calc(100vw - 2rem));
+}
+
+.adm-dialog-scroll {
+    max-height: min(320px, 45dvh);
+    overflow-y: auto;
+}
+
+/* Button row nested inside .adm-dialog-body — no padding of its own. */
+.adm-confirm-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.adm-confirm-actions .adm-btn {
+    flex: 1 1 130px;
+    justify-content: center;
+}
+
+@media (max-width: 480px) {
+    .adm-dialog {
+        width: calc(100vw - 1.5rem);
+    }
+
+    .adm-dialog-body {
+        padding: 1.25rem 1rem;
+    }
+
+    /* column-reverse puts the confirming action on top, matching the
+       .adm-form-actions treatment admin.css already uses on phones. Padding is
+       left alone: this class is used both as a sibling of .adm-dialog-body
+       (where it supplies its own padding) and nested inside it. */
+    .adm-dialog-actions {
+        flex-direction: column-reverse;
+        gap: 0.5rem;
+    }
+
+    .adm-dialog-actions .adm-btn {
+        width: 100%;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   9. CALENDAR
+
+   FullCalendar renders a seven-column week grid; at 375px each day is ~45px
+   and the appointment cards inside it are illegible. The JS drops to a
+   single-day view below 768px — these rules make the chrome around it fit.
+   -------------------------------------------------------------------------- */
+.cal-filters {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.cal-filter {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cal-filter > select,
+.cal-filter > input {
+    min-width: 0;
+}
+
+@media (max-width: 900px) {
+    .fc .fc-toolbar {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .fc .fc-toolbar-title {
+        font-size: 1.05rem !important;
+    }
+
+    .fc .fc-button {
+        padding: 0.35rem 0.6rem;
+        font-size: 0.82rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .cal-filters {
+        width: 100%;
+        gap: 0.75rem;
+    }
+
+    .cal-filter {
+        flex: 1 1 100%;
+    }
+
+    /* The divider only reads as a divider on one line. */
+    .cal-filter--divided {
+        border-right: none !important;
+        padding-right: 0 !important;
+        margin-right: 0 !important;
+    }
+
+    .cal-filter > select,
+    .cal-filter > input {
+        flex: 1;
+    }
+
+    .cal-shell {
+        padding: 0.85rem !important;
+    }
+
+    /* Last resort: if a view still renders wider than the phone, it scrolls
+       inside the card instead of moving the page. */
+    .cal-shell > #calendar {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
+@media (max-width: 560px) {
+    .fc .fc-toolbar {
+        justify-content: center;
+    }
+
+    .fc .fc-toolbar-chunk {
+        display: flex;
+        justify-content: center;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   10. KEBAB MENU
+
+   Anchored to the right edge of its button, so on a card that sits near the
+   viewport edge the 140px panel used to hang off-screen.
+   -------------------------------------------------------------------------- */
+@media (max-width: 480px) {
+    .adm-kebab-dropdown {
+        right: 0;
+        min-width: 160px;
+        max-width: calc(100vw - 2.5rem);
+    }
+}
+
+/* --------------------------------------------------------------------------
+   11. ACCESS DENIED / EMPTY STATES
+   -------------------------------------------------------------------------- */
+.adm-notice {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 60vh;
+    min-height: 60dvh;
+    text-align: center;
+    padding: 2rem 1rem;
+}
+
+.adm-notice-icon {
+    font-size: clamp(3.5rem, 12vw, 6rem);
+    line-height: 1;
+    color: #ef4444;
+    margin-bottom: 1.5rem;
+}
+
+.adm-notice-title {
+    font-size: clamp(1.5rem, 6vw, 2.5rem);
+    color: #0f172a;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+}
+
+.adm-notice-text {
+    font-size: 1.05rem;
+    color: var(--clr-text-muted);
+    max-width: 46ch;
+    line-height: 1.6;
+    margin-bottom: 2.5rem;
+}
+
+@media (max-width: 560px) {
+    .adm-empty {
+        padding: 2.5rem 1rem;
+    }
+
+    .adm-empty-state {
+        padding: 2.5rem 1rem;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   12. REDUCED MOTION
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+    .adm-notice-icon {
+        animation: none !important;
+    }
+}

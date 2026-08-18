@@ -7,9 +7,45 @@ document.addEventListener('DOMContentLoaded', function() {
     var clearStatus = document.getElementById('clearStatus');
     var clearDate = document.getElementById('clearDate');
     
+    // ------------------------------------------------------------------
+    // RESPONSIVE VIEW
+    // dayGridWeek splits the width into seven columns. On a 375px phone that
+    // is ~45px per day, which is narrower than the appointment card rendered
+    // by eventContent below — the cards overlapped and the grid overflowed
+    // the page. Below 768px the calendar shows one day at a time instead,
+    // which keeps the same card markup readable.
+    // ------------------------------------------------------------------
+    var SMALL = '(max-width: 767px)';
+
+    function isSmall() {
+        return window.matchMedia(SMALL).matches;
+    }
+
+    function viewFor(small) {
+        return small ? 'dayGridDay' : 'dayGridWeek';
+    }
+
+    function toolbarFor(small) {
+        // The desktop bar has 5 buttons + a title; that is more than a phone
+        // can fit on one row even with wrapping, so the view switcher moves
+        // to its own row underneath.
+        return small
+            ? { left: 'prev,next', center: 'title', right: 'myToday' }
+            : { left: 'prev,next myToday', center: 'title', right: 'dayGridWeek,dayGridDay' };
+    }
+
+    function footerFor(small) {
+        // `false`, not `{}`: an empty object still renders an empty
+        // .fc-footer-toolbar, which carries a 24px top margin and leaves dead
+        // space under the calendar on desktop.
+        return small ? { center: 'dayGridWeek,dayGridDay' } : false;
+    }
+
+    var wasSmall = isSmall();
+
     var calendar = new FullCalendar.Calendar(calendarEl, {
         locale: 'tr',
-        initialView: 'dayGridWeek', // Varsayılan görünüm Haftalık
+        initialView: viewFor(wasSmall),
         customButtons: {
             myToday: {
                 text: 'Bu Hafta',
@@ -20,13 +56,12 @@ document.addEventListener('DOMContentLoaded', function() {
                 }
             }
         },
-        headerToolbar: {
-            left: 'prev,next myToday',
-            center: 'title',
-            right: 'dayGridWeek,dayGridDay'
-        },
+        headerToolbar: toolbarFor(wasSmall),
+        footerToolbar: footerFor(wasSmall),
         allDaySlot: false,
-        height: 800,
+        // A fixed 800px frame forces inner scrolling on a phone, where the
+        // page itself is the natural scroller.
+        height: wasSmall ? 'auto' : 800,
         eventDisplay: 'block', // Zorunlu: Tüm etkinlikleri nokta (dot) yerine blok (kutu) olarak çiz!
         events: function(info, successCallback, failureCallback) {
             var doctorId = doctorFilter.value;
@@ -133,9 +168,25 @@ document.addEventListener('DOMContentLoaded', function() {
                     myTodayBtn.disabled = false;
                 }
             }
+        },
+        // Fires on viewport resize and on orientation change.
+        windowResize: function() {
+            var small = isSmall();
+
+            // Only act when the breakpoint is actually crossed. Reacting to
+            // every resize event would fight a user who has deliberately
+            // switched to the week view on a phone, and Android fires a
+            // resize every time the address bar hides.
+            if (small === wasSmall) { return; }
+            wasSmall = small;
+
+            calendar.setOption('headerToolbar', toolbarFor(small));
+            calendar.setOption('footerToolbar', footerFor(small));
+            calendar.setOption('height', small ? 'auto' : 800);
+            calendar.changeView(viewFor(small));
         }
     });
-    
+
     calendar.render();
 
     // Event Listeners for Filters

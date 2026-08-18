@@ -5,7 +5,7 @@
     var tr = new CultureInfo("tr-TR");
 }
 
-<div class="adm-page-head" style="display: flex; justify-content: space-between; align-items: center;">
+<div class="adm-page-head">
     <div>
         <h1 class="adm-title">Hasta Panosu</h1>
     </div>
@@ -99,8 +99,8 @@
                         </div>
                         @if (activity.ActivityType == "Appointment")
                         {
-                            <div class="adm-timeline-content adm-card" style="padding: 1.25rem; box-shadow: 0 4px 12px rgba(0,0,0,0.03); border: 1px solid #e2e8f0; border-left: 4px solid #8b5cf6;">
-                                <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; margin-bottom: 1.25rem;">
+                            <div class="adm-timeline-content adm-card" style="box-shadow: 0 4px 12px rgba(0,0,0,0.03); border: 1px solid #e2e8f0; border-left: 4px solid #8b5cf6;">
+                                <div class="adm-timeline-cardhead" style="margin-bottom: 1.25rem;">
                                     <div>
                                         <h4 style="margin: 0 0 0.25rem 0; font-size: 1.1rem; color: #0f172a; font-weight: 600;">
                                             <span style="color: #8b5cf6;">Randevu</span>
@@ -133,7 +133,7 @@
                                     </div>
                                 </div>
 
-                                <div style="background-color: #f8fafc; border-radius: 6px; padding: 1rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; border: 1px solid #f1f5f9; margin-bottom: 1rem;">
+                                <div class="adm-appt-meta">
                                     <div>
                                         <div style="font-size: 0.75rem; color: #64748b; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.25rem;">Tarih & Saat</div>
                                         <div style="color: #1e293b; font-size: 0.95rem; font-weight: 500;">
@@ -161,7 +161,7 @@
                                     
                                     @if(!string.IsNullOrEmpty(activity.AppointmentNotes))
                                     {
-                                        <div style="grid-column: span 4; margin-top: 0.5rem; padding-top: 1rem; border-top: 1px dashed #e2e8f0;">
+                                        <div class="adm-appt-meta-note">
                                             <div style="font-size: 0.75rem; color: #64748b; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 0.25rem;">Randevu Notu</div>
                                             <div style="display: flex; align-items: flex-start; gap: 0.5rem; color: #475569; font-size: 0.95rem;">
                                                 <i class="bi bi-chat-left-text" style="color: #8b5cf6; margin-top: 0.1rem;"></i>
@@ -174,8 +174,8 @@
                         }
                         else
                         {
-                            <div class="adm-timeline-content adm-card" style="padding: 1.25rem; box-shadow: 0 4px 12px rgba(0,0,0,0.03); border: 1px solid #e2e8f0;">
-                                <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;">
+                            <div class="adm-timeline-content adm-card" style="box-shadow: 0 4px 12px rgba(0,0,0,0.03); border: 1px solid #e2e8f0;">
+                                <div class="adm-timeline-cardhead">
                                     <div>
                                         <h4 style="margin: 0 0 0.25rem 0; font-size: 1.1rem; color: #0f172a; font-weight: 600;">
                                             @if(activity.ActivityType == "Procedure")
@@ -304,11 +304,11 @@
 </dialog>
 
 <!-- DİŞ GEÇMİŞİ MODALI -->
-<dialog class="adm-dialog" id="toothHistoryDialog" aria-labelledby="toothHistoryDialogTitle" style="margin: auto;">
-    <div class="adm-dialog-body" style="min-width: 400px;">
+<dialog class="adm-dialog" id="toothHistoryDialog" aria-labelledby="toothHistoryDialogTitle">
+    <div class="adm-dialog-body">
         <h2 id="toothHistoryDialogTitle" style="margin: 0 0 1rem 0; display: flex; align-items: center; gap: 0.5rem;"><i class="bi bi-tooth" style="font-size: 1.2rem; display: flex;"></i> Diş <span id="thToothNumber"></span> Geçmişi</h2>
         
-        <div class="adm-timeline" id="toothHistoryTimeline" style="margin-top: 1rem; margin-left: 1rem; max-height: 320px; overflow-y: auto; padding-right: 10px;">
+        <div class="adm-timeline adm-dialog-scroll" id="toothHistoryTimeline" style="margin-top: 1rem; padding-right: 10px;">
             <!-- JS will populate this -->
         </div>
 
@@ -320,7 +320,7 @@
 </dialog>
 
 <!-- DÜZENLEME MODALLARI VE FORMLAR -->
-<dialog class="adm-dialog" id="editProcedureDialog" style="margin: auto;">
+<dialog class="adm-dialog" id="editProcedureDialog">
     <div class="adm-dialog-body">
         <h2 style="margin-bottom: 1rem;"><i class="bi bi-pencil-square"></i> İşlemi Düzenle</h2>
         <form asp-action="EditProcedure" method="post">
@@ -349,7 +349,7 @@
     </div>
 </dialog>
 
-<dialog class="adm-dialog" id="editNoteDialog" style="margin: auto; width: 400px; max-width: 90vw;">
+<dialog class="adm-dialog adm-dialog--sm" id="editNoteDialog">
     <div class="adm-dialog-body">
         <h2 style="margin-bottom: 1rem;"><i class="bi bi-pencil-square"></i> Notu Düzenle</h2>
         <form asp-action="EditNote" method="post">
@@ -368,14 +368,16 @@
     </div>
 </dialog>
 
-<dialog class="adm-dialog" id="deleteConfirmDialog" style="margin: auto; width: 380px; max-width: 90vw; text-align: center;">
+<dialog class="adm-dialog adm-dialog--sm" id="deleteConfirmDialog" style="text-align: center;">
     <div class="adm-dialog-body" style="padding: 2rem 1.5rem;">
         <i class="bi bi-exclamation-circle" style="font-size: 3rem; color: #ef4444; margin-bottom: 1rem; display: block;"></i>
         <h3 style="margin-bottom: 0.5rem; font-size: 1.25rem;">Emin misiniz?</h3>
         <p style="color: #64748b; margin-bottom: 1.5rem;">Bu kaydı silmek istediğinize emin misiniz? Bu işlem geri alınamaz.</p>
-        <div style="display: flex; gap: 0.75rem; justify-content: center;">
-            <button type="button" class="adm-btn" onclick="document.getElementById('deleteConfirmDialog').close()" style="flex: 1;">İptal</button>
-            <button type="button" class="adm-btn adm-btn--primary" id="btnConfirmDelete" style="flex: 1; background-color: #ef4444; border-color: #ef4444;">Evet, Sil</button>
+        @* Sits inside .adm-dialog-body, so it must not pick up that class's own
+           padding — it only needs to wrap when the two buttons no longer fit. *@
+        <div class="adm-confirm-actions">
+            <button type="button" class="adm-btn" onclick="document.getElementById('deleteConfirmDialog').close()">İptal</button>
+            <button type="button" class="adm-btn adm-btn--primary" id="btnConfirmDelete" style="background-color: #ef4444; border-color: #ef4444;">Evet, Sil</button>
         </div>
     </div>
 </dialog>

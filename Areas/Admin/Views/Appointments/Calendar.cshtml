@@ -6,11 +6,11 @@
     <div>
         <h1 class="adm-title">Randevu Takvimi</h1>
     </div>
-    <div class="adm-head-actions" style="display: flex; align-items: center; gap: 15px; flex-wrap: wrap;">
+    <div class="adm-head-actions cal-filters">
         <!-- Filters -->
-        <div style="display: flex; align-items: center; gap: 8px;">
+        <div class="cal-filter">
             <label for="filterDoctor" style="font-size: 0.85rem; color: #64748b; font-weight: 500;">Hekim:</label>
-            <select id="filterDoctor" class="adm-input" style="padding: 0.4rem 2rem 0.4rem 0.75rem; font-size: 0.85rem; height: auto;">
+            <select id="filterDoctor" class="adm-input" style="padding: 0.4rem 2rem 0.4rem 0.75rem; height: auto;">
                 <option value="0">Tüm Hekimler</option>
                 @if (ViewBag.Doctors != null)
                 {
@@ -25,9 +25,9 @@
             </button>
         </div>
         
-        <div style="display: flex; align-items: center; gap: 8px;">
+        <div class="cal-filter">
             <label for="filterStatus" style="font-size: 0.85rem; color: #64748b; font-weight: 500;">Durum:</label>
-            <select id="filterStatus" class="adm-input" style="padding: 0.4rem 2rem 0.4rem 0.75rem; font-size: 0.85rem; height: auto;">
+            <select id="filterStatus" class="adm-input" style="padding: 0.4rem 2rem 0.4rem 0.75rem; height: auto;">
                 <option value="all">Tüm Durumlar</option>
                 <option value="Scheduled">Planlandı</option>
                 <option value="Completed">Tamamlandı</option>
@@ -38,9 +38,9 @@
             </button>
         </div>
 
-        <div style="display: flex; align-items: center; gap: 8px; margin-right: 5px; border-right: 1px solid #e2e8f0; padding-right: 15px;">
+        <div class="cal-filter cal-filter--divided" style="margin-right: 5px; border-right: 1px solid #e2e8f0; padding-right: 15px;">
             <label for="gotoDate" style="font-size: 0.85rem; color: #64748b; font-weight: 500;">Hafta Seç:</label>
-            <input type="week" id="gotoDate" class="adm-input" style="padding: 0.4rem 0.75rem; font-size: 0.85rem; height: auto;" />
+            <input type="week" id="gotoDate" class="adm-input" style="padding: 0.4rem 0.75rem; height: auto;" />
             <button type="button" id="clearDate" title="Temizle" style="display: none; background: none; border: none; padding: 0; color: #ef4444; cursor: pointer; font-size: 1rem;">
                 <i class="bi bi-x-circle-fill"></i>
             </button>
@@ -55,7 +55,7 @@
     </div>
 </div>
 
-<div class="adm-card" style="padding: 1.5rem;">
+<div class="adm-card cal-shell" style="padding: 1.5rem;">
     <div id="calendar"></div>
 </div>
 

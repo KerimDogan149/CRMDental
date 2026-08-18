@@ -12,10 +12,10 @@
     <div style="width: 100%; max-width: 800px;">
         
         <div style="margin-bottom: 1.5rem;">
-            <h1 class="adm-page-title" style="margin: 0; display: inline-flex; align-items: center; gap: 0.5rem;"> Yeni Randevu Ekle</h1>
+            <h1 class="adm-title" style="margin: 0;"> Yeni Randevu Ekle</h1>
         </div>
 
-        <div class="adm-card" style="padding: 2.5rem 3rem;">
+        <div class="adm-card adm-form-shell">
             @{
                 bool isPatientLocked = Context.Request.Query.ContainsKey("patientId");
             }
@@ -25,7 +25,7 @@
         
         <div asp-validation-summary="ModelOnly" class="text-danger" style="margin-bottom: 1rem; color: #ef4444;"></div>
         
-        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+        <div class="adm-form-2col">
             
             <div class="adm-field">
                 <label asp-for="PatientId" class="adm-label">Hasta <span class="text-danger">*</span></label>
@@ -53,7 +53,7 @@
                 <span asp-validation-for="DoctorId" class="text-danger" style="font-size: 0.85rem; color: #ef4444;"></span>
             </div>
 
-            <div id="doctorWorkingDaysContainer" style="display:none; grid-column: span 2; padding: 0.75rem 1rem; background: linear-gradient(to right, #f8fafc, #f1f5f9); border-radius: 8px; border-left: 4px solid #3b82f6; align-items: center; gap: 0.75rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05); transition: all 0.3s ease;">
+            <div id="doctorWorkingDaysContainer" class="adm-span-2" style="display:none; padding: 0.75rem 1rem; background: linear-gradient(to right, #f8fafc, #f1f5f9); border-radius: 8px; border-left: 4px solid #3b82f6; align-items: center; gap: 0.75rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05); transition: all 0.3s ease;">
                 <div style="background-color: #dbeafe; color: #2563eb; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
                     <i class="bi bi-calendar-check" style="font-size: 1.1rem;"></i>
                 </div>
@@ -63,11 +63,11 @@
                 </div>
             </div>
 
-            <div class="adm-field" style="grid-column: span 2;">
+            <div class="adm-field adm-span-2">
                         <input type="hidden" id="hiddenPatientProcedureId" value="@Model?.PatientProcedureId" />
                         <label asp-for="PatientProcedureId" class="adm-label">İlişkili İşlem (Opsiyonel)</label>
-                <div style="display: flex; gap: 1rem; align-items: flex-start;">
-                    <div style="flex: 1;">
+                <div class="adm-pair">
+                    <div class="adm-pair-grow">
                         <select asp-for="PatientProcedureId" id="PatientProcedureId" class="adm-input" disabled>
                             <option value="">-- Önce Hasta Seçin --</option>
                         </select>
@@ -83,8 +83,8 @@
 
             <div class="adm-field">
                 <label asp-for="AppointmentDatePart" class="adm-label">Tarih *</label>
-                <div style="display: flex; gap: 0.5rem; align-items: stretch;">
-                    <input asp-for="AppointmentDatePart" type="date" class="adm-input" style="flex: 1;" required />
+                <div class="adm-pair">
+                    <input asp-for="AppointmentDatePart" type="date" class="adm-input adm-pair-grow" required />
                     <button type="button" id="btnCheckDoctorAppointments" class="adm-btn adm-btn--secondary" style="white-space: nowrap; padding: 0 1rem;" title="Hekimin bu tarihteki randevularını göster">
                         <i class="bi bi-search"></i>
                     </button>
@@ -104,7 +104,7 @@
                 <span asp-validation-for="DurationMinutes" class="text-danger" style="font-size: 0.85rem; color: #ef4444;"></span>
             </div>
 
-            <div class="adm-field" style="grid-column: span 2;">
+            <div class="adm-field adm-span-2">
                 <label asp-for="Notes" class="adm-label">Randevu Notu</label>
                 <textarea asp-for="Notes" class="adm-input" rows="3" placeholder="Randevu ile ilgili özel bir not ekleyebilirsiniz..."></textarea>
                 <span asp-validation-for="Notes" class="text-danger" style="font-size: 0.85rem; color: #ef4444;"></span>
@@ -112,7 +112,7 @@
 
         </div>
 
-        <div style="margin-top: 2rem; display: flex; gap: 1rem; justify-content: flex-end;">
+        <div class="adm-form-actions">
             @if (isPatientLocked)
             {
                 <a asp-controller="Patients" asp-action="Details" asp-route-id="@Context.Request.Query["patientId"]" class="adm-btn adm-btn--secondary">İptal</a>

@@ -14,7 +14,10 @@
     </div>
 </div>
 
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 1.5rem;">
+@* minmax(350px, …) is wider than the content box of a 375px phone, so the
+   track overflowed instead of collapsing. .adm-card-pair caps the floor with
+   min(350px, 100%). *@
+<div class="adm-card-pair">
     
     <!-- GENEL BİLGİLER FORMU -->
     <div class="adm-card adm-card-pad adm-form-card">
@@ -26,7 +29,7 @@
             <input type="hidden" asp-for="Id" />
             <div asp-validation-summary="ModelOnly" class="validation-summary-errors"></div>
             
-            <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+            <div class="adm-field-stack">
                 <div class="adm-field">
                     <label asp-for="UserName" class="adm-label">
                         Kullanıcı Adı <span class="adm-req" aria-hidden="true">*</span>
@@ -72,7 +75,7 @@
             <input type="hidden" name="Id" value="@Model.Id" />
             <div asp-validation-summary="All" class="validation-summary-errors"></div>
             
-            <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+            <div class="adm-field-stack">
                 <div class="adm-field">
                     <label for="NewPassword" class="adm-label">
                         Yeni Şifre <span class="adm-req" aria-hidden="true">*</span>

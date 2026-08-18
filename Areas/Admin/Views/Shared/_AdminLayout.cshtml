@@ -18,7 +18,12 @@
             margin: 0;
             display: flex;
             flex-direction: column;
+            /* 100vh on a phone measures the viewport WITHOUT the browser
+               chrome, so the sticky footer of a short page (an empty list,
+               say) lands below the visible fold. dvh tracks the real height;
+               the vh line stays as the fallback. */
             min-height: 100vh;
+            min-height: 100dvh;
         }
         .admin-topbar {
             height: var(--admin-header-height);
@@ -263,6 +268,8 @@
         }
     </style>
     <link href="~/lib/tom-select/dist/css/tom-select.default.min.css" rel="stylesheet" />
+    @* Loaded last so its equal-specificity rules win over the block above. *@
+    <link rel="stylesheet" href="~/css/admin-responsive.css" asp-append-version="true" />
 </head>
 <body>
     <header class="admin-topbar">
@@ -313,20 +320,23 @@
         <div class="admin-topbar-right">
             @if (User.IsInRole("Yönetici"))
             {
-                <a href="/Admin/Users" class="admin-nav-link @(isUsers ? "active" : "")" aria-current="@(isUsers ? "page" : null)" style="margin-right: 0.5rem;">
-                    <i class="bi bi-person-gear"></i>
-                    Sistem Kullanıcıları
+                @* title + aria-label survive the label being hidden on narrow
+                   viewports, so the control keeps an accessible name. *@
+                <a href="/Admin/Users" class="admin-nav-link @(isUsers ? "active" : "")" aria-current="@(isUsers ? "page" : null)"
+                   title="Sistem Kullanıcıları" aria-label="Sistem Kullanıcıları" style="margin-right: 0.5rem;">
+                    <i class="bi bi-person-gear" aria-hidden="true"></i>
+                    <span class="nav-label">Sistem Kullanıcıları</span>
                 </a>
             }
             <div class="admin-user-info">
-                <div class="admin-avatar">
-                    <i class="bi bi-person"></i>
+                <div class="admin-avatar" title="@User.Identity?.Name">
+                    <i class="bi bi-person" aria-hidden="true"></i>
                 </div>
                 <span>Merhaba, @User.Identity?.Name</span>
             </div>
             <form asp-area="Admin" asp-controller="Auth" asp-action="Logout" method="post" style="margin:0;">
-                <button type="submit" class="admin-logout-btn">
-                    Çıkış <i class="bi bi-box-arrow-right"></i>
+                <button type="submit" class="admin-logout-btn" title="Çıkış" aria-label="Çıkış yap">
+                    <span class="btn-label">Çıkış</span> <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
                 </button>
             </form>
         </div>

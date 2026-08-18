@@ -5,7 +5,12 @@
     var tr = new CultureInfo("tr-TR");
 }
 
-<div style="display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: calc(100vh - 250px);">
+@*
+    100vh on a phone is the viewport WITHOUT the browser chrome, so it measures
+    taller than what is actually visible. dvh tracks the real height; the vh
+    line stays first as the fallback for browsers that lack dvh.
+*@
+<div style="display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: calc(100vh - 250px); min-height: calc(100dvh - 250px);">
     <div style="width: 100%; max-width: 600px;">
     <div class="adm-page-head">
         <div>

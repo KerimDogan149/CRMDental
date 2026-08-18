@@ -18,7 +18,9 @@
 
 
     <div class="adm-card" style="padding: 0;">
-        <div class="table-responsive">
+        @* Was .table-responsive, a Bootstrap class this project never loads, so
+           the table had no scroll container of its own. *@
+        <div class="adm-table-wrap">
             <table class="adm-table">
                 <thead>
                     <tr>
@@ -34,16 +36,18 @@
                         @foreach (var item in Model)
                         {
                             <tr>
-                                <td>
+                                @* adm-cell-name drops the inline label and reads as the
+                                   card heading once rows collapse below 860px. *@
+                                <td class="adm-cell-name" data-label="Kullanıcı Adı">
                                     <div style="display: flex; align-items: center; gap: 0.75rem;">
-                                        <div style="width: 36px; height: 36px; background-color: #f1f5f9; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #64748b; font-weight: 600; font-size: 1.1rem;">
+                                        <div style="width: 36px; height: 36px; flex: 0 0 auto; background-color: #f1f5f9; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #64748b; font-weight: 600; font-size: 1.1rem;">
                                             @item.UserName?.Substring(0, 1).ToUpper()
                                         </div>
                                         <span style="font-weight: 500; color: #0f172a;">@item.UserName</span>
                                     </div>
                                 </td>
-                                <td>@item.Email</td>
-                                <td>
+                                <td data-label="E-Posta">@item.Email</td>
+                                <td data-label="Rol">
                                     @{
                                         string badgeClass = item.Role == "Yönetici" ? "adm-badge--danger" : 
                                                             item.Role == "Hekim" ? "adm-badge--success" : 
@@ -69,9 +73,15 @@
                     else
                     {
                         <tr>
-                            <td colspan="3" style="text-align: center; padding: 3rem 1rem; color: #64748b;">
-                                <i class="bi bi-people" style="font-size: 2rem; color: #cbd5e1; margin-bottom: 1rem; display: block;"></i>
-                                Sistemde henüz hiçbir kullanıcı bulunmuyor.
+                            @* The table has four columns; colspan="3" left the empty
+                               state boxed into the first three. adm-table-empty also
+                               opts the cell out of the label/value card treatment. *@
+                            <td colspan="4" class="adm-table-empty">
+                                <div class="adm-empty-state">
+                                    <i class="bi bi-people" aria-hidden="true"></i>
+                                    <h3>Henüz kullanıcı yok</h3>
+                                    <p>Sistemde henüz hiçbir kullanıcı bulunmuyor.</p>
+                                </div>
                             </td>
                         </tr>
                     }
