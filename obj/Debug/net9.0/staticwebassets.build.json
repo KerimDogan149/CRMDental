@@ -1,6 +1,6 @@
 {
   "Version": 1,
-  "Hash": "oH+oWRUl5TYhniRJxBhUczw6217SW82h0FsSSu46sQM=",
+  "Hash": "gnSXl9yUZxjyZPKzQEyzNHuvSzW82QClqTijqp8D15A=",
   "Source": "CRMDental",
   "BasePath": "_content/CRMDental",
   "Mode": "Default",
@@ -11462,12 +11462,12 @@
       "OriginalItemSpec": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\wwwroot\\lib\\bootstrap-icons\\skip-backward-circle.svg"
     },
     {
-      "Identity": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\obj\\Debug\\net9.0\\compressed\\75dhzz03kn-v6htxhyn9g.gz",
+      "Identity": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\obj\\Debug\\net9.0\\compressed\\75dhzz03kn-f21atf0qzs.gz",
       "SourceId": "CRMDental",
       "SourceType": "Discovered",
       "ContentRoot": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\obj\\Debug\\net9.0\\compressed\\",
       "BasePath": "_content/CRMDental",
-      "RelativePath": "css/admin-responsive#[.{fingerprint=v6htxhyn9g}]?.css.gz",
+      "RelativePath": "css/admin-responsive#[.{fingerprint=f21atf0qzs}]?.css.gz",
       "AssetKind": "All",
       "AssetMode": "All",
       "AssetRole": "Alternative",
@@ -11476,8 +11476,8 @@
       "RelatedAsset": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\wwwroot\\css\\admin-responsive.css",
       "AssetTraitName": "Content-Encoding",
       "AssetTraitValue": "gzip",
-      "Fingerprint": "s4m2vp571i",
-      "Integrity": "dJABO9puLAGi6Qj2r+Eiz5XZYHPZdAsInqpem8N5O8M=",
+      "Fingerprint": "cp9nkmcvvh",
+      "Integrity": "IEPDj6p96W3QIjW6W4r3KiEflHWQyS1SUWHh88mtw2M=",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\wwwroot\\css\\admin-responsive.css"
@@ -35990,12 +35990,12 @@
       "OriginalItemSpec": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\wwwroot\\lib\\bootstrap-icons\\easel2-fill.svg"
     },
     {
-      "Identity": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\obj\\Debug\\net9.0\\compressed\\n18blk9w6v-btfpeirie7.gz",
+      "Identity": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\obj\\Debug\\net9.0\\compressed\\n18blk9w6v-kfunokdboa.gz",
       "SourceId": "CRMDental",
       "SourceType": "Discovered",
       "ContentRoot": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\obj\\Debug\\net9.0\\compressed\\",
       "BasePath": "_content/CRMDental",
-      "RelativePath": "js/admin-calendar#[.{fingerprint=btfpeirie7}]?.js.gz",
+      "RelativePath": "js/admin-calendar#[.{fingerprint=kfunokdboa}]?.js.gz",
       "AssetKind": "All",
       "AssetMode": "All",
       "AssetRole": "Alternative",
@@ -36004,8 +36004,8 @@
       "RelatedAsset": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\wwwroot\\js\\admin-calendar.js",
       "AssetTraitName": "Content-Encoding",
       "AssetTraitValue": "gzip",
-      "Fingerprint": "or0d1te7d8",
-      "Integrity": "JBrLrde+6ltZwiELRCtQVw/QIuPKNGRmik+Al0/DikI=",
+      "Fingerprint": "r22ihhee52",
+      "Integrity": "/S+jk4E6qYaPjoW+hFP+WcGRksck5khNuDtvk7yDl3w=",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\wwwroot\\js\\admin-calendar.js"
@@ -37271,12 +37271,12 @@
       "OriginalItemSpec": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\wwwroot\\lib\\bootstrap-icons\\arrow-left-square.svg"
     },
     {
-      "Identity": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\obj\\Debug\\net9.0\\compressed\\nr3jpx9hab-pwngm058rn.gz",
+      "Identity": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\obj\\Debug\\net9.0\\compressed\\nr3jpx9hab-bb59xxbpoh.gz",
       "SourceId": "CRMDental",
       "SourceType": "Discovered",
       "ContentRoot": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\obj\\Debug\\net9.0\\compressed\\",
       "BasePath": "_content/CRMDental",
-      "RelativePath": "css/admin-calendar#[.{fingerprint=pwngm058rn}]?.css.gz",
+      "RelativePath": "css/admin-calendar#[.{fingerprint=bb59xxbpoh}]?.css.gz",
       "AssetKind": "All",
       "AssetMode": "All",
       "AssetRole": "Alternative",
@@ -37285,8 +37285,8 @@
       "RelatedAsset": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\wwwroot\\css\\admin-calendar.css",
       "AssetTraitName": "Content-Encoding",
       "AssetTraitValue": "gzip",
-      "Fingerprint": "ew6cbesd3q",
-      "Integrity": "Em8utQnuf/+R55ofVyAFen4cyKr01bX3ZysmlwaCOOQ=",
+      "Fingerprint": "6gwgf1rggf",
+      "Integrity": "ujSyh2jaK+Dls2zLF7iE9tJSSNKuQ5ItEsMuI0u0acY=",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\wwwroot\\css\\admin-calendar.css"
@@ -43823,12 +43823,12 @@
       "OriginalItemSpec": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\wwwroot\\lib\\bootstrap-icons\\bar-chart-fill.svg"
     },
     {
-      "Identity": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\obj\\Debug\\net9.0\\compressed\\rwcdcy20b9-4w5unf5h4v.gz",
+      "Identity": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\obj\\Debug\\net9.0\\compressed\\rwcdcy20b9-fylze42dbe.gz",
       "SourceId": "CRMDental",
       "SourceType": "Discovered",
       "ContentRoot": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\obj\\Debug\\net9.0\\compressed\\",
       "BasePath": "_content/CRMDental",
-      "RelativePath": "css/site#[.{fingerprint=4w5unf5h4v}]?.css.gz",
+      "RelativePath": "css/site#[.{fingerprint=fylze42dbe}]?.css.gz",
       "AssetKind": "All",
       "AssetMode": "All",
       "AssetRole": "Alternative",
@@ -43837,8 +43837,8 @@
       "RelatedAsset": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\wwwroot\\css\\site.css",
       "AssetTraitName": "Content-Encoding",
       "AssetTraitValue": "gzip",
-      "Fingerprint": "dwssv7r1jd",
-      "Integrity": "TWzVT//WzI47hqLam7ExxL70xIuZffWuI4MxTIVNjXg=",
+      "Fingerprint": "vox9dwa1cy",
+      "Integrity": "z58hVDMC+spjgfwMN4cOvS40X0hjaGkKwXAMjLZyF7M=",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\wwwroot\\css\\site.css"
@@ -55807,8 +55807,8 @@
       "RelatedAsset": "",
       "AssetTraitName": "",
       "AssetTraitValue": "",
-      "Fingerprint": "pwngm058rn",
-      "Integrity": "CQPkBtn4kL4zT1HmBsfkR/LFwnwVXklqhnRfiDKaAkI=",
+      "Fingerprint": "bb59xxbpoh",
+      "Integrity": "J1gpEx2ydmd3Kp0Hg5UXhGgjO62Cj1xx6SpH5JZKQMM=",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\css\\admin-calendar.css"
@@ -55870,8 +55870,8 @@
       "RelatedAsset": "",
       "AssetTraitName": "",
       "AssetTraitValue": "",
-      "Fingerprint": "v6htxhyn9g",
-      "Integrity": "uX4HlsK3/kuM+Cq2oNNyi9U5PXueVM7p+fhlb9OBmOk=",
+      "Fingerprint": "f21atf0qzs",
+      "Integrity": "53yDT20Tuzc3mKkWcqRHl7ZHsvm/K4QU4OLQJzx1t5A=",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\css\\admin-responsive.css"
@@ -55912,8 +55912,8 @@
       "RelatedAsset": "",
       "AssetTraitName": "",
       "AssetTraitValue": "",
-      "Fingerprint": "4w5unf5h4v",
-      "Integrity": "rONPWMLXJQWEnubEhJAPxliKawMot2jvH/NMyypjmXI=",
+      "Fingerprint": "fylze42dbe",
+      "Integrity": "5xfFW8jZGOh+8zOfyU3f3D8bj7f5CIBO6n87FQYxBYI=",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\css\\site.css"
@@ -55975,8 +55975,8 @@
       "RelatedAsset": "",
       "AssetTraitName": "",
       "AssetTraitValue": "",
-      "Fingerprint": "btfpeirie7",
-      "Integrity": "T6LJaVbRQS9KUsOsMl4f9b6DNcg2JNUsDJXAsySGrI8=",
+      "Fingerprint": "kfunokdboa",
+      "Integrity": "0HEth7X83PJz/9mc7mS7lGg7YcBK//lDJBHU6a35m5I=",
       "CopyToOutputDirectory": "Never",
       "CopyToPublishDirectory": "PreserveNewest",
       "OriginalItemSpec": "wwwroot\\js\\admin-calendar.js"
@@ -118467,13 +118467,13 @@
       ]
     },
     {
-      "Route": "css/admin-calendar.css",
-      "AssetFile": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\obj\\Debug\\net9.0\\compressed\\nr3jpx9hab-pwngm058rn.gz",
+      "Route": "css/admin-calendar.bb59xxbpoh.css",
+      "AssetFile": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\obj\\Debug\\net9.0\\compressed\\nr3jpx9hab-bb59xxbpoh.gz",
       "Selectors": [
         {
           "Name": "Content-Encoding",
           "Value": "gzip",
-          "Quality": "0.001275510204"
+          "Quality": "0.000222717149"
         }
       ],
       "ResponseHeaders": [
@@ -118483,19 +118483,19 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "783"
+          "Value": "4489"
         },
         {
           "Name": "ETag",
-          "Value": "\"Em8utQnuf/+R55ofVyAFen4cyKr01bX3ZysmlwaCOOQ=\""
+          "Value": "\"ujSyh2jaK+Dls2zLF7iE9tJSSNKuQ5ItEsMuI0u0acY=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Mon, 17 Aug 2026 19:44:34 GMT"
+          "Value": "Tue, 18 Aug 2026 13:58:16 GMT"
         },
         {
           "Name": "Cache-Control",
-          "Value": "no-cache"
+          "Value": "max-age=31536000, immutable"
         },
         {
           "Name": "Content-Encoding",
@@ -118511,18 +118511,26 @@
         },
         {
           "Name": "ETag",
-          "Value": "W/\"CQPkBtn4kL4zT1HmBsfkR/LFwnwVXklqhnRfiDKaAkI=\""
+          "Value": "W/\"J1gpEx2ydmd3Kp0Hg5UXhGgjO62Cj1xx6SpH5JZKQMM=\""
         }
       ],
       "EndpointProperties": [
         {
+          "Name": "fingerprint",
+          "Value": "bb59xxbpoh"
+        },
+        {
+          "Name": "label",
+          "Value": "css/admin-calendar.css"
+        },
+        {
           "Name": "integrity",
-          "Value": "sha256-CQPkBtn4kL4zT1HmBsfkR/LFwnwVXklqhnRfiDKaAkI="
+          "Value": "sha256-J1gpEx2ydmd3Kp0Hg5UXhGgjO62Cj1xx6SpH5JZKQMM="
         }
       ]
     },
     {
-      "Route": "css/admin-calendar.css",
+      "Route": "css/admin-calendar.bb59xxbpoh.css",
       "AssetFile": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\wwwroot\\css\\admin-calendar.css",
       "Selectors": [],
       "ResponseHeaders": [
@@ -118532,7 +118540,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "2169"
+          "Value": "13735"
         },
         {
           "Name": "Content-Type",
@@ -118540,121 +118548,21 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"CQPkBtn4kL4zT1HmBsfkR/LFwnwVXklqhnRfiDKaAkI=\""
+          "Value": "\"J1gpEx2ydmd3Kp0Hg5UXhGgjO62Cj1xx6SpH5JZKQMM=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Mon, 17 Aug 2026 19:44:34 GMT"
-        },
-        {
-          "Name": "Cache-Control",
-          "Value": "no-cache"
-        }
-      ],
-      "EndpointProperties": [
-        {
-          "Name": "integrity",
-          "Value": "sha256-CQPkBtn4kL4zT1HmBsfkR/LFwnwVXklqhnRfiDKaAkI="
-        }
-      ]
-    },
-    {
-      "Route": "css/admin-calendar.css.gz",
-      "AssetFile": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\obj\\Debug\\net9.0\\compressed\\nr3jpx9hab-pwngm058rn.gz",
-      "Selectors": [],
-      "ResponseHeaders": [
-        {
-          "Name": "Accept-Ranges",
-          "Value": "bytes"
-        },
-        {
-          "Name": "Content-Length",
-          "Value": "783"
-        },
-        {
-          "Name": "Content-Type",
-          "Value": "text/css"
-        },
-        {
-          "Name": "ETag",
-          "Value": "\"Em8utQnuf/+R55ofVyAFen4cyKr01bX3ZysmlwaCOOQ=\""
-        },
-        {
-          "Name": "Last-Modified",
-          "Value": "Mon, 17 Aug 2026 19:44:34 GMT"
-        },
-        {
-          "Name": "Cache-Control",
-          "Value": "no-cache"
-        },
-        {
-          "Name": "Content-Encoding",
-          "Value": "gzip"
-        },
-        {
-          "Name": "Vary",
-          "Value": "Content-Encoding"
-        }
-      ],
-      "EndpointProperties": [
-        {
-          "Name": "integrity",
-          "Value": "sha256-Em8utQnuf/+R55ofVyAFen4cyKr01bX3ZysmlwaCOOQ="
-        }
-      ]
-    },
-    {
-      "Route": "css/admin-calendar.pwngm058rn.css",
-      "AssetFile": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\obj\\Debug\\net9.0\\compressed\\nr3jpx9hab-pwngm058rn.gz",
-      "Selectors": [
-        {
-          "Name": "Content-Encoding",
-          "Value": "gzip",
-          "Quality": "0.001275510204"
-        }
-      ],
-      "ResponseHeaders": [
-        {
-          "Name": "Accept-Ranges",
-          "Value": "bytes"
-        },
-        {
-          "Name": "Content-Length",
-          "Value": "783"
-        },
-        {
-          "Name": "ETag",
-          "Value": "\"Em8utQnuf/+R55ofVyAFen4cyKr01bX3ZysmlwaCOOQ=\""
-        },
-        {
-          "Name": "Last-Modified",
-          "Value": "Mon, 17 Aug 2026 19:44:34 GMT"
+          "Value": "Tue, 18 Aug 2026 13:58:16 GMT"
         },
         {
           "Name": "Cache-Control",
           "Value": "max-age=31536000, immutable"
-        },
-        {
-          "Name": "Content-Encoding",
-          "Value": "gzip"
-        },
-        {
-          "Name": "Vary",
-          "Value": "Content-Encoding"
-        },
-        {
-          "Name": "Content-Type",
-          "Value": "text/css"
-        },
-        {
-          "Name": "ETag",
-          "Value": "W/\"CQPkBtn4kL4zT1HmBsfkR/LFwnwVXklqhnRfiDKaAkI=\""
         }
       ],
       "EndpointProperties": [
         {
           "Name": "fingerprint",
-          "Value": "pwngm058rn"
+          "Value": "bb59xxbpoh"
         },
         {
           "Name": "label",
@@ -118662,13 +118570,13 @@
         },
         {
           "Name": "integrity",
-          "Value": "sha256-CQPkBtn4kL4zT1HmBsfkR/LFwnwVXklqhnRfiDKaAkI="
+          "Value": "sha256-J1gpEx2ydmd3Kp0Hg5UXhGgjO62Cj1xx6SpH5JZKQMM="
         }
       ]
     },
     {
-      "Route": "css/admin-calendar.pwngm058rn.css",
-      "AssetFile": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\wwwroot\\css\\admin-calendar.css",
+      "Route": "css/admin-calendar.bb59xxbpoh.css.gz",
+      "AssetFile": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\obj\\Debug\\net9.0\\compressed\\nr3jpx9hab-bb59xxbpoh.gz",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -118677,7 +118585,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "2169"
+          "Value": "4489"
         },
         {
           "Name": "Content-Type",
@@ -118685,56 +118593,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"CQPkBtn4kL4zT1HmBsfkR/LFwnwVXklqhnRfiDKaAkI=\""
+          "Value": "\"ujSyh2jaK+Dls2zLF7iE9tJSSNKuQ5ItEsMuI0u0acY=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Mon, 17 Aug 2026 19:44:34 GMT"
-        },
-        {
-          "Name": "Cache-Control",
-          "Value": "max-age=31536000, immutable"
-        }
-      ],
-      "EndpointProperties": [
-        {
-          "Name": "fingerprint",
-          "Value": "pwngm058rn"
-        },
-        {
-          "Name": "label",
-          "Value": "css/admin-calendar.css"
-        },
-        {
-          "Name": "integrity",
-          "Value": "sha256-CQPkBtn4kL4zT1HmBsfkR/LFwnwVXklqhnRfiDKaAkI="
-        }
-      ]
-    },
-    {
-      "Route": "css/admin-calendar.pwngm058rn.css.gz",
-      "AssetFile": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\obj\\Debug\\net9.0\\compressed\\nr3jpx9hab-pwngm058rn.gz",
-      "Selectors": [],
-      "ResponseHeaders": [
-        {
-          "Name": "Accept-Ranges",
-          "Value": "bytes"
-        },
-        {
-          "Name": "Content-Length",
-          "Value": "783"
-        },
-        {
-          "Name": "Content-Type",
-          "Value": "text/css"
-        },
-        {
-          "Name": "ETag",
-          "Value": "\"Em8utQnuf/+R55ofVyAFen4cyKr01bX3ZysmlwaCOOQ=\""
-        },
-        {
-          "Name": "Last-Modified",
-          "Value": "Mon, 17 Aug 2026 19:44:34 GMT"
+          "Value": "Tue, 18 Aug 2026 13:58:16 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -118752,7 +118615,7 @@
       "EndpointProperties": [
         {
           "Name": "fingerprint",
-          "Value": "pwngm058rn"
+          "Value": "bb59xxbpoh"
         },
         {
           "Name": "label",
@@ -118760,7 +118623,144 @@
         },
         {
           "Name": "integrity",
-          "Value": "sha256-Em8utQnuf/+R55ofVyAFen4cyKr01bX3ZysmlwaCOOQ="
+          "Value": "sha256-ujSyh2jaK+Dls2zLF7iE9tJSSNKuQ5ItEsMuI0u0acY="
+        }
+      ]
+    },
+    {
+      "Route": "css/admin-calendar.css",
+      "AssetFile": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\obj\\Debug\\net9.0\\compressed\\nr3jpx9hab-bb59xxbpoh.gz",
+      "Selectors": [
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip",
+          "Quality": "0.000222717149"
+        }
+      ],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "4489"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"ujSyh2jaK+Dls2zLF7iE9tJSSNKuQ5ItEsMuI0u0acY=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 18 Aug 2026 13:58:16 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "W/\"J1gpEx2ydmd3Kp0Hg5UXhGgjO62Cj1xx6SpH5JZKQMM=\""
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-J1gpEx2ydmd3Kp0Hg5UXhGgjO62Cj1xx6SpH5JZKQMM="
+        }
+      ]
+    },
+    {
+      "Route": "css/admin-calendar.css",
+      "AssetFile": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\wwwroot\\css\\admin-calendar.css",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "13735"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"J1gpEx2ydmd3Kp0Hg5UXhGgjO62Cj1xx6SpH5JZKQMM=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 18 Aug 2026 13:58:16 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-J1gpEx2ydmd3Kp0Hg5UXhGgjO62Cj1xx6SpH5JZKQMM="
+        }
+      ]
+    },
+    {
+      "Route": "css/admin-calendar.css.gz",
+      "AssetFile": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\obj\\Debug\\net9.0\\compressed\\nr3jpx9hab-bb59xxbpoh.gz",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "4489"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"ujSyh2jaK+Dls2zLF7iE9tJSSNKuQ5ItEsMuI0u0acY=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 18 Aug 2026 13:58:16 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-ujSyh2jaK+Dls2zLF7iE9tJSSNKuQ5ItEsMuI0u0acY="
         }
       ]
     },
@@ -119362,7 +119362,7 @@
     },
     {
       "Route": "css/admin-responsive.css",
-      "AssetFile": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\obj\\Debug\\net9.0\\compressed\\75dhzz03kn-v6htxhyn9g.gz",
+      "AssetFile": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\obj\\Debug\\net9.0\\compressed\\75dhzz03kn-f21atf0qzs.gz",
       "Selectors": [
         {
           "Name": "Content-Encoding",
@@ -119381,11 +119381,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"dJABO9puLAGi6Qj2r+Eiz5XZYHPZdAsInqpem8N5O8M=\""
+          "Value": "\"IEPDj6p96W3QIjW6W4r3KiEflHWQyS1SUWHh88mtw2M=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 18 Aug 2026 00:19:27 GMT"
+          "Value": "Tue, 18 Aug 2026 01:04:00 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -119405,13 +119405,13 @@
         },
         {
           "Name": "ETag",
-          "Value": "W/\"uX4HlsK3/kuM+Cq2oNNyi9U5PXueVM7p+fhlb9OBmOk=\""
+          "Value": "W/\"53yDT20Tuzc3mKkWcqRHl7ZHsvm/K4QU4OLQJzx1t5A=\""
         }
       ],
       "EndpointProperties": [
         {
           "Name": "integrity",
-          "Value": "sha256-uX4HlsK3/kuM+Cq2oNNyi9U5PXueVM7p+fhlb9OBmOk="
+          "Value": "sha256-53yDT20Tuzc3mKkWcqRHl7ZHsvm/K4QU4OLQJzx1t5A="
         }
       ]
     },
@@ -119426,7 +119426,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "26254"
+          "Value": "26138"
         },
         {
           "Name": "Content-Type",
@@ -119434,11 +119434,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"uX4HlsK3/kuM+Cq2oNNyi9U5PXueVM7p+fhlb9OBmOk=\""
+          "Value": "\"53yDT20Tuzc3mKkWcqRHl7ZHsvm/K4QU4OLQJzx1t5A=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 18 Aug 2026 00:19:27 GMT"
+          "Value": "Tue, 18 Aug 2026 01:04:00 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -119448,13 +119448,13 @@
       "EndpointProperties": [
         {
           "Name": "integrity",
-          "Value": "sha256-uX4HlsK3/kuM+Cq2oNNyi9U5PXueVM7p+fhlb9OBmOk="
+          "Value": "sha256-53yDT20Tuzc3mKkWcqRHl7ZHsvm/K4QU4OLQJzx1t5A="
         }
       ]
     },
     {
       "Route": "css/admin-responsive.css.gz",
-      "AssetFile": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\obj\\Debug\\net9.0\\compressed\\75dhzz03kn-v6htxhyn9g.gz",
+      "AssetFile": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\obj\\Debug\\net9.0\\compressed\\75dhzz03kn-f21atf0qzs.gz",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -119471,11 +119471,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"dJABO9puLAGi6Qj2r+Eiz5XZYHPZdAsInqpem8N5O8M=\""
+          "Value": "\"IEPDj6p96W3QIjW6W4r3KiEflHWQyS1SUWHh88mtw2M=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 18 Aug 2026 00:19:27 GMT"
+          "Value": "Tue, 18 Aug 2026 01:04:00 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -119493,13 +119493,13 @@
       "EndpointProperties": [
         {
           "Name": "integrity",
-          "Value": "sha256-dJABO9puLAGi6Qj2r+Eiz5XZYHPZdAsInqpem8N5O8M="
+          "Value": "sha256-IEPDj6p96W3QIjW6W4r3KiEflHWQyS1SUWHh88mtw2M="
         }
       ]
     },
     {
-      "Route": "css/admin-responsive.v6htxhyn9g.css",
-      "AssetFile": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\obj\\Debug\\net9.0\\compressed\\75dhzz03kn-v6htxhyn9g.gz",
+      "Route": "css/admin-responsive.f21atf0qzs.css",
+      "AssetFile": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\obj\\Debug\\net9.0\\compressed\\75dhzz03kn-f21atf0qzs.gz",
       "Selectors": [
         {
           "Name": "Content-Encoding",
@@ -119518,11 +119518,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"dJABO9puLAGi6Qj2r+Eiz5XZYHPZdAsInqpem8N5O8M=\""
+          "Value": "\"IEPDj6p96W3QIjW6W4r3KiEflHWQyS1SUWHh88mtw2M=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 18 Aug 2026 00:19:27 GMT"
+          "Value": "Tue, 18 Aug 2026 01:04:00 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -119542,13 +119542,13 @@
         },
         {
           "Name": "ETag",
-          "Value": "W/\"uX4HlsK3/kuM+Cq2oNNyi9U5PXueVM7p+fhlb9OBmOk=\""
+          "Value": "W/\"53yDT20Tuzc3mKkWcqRHl7ZHsvm/K4QU4OLQJzx1t5A=\""
         }
       ],
       "EndpointProperties": [
         {
           "Name": "fingerprint",
-          "Value": "v6htxhyn9g"
+          "Value": "f21atf0qzs"
         },
         {
           "Name": "label",
@@ -119556,12 +119556,12 @@
         },
         {
           "Name": "integrity",
-          "Value": "sha256-uX4HlsK3/kuM+Cq2oNNyi9U5PXueVM7p+fhlb9OBmOk="
+          "Value": "sha256-53yDT20Tuzc3mKkWcqRHl7ZHsvm/K4QU4OLQJzx1t5A="
         }
       ]
     },
     {
-      "Route": "css/admin-responsive.v6htxhyn9g.css",
+      "Route": "css/admin-responsive.f21atf0qzs.css",
       "AssetFile": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\wwwroot\\css\\admin-responsive.css",
       "Selectors": [],
       "ResponseHeaders": [
@@ -119571,7 +119571,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "26254"
+          "Value": "26138"
         },
         {
           "Name": "Content-Type",
@@ -119579,11 +119579,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"uX4HlsK3/kuM+Cq2oNNyi9U5PXueVM7p+fhlb9OBmOk=\""
+          "Value": "\"53yDT20Tuzc3mKkWcqRHl7ZHsvm/K4QU4OLQJzx1t5A=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 18 Aug 2026 00:19:27 GMT"
+          "Value": "Tue, 18 Aug 2026 01:04:00 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -119593,7 +119593,7 @@
       "EndpointProperties": [
         {
           "Name": "fingerprint",
-          "Value": "v6htxhyn9g"
+          "Value": "f21atf0qzs"
         },
         {
           "Name": "label",
@@ -119601,13 +119601,13 @@
         },
         {
           "Name": "integrity",
-          "Value": "sha256-uX4HlsK3/kuM+Cq2oNNyi9U5PXueVM7p+fhlb9OBmOk="
+          "Value": "sha256-53yDT20Tuzc3mKkWcqRHl7ZHsvm/K4QU4OLQJzx1t5A="
         }
       ]
     },
     {
-      "Route": "css/admin-responsive.v6htxhyn9g.css.gz",
-      "AssetFile": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\obj\\Debug\\net9.0\\compressed\\75dhzz03kn-v6htxhyn9g.gz",
+      "Route": "css/admin-responsive.f21atf0qzs.css.gz",
+      "AssetFile": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\obj\\Debug\\net9.0\\compressed\\75dhzz03kn-f21atf0qzs.gz",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -119624,11 +119624,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"dJABO9puLAGi6Qj2r+Eiz5XZYHPZdAsInqpem8N5O8M=\""
+          "Value": "\"IEPDj6p96W3QIjW6W4r3KiEflHWQyS1SUWHh88mtw2M=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Tue, 18 Aug 2026 00:19:27 GMT"
+          "Value": "Tue, 18 Aug 2026 01:04:00 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -119646,7 +119646,7 @@
       "EndpointProperties": [
         {
           "Name": "fingerprint",
-          "Value": "v6htxhyn9g"
+          "Value": "f21atf0qzs"
         },
         {
           "Name": "label",
@@ -119654,7 +119654,7 @@
         },
         {
           "Name": "integrity",
-          "Value": "sha256-dJABO9puLAGi6Qj2r+Eiz5XZYHPZdAsInqpem8N5O8M="
+          "Value": "sha256-IEPDj6p96W3QIjW6W4r3KiEflHWQyS1SUWHh88mtw2M="
         }
       ]
     },
@@ -119957,13 +119957,13 @@
       ]
     },
     {
-      "Route": "css/site.4w5unf5h4v.css",
-      "AssetFile": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\obj\\Debug\\net9.0\\compressed\\rwcdcy20b9-4w5unf5h4v.gz",
+      "Route": "css/site.css",
+      "AssetFile": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\obj\\Debug\\net9.0\\compressed\\rwcdcy20b9-fylze42dbe.gz",
       "Selectors": [
         {
           "Name": "Content-Encoding",
           "Value": "gzip",
-          "Quality": "0.000096052252"
+          "Quality": "0.000096015362"
         }
       ],
       "ResponseHeaders": [
@@ -119973,19 +119973,19 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "10410"
+          "Value": "10414"
         },
         {
           "Name": "ETag",
-          "Value": "\"TWzVT//WzI47hqLam7ExxL70xIuZffWuI4MxTIVNjXg=\""
+          "Value": "\"z58hVDMC+spjgfwMN4cOvS40X0hjaGkKwXAMjLZyF7M=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 07 Aug 2026 01:41:17 GMT"
+          "Value": "Tue, 18 Aug 2026 21:27:21 GMT"
         },
         {
           "Name": "Cache-Control",
-          "Value": "max-age=31536000, immutable"
+          "Value": "no-cache"
         },
         {
           "Name": "Content-Encoding",
@@ -120001,26 +120001,18 @@
         },
         {
           "Name": "ETag",
-          "Value": "W/\"rONPWMLXJQWEnubEhJAPxliKawMot2jvH/NMyypjmXI=\""
+          "Value": "W/\"5xfFW8jZGOh+8zOfyU3f3D8bj7f5CIBO6n87FQYxBYI=\""
         }
       ],
       "EndpointProperties": [
         {
-          "Name": "fingerprint",
-          "Value": "4w5unf5h4v"
-        },
-        {
-          "Name": "label",
-          "Value": "css/site.css"
-        },
-        {
           "Name": "integrity",
-          "Value": "sha256-rONPWMLXJQWEnubEhJAPxliKawMot2jvH/NMyypjmXI="
+          "Value": "sha256-5xfFW8jZGOh+8zOfyU3f3D8bj7f5CIBO6n87FQYxBYI="
         }
       ]
     },
     {
-      "Route": "css/site.4w5unf5h4v.css",
+      "Route": "css/site.css",
       "AssetFile": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\wwwroot\\css\\site.css",
       "Selectors": [],
       "ResponseHeaders": [
@@ -120030,7 +120022,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "48827"
+          "Value": "48824"
         },
         {
           "Name": "Content-Type",
@@ -120038,11 +120030,156 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"rONPWMLXJQWEnubEhJAPxliKawMot2jvH/NMyypjmXI=\""
+          "Value": "\"5xfFW8jZGOh+8zOfyU3f3D8bj7f5CIBO6n87FQYxBYI=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 07 Aug 2026 01:41:17 GMT"
+          "Value": "Tue, 18 Aug 2026 21:27:21 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-5xfFW8jZGOh+8zOfyU3f3D8bj7f5CIBO6n87FQYxBYI="
+        }
+      ]
+    },
+    {
+      "Route": "css/site.css.gz",
+      "AssetFile": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\obj\\Debug\\net9.0\\compressed\\rwcdcy20b9-fylze42dbe.gz",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "10414"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"z58hVDMC+spjgfwMN4cOvS40X0hjaGkKwXAMjLZyF7M=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 18 Aug 2026 21:27:21 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-z58hVDMC+spjgfwMN4cOvS40X0hjaGkKwXAMjLZyF7M="
+        }
+      ]
+    },
+    {
+      "Route": "css/site.fylze42dbe.css",
+      "AssetFile": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\obj\\Debug\\net9.0\\compressed\\rwcdcy20b9-fylze42dbe.gz",
+      "Selectors": [
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip",
+          "Quality": "0.000096015362"
+        }
+      ],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "10414"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"z58hVDMC+spjgfwMN4cOvS40X0hjaGkKwXAMjLZyF7M=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 18 Aug 2026 21:27:21 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "W/\"5xfFW8jZGOh+8zOfyU3f3D8bj7f5CIBO6n87FQYxBYI=\""
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "fylze42dbe"
+        },
+        {
+          "Name": "label",
+          "Value": "css/site.css"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-5xfFW8jZGOh+8zOfyU3f3D8bj7f5CIBO6n87FQYxBYI="
+        }
+      ]
+    },
+    {
+      "Route": "css/site.fylze42dbe.css",
+      "AssetFile": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\wwwroot\\css\\site.css",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "48824"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/css"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"5xfFW8jZGOh+8zOfyU3f3D8bj7f5CIBO6n87FQYxBYI=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 18 Aug 2026 21:27:21 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -120052,7 +120189,7 @@
       "EndpointProperties": [
         {
           "Name": "fingerprint",
-          "Value": "4w5unf5h4v"
+          "Value": "fylze42dbe"
         },
         {
           "Name": "label",
@@ -120060,13 +120197,13 @@
         },
         {
           "Name": "integrity",
-          "Value": "sha256-rONPWMLXJQWEnubEhJAPxliKawMot2jvH/NMyypjmXI="
+          "Value": "sha256-5xfFW8jZGOh+8zOfyU3f3D8bj7f5CIBO6n87FQYxBYI="
         }
       ]
     },
     {
-      "Route": "css/site.4w5unf5h4v.css.gz",
-      "AssetFile": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\obj\\Debug\\net9.0\\compressed\\rwcdcy20b9-4w5unf5h4v.gz",
+      "Route": "css/site.fylze42dbe.css.gz",
+      "AssetFile": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\obj\\Debug\\net9.0\\compressed\\rwcdcy20b9-fylze42dbe.gz",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -120075,7 +120212,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "10410"
+          "Value": "10414"
         },
         {
           "Name": "Content-Type",
@@ -120083,11 +120220,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"TWzVT//WzI47hqLam7ExxL70xIuZffWuI4MxTIVNjXg=\""
+          "Value": "\"z58hVDMC+spjgfwMN4cOvS40X0hjaGkKwXAMjLZyF7M=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Fri, 07 Aug 2026 01:41:17 GMT"
+          "Value": "Tue, 18 Aug 2026 21:27:21 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -120105,7 +120242,7 @@
       "EndpointProperties": [
         {
           "Name": "fingerprint",
-          "Value": "4w5unf5h4v"
+          "Value": "fylze42dbe"
         },
         {
           "Name": "label",
@@ -120113,144 +120250,7 @@
         },
         {
           "Name": "integrity",
-          "Value": "sha256-TWzVT//WzI47hqLam7ExxL70xIuZffWuI4MxTIVNjXg="
-        }
-      ]
-    },
-    {
-      "Route": "css/site.css",
-      "AssetFile": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\obj\\Debug\\net9.0\\compressed\\rwcdcy20b9-4w5unf5h4v.gz",
-      "Selectors": [
-        {
-          "Name": "Content-Encoding",
-          "Value": "gzip",
-          "Quality": "0.000096052252"
-        }
-      ],
-      "ResponseHeaders": [
-        {
-          "Name": "Accept-Ranges",
-          "Value": "bytes"
-        },
-        {
-          "Name": "Content-Length",
-          "Value": "10410"
-        },
-        {
-          "Name": "ETag",
-          "Value": "\"TWzVT//WzI47hqLam7ExxL70xIuZffWuI4MxTIVNjXg=\""
-        },
-        {
-          "Name": "Last-Modified",
-          "Value": "Fri, 07 Aug 2026 01:41:17 GMT"
-        },
-        {
-          "Name": "Cache-Control",
-          "Value": "no-cache"
-        },
-        {
-          "Name": "Content-Encoding",
-          "Value": "gzip"
-        },
-        {
-          "Name": "Vary",
-          "Value": "Content-Encoding"
-        },
-        {
-          "Name": "Content-Type",
-          "Value": "text/css"
-        },
-        {
-          "Name": "ETag",
-          "Value": "W/\"rONPWMLXJQWEnubEhJAPxliKawMot2jvH/NMyypjmXI=\""
-        }
-      ],
-      "EndpointProperties": [
-        {
-          "Name": "integrity",
-          "Value": "sha256-rONPWMLXJQWEnubEhJAPxliKawMot2jvH/NMyypjmXI="
-        }
-      ]
-    },
-    {
-      "Route": "css/site.css",
-      "AssetFile": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\wwwroot\\css\\site.css",
-      "Selectors": [],
-      "ResponseHeaders": [
-        {
-          "Name": "Accept-Ranges",
-          "Value": "bytes"
-        },
-        {
-          "Name": "Content-Length",
-          "Value": "48827"
-        },
-        {
-          "Name": "Content-Type",
-          "Value": "text/css"
-        },
-        {
-          "Name": "ETag",
-          "Value": "\"rONPWMLXJQWEnubEhJAPxliKawMot2jvH/NMyypjmXI=\""
-        },
-        {
-          "Name": "Last-Modified",
-          "Value": "Fri, 07 Aug 2026 01:41:17 GMT"
-        },
-        {
-          "Name": "Cache-Control",
-          "Value": "no-cache"
-        }
-      ],
-      "EndpointProperties": [
-        {
-          "Name": "integrity",
-          "Value": "sha256-rONPWMLXJQWEnubEhJAPxliKawMot2jvH/NMyypjmXI="
-        }
-      ]
-    },
-    {
-      "Route": "css/site.css.gz",
-      "AssetFile": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\obj\\Debug\\net9.0\\compressed\\rwcdcy20b9-4w5unf5h4v.gz",
-      "Selectors": [],
-      "ResponseHeaders": [
-        {
-          "Name": "Accept-Ranges",
-          "Value": "bytes"
-        },
-        {
-          "Name": "Content-Length",
-          "Value": "10410"
-        },
-        {
-          "Name": "Content-Type",
-          "Value": "text/css"
-        },
-        {
-          "Name": "ETag",
-          "Value": "\"TWzVT//WzI47hqLam7ExxL70xIuZffWuI4MxTIVNjXg=\""
-        },
-        {
-          "Name": "Last-Modified",
-          "Value": "Fri, 07 Aug 2026 01:41:17 GMT"
-        },
-        {
-          "Name": "Cache-Control",
-          "Value": "no-cache"
-        },
-        {
-          "Name": "Content-Encoding",
-          "Value": "gzip"
-        },
-        {
-          "Name": "Vary",
-          "Value": "Content-Encoding"
-        }
-      ],
-      "EndpointProperties": [
-        {
-          "Name": "integrity",
-          "Value": "sha256-TWzVT//WzI47hqLam7ExxL70xIuZffWuI4MxTIVNjXg="
+          "Value": "sha256-z58hVDMC+spjgfwMN4cOvS40X0hjaGkKwXAMjLZyF7M="
         }
       ]
     },
@@ -120851,13 +120851,13 @@
       ]
     },
     {
-      "Route": "js/admin-calendar.btfpeirie7.js",
-      "AssetFile": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\obj\\Debug\\net9.0\\compressed\\n18blk9w6v-btfpeirie7.gz",
+      "Route": "js/admin-calendar.js",
+      "AssetFile": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\obj\\Debug\\net9.0\\compressed\\n18blk9w6v-kfunokdboa.gz",
       "Selectors": [
         {
           "Name": "Content-Encoding",
           "Value": "gzip",
-          "Quality": "0.000288517023"
+          "Quality": "0.000248941997"
         }
       ],
       "ResponseHeaders": [
@@ -120867,19 +120867,19 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "3465"
+          "Value": "4016"
         },
         {
           "Name": "ETag",
-          "Value": "\"JBrLrde+6ltZwiELRCtQVw/QIuPKNGRmik+Al0/DikI=\""
+          "Value": "\"/S+jk4E6qYaPjoW+hFP+WcGRksck5khNuDtvk7yDl3w=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Mon, 17 Aug 2026 23:59:57 GMT"
+          "Value": "Tue, 18 Aug 2026 13:52:22 GMT"
         },
         {
           "Name": "Cache-Control",
-          "Value": "max-age=31536000, immutable"
+          "Value": "no-cache"
         },
         {
           "Name": "Content-Encoding",
@@ -120895,26 +120895,18 @@
         },
         {
           "Name": "ETag",
-          "Value": "W/\"T6LJaVbRQS9KUsOsMl4f9b6DNcg2JNUsDJXAsySGrI8=\""
+          "Value": "W/\"0HEth7X83PJz/9mc7mS7lGg7YcBK//lDJBHU6a35m5I=\""
         }
       ],
       "EndpointProperties": [
         {
-          "Name": "fingerprint",
-          "Value": "btfpeirie7"
-        },
-        {
-          "Name": "label",
-          "Value": "js/admin-calendar.js"
-        },
-        {
           "Name": "integrity",
-          "Value": "sha256-T6LJaVbRQS9KUsOsMl4f9b6DNcg2JNUsDJXAsySGrI8="
+          "Value": "sha256-0HEth7X83PJz/9mc7mS7lGg7YcBK//lDJBHU6a35m5I="
         }
       ]
     },
     {
-      "Route": "js/admin-calendar.btfpeirie7.js",
+      "Route": "js/admin-calendar.js",
       "AssetFile": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\wwwroot\\js\\admin-calendar.js",
       "Selectors": [],
       "ResponseHeaders": [
@@ -120924,7 +120916,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "11896"
+          "Value": "12262"
         },
         {
           "Name": "Content-Type",
@@ -120932,11 +120924,156 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"T6LJaVbRQS9KUsOsMl4f9b6DNcg2JNUsDJXAsySGrI8=\""
+          "Value": "\"0HEth7X83PJz/9mc7mS7lGg7YcBK//lDJBHU6a35m5I=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Mon, 17 Aug 2026 23:59:57 GMT"
+          "Value": "Tue, 18 Aug 2026 13:52:22 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-0HEth7X83PJz/9mc7mS7lGg7YcBK//lDJBHU6a35m5I="
+        }
+      ]
+    },
+    {
+      "Route": "js/admin-calendar.js.gz",
+      "AssetFile": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\obj\\Debug\\net9.0\\compressed\\n18blk9w6v-kfunokdboa.gz",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "4016"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"/S+jk4E6qYaPjoW+hFP+WcGRksck5khNuDtvk7yDl3w=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 18 Aug 2026 13:52:22 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "no-cache"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "integrity",
+          "Value": "sha256-/S+jk4E6qYaPjoW+hFP+WcGRksck5khNuDtvk7yDl3w="
+        }
+      ]
+    },
+    {
+      "Route": "js/admin-calendar.kfunokdboa.js",
+      "AssetFile": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\obj\\Debug\\net9.0\\compressed\\n18blk9w6v-kfunokdboa.gz",
+      "Selectors": [
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip",
+          "Quality": "0.000248941997"
+        }
+      ],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "4016"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"/S+jk4E6qYaPjoW+hFP+WcGRksck5khNuDtvk7yDl3w=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 18 Aug 2026 13:52:22 GMT"
+        },
+        {
+          "Name": "Cache-Control",
+          "Value": "max-age=31536000, immutable"
+        },
+        {
+          "Name": "Content-Encoding",
+          "Value": "gzip"
+        },
+        {
+          "Name": "Vary",
+          "Value": "Content-Encoding"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "W/\"0HEth7X83PJz/9mc7mS7lGg7YcBK//lDJBHU6a35m5I=\""
+        }
+      ],
+      "EndpointProperties": [
+        {
+          "Name": "fingerprint",
+          "Value": "kfunokdboa"
+        },
+        {
+          "Name": "label",
+          "Value": "js/admin-calendar.js"
+        },
+        {
+          "Name": "integrity",
+          "Value": "sha256-0HEth7X83PJz/9mc7mS7lGg7YcBK//lDJBHU6a35m5I="
+        }
+      ]
+    },
+    {
+      "Route": "js/admin-calendar.kfunokdboa.js",
+      "AssetFile": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\wwwroot\\js\\admin-calendar.js",
+      "Selectors": [],
+      "ResponseHeaders": [
+        {
+          "Name": "Accept-Ranges",
+          "Value": "bytes"
+        },
+        {
+          "Name": "Content-Length",
+          "Value": "12262"
+        },
+        {
+          "Name": "Content-Type",
+          "Value": "text/javascript"
+        },
+        {
+          "Name": "ETag",
+          "Value": "\"0HEth7X83PJz/9mc7mS7lGg7YcBK//lDJBHU6a35m5I=\""
+        },
+        {
+          "Name": "Last-Modified",
+          "Value": "Tue, 18 Aug 2026 13:52:22 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -120946,7 +121083,7 @@
       "EndpointProperties": [
         {
           "Name": "fingerprint",
-          "Value": "btfpeirie7"
+          "Value": "kfunokdboa"
         },
         {
           "Name": "label",
@@ -120954,13 +121091,13 @@
         },
         {
           "Name": "integrity",
-          "Value": "sha256-T6LJaVbRQS9KUsOsMl4f9b6DNcg2JNUsDJXAsySGrI8="
+          "Value": "sha256-0HEth7X83PJz/9mc7mS7lGg7YcBK//lDJBHU6a35m5I="
         }
       ]
     },
     {
-      "Route": "js/admin-calendar.btfpeirie7.js.gz",
-      "AssetFile": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\obj\\Debug\\net9.0\\compressed\\n18blk9w6v-btfpeirie7.gz",
+      "Route": "js/admin-calendar.kfunokdboa.js.gz",
+      "AssetFile": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\obj\\Debug\\net9.0\\compressed\\n18blk9w6v-kfunokdboa.gz",
       "Selectors": [],
       "ResponseHeaders": [
         {
@@ -120969,7 +121106,7 @@
         },
         {
           "Name": "Content-Length",
-          "Value": "3465"
+          "Value": "4016"
         },
         {
           "Name": "Content-Type",
@@ -120977,11 +121114,11 @@
         },
         {
           "Name": "ETag",
-          "Value": "\"JBrLrde+6ltZwiELRCtQVw/QIuPKNGRmik+Al0/DikI=\""
+          "Value": "\"/S+jk4E6qYaPjoW+hFP+WcGRksck5khNuDtvk7yDl3w=\""
         },
         {
           "Name": "Last-Modified",
-          "Value": "Mon, 17 Aug 2026 23:59:57 GMT"
+          "Value": "Tue, 18 Aug 2026 13:52:22 GMT"
         },
         {
           "Name": "Cache-Control",
@@ -120999,7 +121136,7 @@
       "EndpointProperties": [
         {
           "Name": "fingerprint",
-          "Value": "btfpeirie7"
+          "Value": "kfunokdboa"
         },
         {
           "Name": "label",
@@ -121007,144 +121144,7 @@
         },
         {
           "Name": "integrity",
-          "Value": "sha256-JBrLrde+6ltZwiELRCtQVw/QIuPKNGRmik+Al0/DikI="
-        }
-      ]
-    },
-    {
-      "Route": "js/admin-calendar.js",
-      "AssetFile": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\obj\\Debug\\net9.0\\compressed\\n18blk9w6v-btfpeirie7.gz",
-      "Selectors": [
-        {
-          "Name": "Content-Encoding",
-          "Value": "gzip",
-          "Quality": "0.000288517023"
-        }
-      ],
-      "ResponseHeaders": [
-        {
-          "Name": "Accept-Ranges",
-          "Value": "bytes"
-        },
-        {
-          "Name": "Content-Length",
-          "Value": "3465"
-        },
-        {
-          "Name": "ETag",
-          "Value": "\"JBrLrde+6ltZwiELRCtQVw/QIuPKNGRmik+Al0/DikI=\""
-        },
-        {
-          "Name": "Last-Modified",
-          "Value": "Mon, 17 Aug 2026 23:59:57 GMT"
-        },
-        {
-          "Name": "Cache-Control",
-          "Value": "no-cache"
-        },
-        {
-          "Name": "Content-Encoding",
-          "Value": "gzip"
-        },
-        {
-          "Name": "Vary",
-          "Value": "Content-Encoding"
-        },
-        {
-          "Name": "Content-Type",
-          "Value": "text/javascript"
-        },
-        {
-          "Name": "ETag",
-          "Value": "W/\"T6LJaVbRQS9KUsOsMl4f9b6DNcg2JNUsDJXAsySGrI8=\""
-        }
-      ],
-      "EndpointProperties": [
-        {
-          "Name": "integrity",
-          "Value": "sha256-T6LJaVbRQS9KUsOsMl4f9b6DNcg2JNUsDJXAsySGrI8="
-        }
-      ]
-    },
-    {
-      "Route": "js/admin-calendar.js",
-      "AssetFile": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\wwwroot\\js\\admin-calendar.js",
-      "Selectors": [],
-      "ResponseHeaders": [
-        {
-          "Name": "Accept-Ranges",
-          "Value": "bytes"
-        },
-        {
-          "Name": "Content-Length",
-          "Value": "11896"
-        },
-        {
-          "Name": "Content-Type",
-          "Value": "text/javascript"
-        },
-        {
-          "Name": "ETag",
-          "Value": "\"T6LJaVbRQS9KUsOsMl4f9b6DNcg2JNUsDJXAsySGrI8=\""
-        },
-        {
-          "Name": "Last-Modified",
-          "Value": "Mon, 17 Aug 2026 23:59:57 GMT"
-        },
-        {
-          "Name": "Cache-Control",
-          "Value": "no-cache"
-        }
-      ],
-      "EndpointProperties": [
-        {
-          "Name": "integrity",
-          "Value": "sha256-T6LJaVbRQS9KUsOsMl4f9b6DNcg2JNUsDJXAsySGrI8="
-        }
-      ]
-    },
-    {
-      "Route": "js/admin-calendar.js.gz",
-      "AssetFile": "C:\\Users\\kerim\\.gemini\\antigravity-ide\\scratch\\CRMDental\\obj\\Debug\\net9.0\\compressed\\n18blk9w6v-btfpeirie7.gz",
-      "Selectors": [],
-      "ResponseHeaders": [
-        {
-          "Name": "Accept-Ranges",
-          "Value": "bytes"
-        },
-        {
-          "Name": "Content-Length",
-          "Value": "3465"
-        },
-        {
-          "Name": "Content-Type",
-          "Value": "text/javascript"
-        },
-        {
-          "Name": "ETag",
-          "Value": "\"JBrLrde+6ltZwiELRCtQVw/QIuPKNGRmik+Al0/DikI=\""
-        },
-        {
-          "Name": "Last-Modified",
-          "Value": "Mon, 17 Aug 2026 23:59:57 GMT"
-        },
-        {
-          "Name": "Cache-Control",
-          "Value": "no-cache"
-        },
-        {
-          "Name": "Content-Encoding",
-          "Value": "gzip"
-        },
-        {
-          "Name": "Vary",
-          "Value": "Content-Encoding"
-        }
-      ],
-      "EndpointProperties": [
-        {
-          "Name": "integrity",
-          "Value": "sha256-JBrLrde+6ltZwiELRCtQVw/QIuPKNGRmik+Al0/DikI="
+          "Value": "sha256-/S+jk4E6qYaPjoW+hFP+WcGRksck5khNuDtvk7yDl3w="
         }
       ]
     },

@@ -877,16 +877,9 @@
         flex: 1;
     }
 
-    .cal-shell {
-        padding: 0.85rem !important;
-    }
-
-    /* Last resort: if a view still renders wider than the phone, it scrolls
-       inside the card instead of moving the page. */
-    .cal-shell > #calendar {
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-    }
+    /* The calendar card's padding and the grid's horizontal scrolling both
+       live in admin-calendar.css, next to the week-view min-width that makes
+       them necessary. */
 }
 
 @media (max-width: 560px) {

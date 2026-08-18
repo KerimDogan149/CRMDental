@@ -55,7 +55,9 @@
     </div>
 </div>
 
-<div class="adm-card cal-shell" style="padding: 1.5rem;">
+@* Padding lives on .cal-shell in admin-calendar.css so a media query can
+   tighten it on a phone; inline it needed an !important to override. *@
+<div class="adm-card cal-shell">
     <div id="calendar"></div>
 </div>
 

@@ -49,13 +49,397 @@
 /* Kart tasarımı için varsayılan FullCalendar etkinlik stillerini temizle */
 .fc-daygrid-event-harness {
     margin-bottom: 8px !important;
+    min-width: 0;
 }
 .fc-event {
     background: transparent !important;
     border: none !important;
     box-shadow: none !important;
-    margin-left: -2px !important;
-    margin-right: -2px !important;
+    /* The -2px side margins made every card 4px wider than its day column,
+       which is exactly the wrong direction when a column is only 45px. */
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    min-width: 0;
+}
+
+/* A flex/grid child defaults to min-width:auto, i.e. it refuses to shrink
+   below its content. That default is what let the card paint over the
+   neighbouring days instead of being confined to its own column. */
+.fc-daygrid-day-frame,
+.fc-daygrid-day-events,
+.fc-daygrid-event-harness > .fc-event,
+.fc-event-main {
+    min-width: 0;
+}
+
+/* ==========================================================================
+   APPOINTMENT CARD
+
+   One component, three sizes. The markup is identical in every view (see
+   eventContent in admin-calendar.js); only these rules change, so the card
+   reflows on resize without re-rendering.
+
+     default          day view, and week view on a wide screen
+     .fc-dayGridWeek  week view          -> tighter
+     <= 900px week    week view on small -> compact: start time + patient only
+   ========================================================================== */
+.cal-event {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+    padding: 14px 16px;
+    box-sizing: border-box;
+    background: #ffffff;
+    border: 2px solid #cbd5e1;
+    border-left: 5px solid var(--cal-status, #94a3b8);
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    /* The card must never paint outside the day it belongs to. */
+    overflow: hidden;
+    position: relative;
+    z-index: 5;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cal-event:hover {
+    z-index: 10;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.cal-event-time {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    gap: 6px;
+    max-width: 100%;
+    min-width: 0;
+    padding: 3px 8px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #334155;
+    background-color: #f1f5f9;
+    border-radius: 6px;
+}
+
+.cal-event-time > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Only one of each pair is ever shown: the full spelling by default, the short
+   one where the column is too narrow for it. */
+.cal-time--short,
+.cal-name--short {
+    display: none;
+}
+
+.cal-event-body {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.cal-event-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    min-width: 0;
+}
+
+/* Truncation is what keeps a long name inside a narrow column. */
+.cal-event-row > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+}
+
+.cal-event-row > i {
+    flex: 0 0 auto;
+}
+
+.cal-event-doctor {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.cal-event-doctor > i {
+    color: #4338ca;
+}
+
+.cal-event-patient {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #475569;
+}
+
+.cal-event-patient > i {
+    color: #0369a1;
+}
+
+.cal-event-proc {
+    margin: 0;
+    min-width: 0;
+}
+
+.cal-proc {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    max-width: 100%;
+    min-width: 0;
+    padding: 3px 8px;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #7e22ce;
+    background-color: #f3e8ff;
+    border: 1px solid #e9d5ff;
+    border-radius: 6px;
+}
+
+.cal-proc > span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.cal-proc > i {
+    flex: 0 0 auto;
+}
+
+.cal-proc--none {
+    color: #94a3b8;
+    background-color: #f8fafc;
+    border: 1px dashed #e2e8f0;
+    font-style: italic;
+}
+
+.cal-event-status {
+    margin-top: auto;
+    padding-top: 4px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    text-align: right;
+    color: var(--cal-status, #94a3b8);
+}
+
+/* --------------------------------------------------------------------------
+   WEEK VIEW — seven columns share the width, so the card tightens up.
+   -------------------------------------------------------------------------- */
+.fc-dayGridWeek-view .cal-event {
+    gap: 6px;
+    padding: 9px 10px;
+}
+
+.fc-dayGridWeek-view .cal-event-doctor {
+    font-size: 0.9rem;
+}
+
+.fc-dayGridWeek-view .cal-event-patient {
+    font-size: 0.85rem;
+}
+
+/* Tablet landscape: the column is wide enough (132px at 1024px) but the desktop
+   type size is not — the row had 76px of text width for a name measuring 84px,
+   so "Kerem Aydin" rendered as "Kerem Ayd...". Tightening the rows buys the
+   ~10px the names need without touching the layout. */
+@media (max-width: 1199px) {
+    .fc-dayGridWeek-view .cal-event {
+        padding: 8px 9px;
+    }
+
+    .fc-dayGridWeek-view .cal-event-body {
+        gap: 4px;
+    }
+
+    .fc-dayGridWeek-view .cal-event-row {
+        gap: 4px;
+    }
+
+    .fc-dayGridWeek-view .cal-event-row > i {
+        font-size: 0.75rem;
+    }
+
+    .fc-dayGridWeek-view .cal-event-doctor {
+        font-size: 0.82rem;
+    }
+
+    .fc-dayGridWeek-view .cal-event-patient {
+        font-size: 0.8rem;
+    }
+}
+
+/* A week column is ~175px at 1280px, which leaves the badge 94px for a label
+   that needs 97px — so the placeholder rendered as "İşlem Planlanmad…". The
+   absence of a badge already says no procedure is planned, so the placeholder
+   is dropped here; a real procedure name still shows and truncates if long. */
+.fc-dayGridWeek-view .cal-proc--none {
+    display: none;
+}
+
+/* --------------------------------------------------------------------------
+   WEEK VIEW ON A SMALL SCREEN
+
+   Seven legible columns cannot fit on a phone at any padding, so the grid is
+   given a usable minimum width and scrolls sideways — the same pattern the
+   data tables use, and what every mobile calendar does with a week view.
+
+   FullCalendar's paid ScrollGrid plugin (`dayMinWidth`) does this natively,
+   but this project ships the free bundle where that option throws
+   "No ScrollGrid implementation", so it is done in CSS. That works because
+   the free build renders the header and the rows as a SINGLE
+   table.fc-scrollgrid, so one min-width scrolls both together and the day
+   headings stay above their own columns.
+
+   The card keeps the start time, the DOCTOR and the patient, both abbreviated
+   to "K. Aydın" by abbrev() in admin-calendar.js. Full spellings do not fit:
+   the row spends 15px of the card's inner width on its icon and gap, and
+   "Kerem Aydın" alone measures 75px, so showing both names in full needed a
+   130px column and pushed the week to 910px of sideways scrolling. Abbreviated,
+   the same names need roughly half that, so the column goes back to 100px —
+   the width this view had before the doctor row was added — and 700px is also
+   the point where a 768px tablet stops scrolling sideways at all.
+
+   Measured, that leaves 55px of text per row. "K. Aydın" needs 49px and fits;
+   a long surname does not ("M. Yıldırım" 64px, "A. Özdemir" 67px,
+   "E. Küçükkaya" 78px) and ellipsises after the initial, which still reads as
+   an identification. Covering those uncut would mean a 840-910px grid, i.e.
+   handing back most of the scrolling this abbreviation was meant to save.
+   The full spelling stays on the row's title attribute and in the day view.
+   The procedure badge and the status caption remain hidden here.
+   -------------------------------------------------------------------------- */
+.cal-shell {
+    padding: 1.5rem;
+}
+
+@media (max-width: 768px) {
+    .cal-shell {
+        padding: 0.85rem;
+    }
+}
+
+@media (max-width: 900px) {
+    .cal-shell #calendar {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-x: contain;
+
+        /* Scroll affordance, same CSS-only technique as the admin nav: two
+           `local` cover gradients travel with the content and mask two
+           `scroll` shadows behind them, so a shadow only shows on a side that
+           actually has days off-screen. Without it the week looks like it
+           simply ends at Wednesday. */
+        background:
+            linear-gradient(to right, #fff 40%, rgba(255, 255, 255, 0)) left center / 34px 100% no-repeat local,
+            linear-gradient(to left, #fff 40%, rgba(255, 255, 255, 0)) right center / 34px 100% no-repeat local,
+            radial-gradient(farthest-side at 0 50%, rgba(15, 23, 42, 0.17), rgba(15, 23, 42, 0)) left center / 14px 100% no-repeat scroll,
+            radial-gradient(farthest-side at 100% 50%, rgba(15, 23, 42, 0.17), rgba(15, 23, 42, 0)) right center / 14px 100% no-repeat scroll;
+    }
+
+    .fc-dayGridWeek-view .fc-scrollgrid {
+        min-width: 700px;
+    }
+
+    /* Both toolbars live inside the scroll container, so scrolling to the
+       weekend used to carry them off-screen with the grid — measured at 375px,
+       the header's right edge ended at -34px, taking prev/next/"Bu Hafta" and
+       the week/day switcher with it. They are only as wide as the visible
+       scrollport (the overflow comes from the table's min-width, not from
+       them), so pinning them at left: 0 keeps them fully in view. */
+    .cal-shell .fc-header-toolbar,
+    .cal-shell .fc-footer-toolbar {
+        position: sticky;
+        left: 0;
+        z-index: 2;
+    }
+
+    .fc-dayGridWeek-view .cal-event {
+        gap: 4px;
+        padding: 7px 8px;
+        border-width: 1px;
+        border-left-width: 4px;
+        border-radius: 8px;
+    }
+
+    .fc-dayGridWeek-view .cal-event-time {
+        padding: 2px 6px;
+        font-size: 0.78rem;
+    }
+
+    .fc-dayGridWeek-view .cal-time--full,
+    .fc-dayGridWeek-view .cal-name--full {
+        display: none;
+    }
+
+    .fc-dayGridWeek-view .cal-time--short,
+    .fc-dayGridWeek-view .cal-name--short {
+        display: inline;
+    }
+
+    .fc-dayGridWeek-view .cal-event-proc,
+    .fc-dayGridWeek-view .cal-event-status {
+        display: none;
+    }
+
+    /* Two names in a 120px column: the icons are what tells them apart, so they
+       stay, but they shrink and the gap tightens to hand the width back to the
+       text. The hierarchy is the same as in the day view — doctor first and
+       stronger — so switching views does not reshuffle what the eye reads
+       first. Weight and colour repeat the distinction the icons make, so the
+       rows stay readable even if the icon font fails to load. */
+    .fc-dayGridWeek-view .cal-event-body {
+        gap: 3px;
+    }
+
+    .fc-dayGridWeek-view .cal-event-row > i {
+        font-size: 0.7rem;
+    }
+
+    .fc-dayGridWeek-view .cal-event-doctor {
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: #0f172a;
+    }
+
+    .fc-dayGridWeek-view .cal-event-patient {
+        font-size: 0.78rem;
+        font-weight: 500;
+        color: #475569;
+    }
+
+    /* The day heading is the scroll anchor, so it must not wrap into two
+       lines and must not collide with its neighbour. */
+    .fc-dayGridWeek-view .fc-col-header-cell-cushion {
+        padding: 6px 4px;
+        font-size: 0.8rem;
+        white-space: nowrap;
+    }
+
+    /* "18/8 Sal" plus the BUGÜN pill does not fit a 100px heading — the pill
+       was overprinting the next day's date. The today column keeps its
+       --fc-today-bg-color tint, so the day is still marked. */
+    .fc-dayGridWeek-view .fc-col-header-cell.fc-day-today .fc-col-header-cell-cushion::after {
+        display: none !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cal-event {
+        transition: none;
+    }
+
+    .cal-event:hover {
+        transform: none;
+    }
 }
 
 /* Remove ugly blue focus outline from FullCalendar buttons */

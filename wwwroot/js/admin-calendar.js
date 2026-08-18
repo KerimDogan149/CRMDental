@@ -1,3 +1,32 @@
+// Status -> rail colour + Turkish label. Was a switch inside the renderer.
+var STATUS = {
+    'Scheduled': { color: '#3b82f6', text: 'Planlandı' },
+    'Completed': { color: '#22c55e', text: 'Tamamlandı' },
+    'Cancelled': { color: '#ef4444', text: 'İptal Edildi' },
+    'No-Show':   { color: '#ef4444', text: 'İptal Edildi' }
+};
+
+// "Kerem Aydın" -> "K. Aydın". A narrow week column cannot hold two full
+// names, so the compact card abbreviates the given names and keeps the surname
+// whole — the convention a printed clinic schedule uses, and the part that
+// actually identifies the person. The full value stays on the row's title.
+// Turkish casing matters here: "irem" has to become "İ." (dotted), which is
+// what toLocaleUpperCase('tr') gives; a plain toUpperCase() would yield "I."
+function abbrev(name) {
+    var parts = String(name == null ? '' : name).trim().split(/\s+/);
+    if (parts.length < 2) { return name; }
+    var last = parts.pop();
+    return parts.map(function (part) {
+        return part.charAt(0).toLocaleUpperCase('tr') + '.';
+    }).join(' ') + ' ' + last;
+}
+
+function esc(value) {
+    return String(value == null ? '' : value).replace(/[&<>"']/g, function (ch) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+}
+
 document.addEventListener('DOMContentLoaded', function() {
     var calendarEl = document.getElementById('calendar');
     var doctorFilter = document.getElementById('filterDoctor');
@@ -74,83 +103,71 @@ document.addEventListener('DOMContentLoaded', function() {
                 .then(data => successCallback(data))
                 .catch(error => failureCallback(error));
         },
+        // ------------------------------------------------------------------
+        // EVENT CARD
+        //
+        // Rewritten from an inline-style string to class-based markup. The old
+        // version hardcoded padding, font sizes and widths in the style
+        // attribute, so no media query could reach them: in the week view on a
+        // 375px phone each day column is 45px wide while the card's content
+        // needs 154px, and with nothing constraining it the text spilled across
+        // the neighbouring days. All presentation now lives in
+        // admin-calendar.css, which adapts the card per view and width.
+        //
+        // It also branched on `timeGridDay`, a view this calendar never uses
+        // (the two views are dayGridWeek and dayGridDay), so that branch was
+        // dead and every card rendered at the roomy width.
+        // ------------------------------------------------------------------
         eventContent: function(arg) {
             var props = arg.event.extendedProps;
-            
-            var statusBg = '';
-            var statusText = '';
-            
-            switch(props.status) {
-                case 'Scheduled':
-                    statusBg = '#3b82f6';
-                    statusText = 'Planlandı';
-                    break;
-                case 'Completed':
-                    statusBg = '#22c55e';
-                    statusText = 'Tamamlandı';
-                    break;
-                case 'Cancelled':
-                case 'No-Show':
-                    statusBg = '#ef4444';
-                    statusText = 'İptal Edildi';
-                    break;
-                default:
-                    statusBg = '#94a3b8';
-                    statusText = props.status || 'Bilinmiyor';
-                    break;
-            }
+            var st = STATUS[props.status] || { color: '#94a3b8', text: props.status || 'Bilinmiyor' };
 
-            var isDayView = arg.view.type === 'timeGridDay';
-            var widthStyle = isDayView ? 'width: 100%; height: 100%; overflow: hidden; box-sizing: border-box;' : 'width: 100%; box-sizing: border-box;';
-            var paddingStyle = isDayView ? 'padding: 8px 10px;' : 'padding: 14px 16px;';
-            var gapStyle = isDayView ? 'gap: 4px;' : 'gap: 10px;';
+            var card = document.createElement('div');
+            card.className = 'cal-event';
+            // The only value that genuinely varies per event; everything else
+            // is a class.
+            card.style.setProperty('--cal-status', st.color);
 
-            var html = `
-                <div style="${paddingStyle} border-radius: 10px; border: 2px solid #cbd5e1; border-left: 5px solid ${statusBg}; background: #ffffff; ${widthStyle} box-shadow: 0 4px 12px rgba(0,0,0,0.05); display: flex; flex-direction: column; ${gapStyle} position: relative; z-index: 5; transition: transform 0.2s ease, box-shadow 0.2s ease;" onmouseover="this.style.zIndex='10'; this.style.transform='translateY(-2px)'; this.style.boxShadow='0 8px 20px rgba(0,0,0,0.08)';" onmouseout="this.style.zIndex='5'; this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 12px rgba(0,0,0,0.05)';">
-                    
-                    <!-- Header: Time -->
-                    <div style="display: flex; justify-content: space-between; align-items: center; padding-bottom: 6px; margin-bottom: 2px; border-bottom: 1px solid #f1f5f9;">
-                        <div style="color: #334155; background-color: #f1f5f9; padding: 3px 8px; border-radius: 6px; font-size: 0.85rem; font-weight: 700; display: flex; align-items: center; gap: 6px;">
-                            <i class="bi bi-clock"></i>
-                            <span>${props.timeString} - ${props.endTimeString || '?'}</span>
-                        </div>
-                    </div>
-                    
-                    <!-- Main Info: Doctor & Patient & Procedure -->
-                    <div style="display: flex; flex-direction: column; gap: 5px;">
-                        <div style="color: #0f172a; font-size: 1rem; font-weight: 700; display: flex; align-items: center; gap: 6px;">
-                            <i class="bi bi-person-badge" style="color: #4338ca;"></i>
-                            <span>${props.doctorName || 'Bilinmiyor'}</span>
-                        </div>
-                        <div style="color: #475569; font-size: 0.9rem; font-weight: 500; display: flex; align-items: center; gap: 6px;">
-                            <i class="bi bi-person-hearts" style="color: #0369a1;"></i>
-                            <span>${props.patientName || 'Bilinmiyor'}</span>
-                        </div>
-                        <div>
-                            ${props.procedureName ? `
-                            <span style="background-color: #f3e8ff; color: #7e22ce; padding: 3px 8px; border-radius: 6px; font-size: 0.75rem; font-weight: 500; border: 1px solid #e9d5ff; display: inline-flex; align-items: center; gap: 6px;">
-                                <i class="bi bi-bandaid"></i> <span>${props.procedureName}</span>
-                            </span>
-                            ` : `
-                            <span style="background-color: #f8fafc; color: #94a3b8; padding: 3px 8px; border-radius: 6px; font-size: 0.75rem; font-style: italic; font-weight: 500; display: inline-flex; align-items: center; gap: 6px; border: 1px dashed #e2e8f0;">
-                                <i class="bi bi-dash-circle"></i> <span>İşlem Planlanmadı</span>
-                            </span>
-                            `}
-                        </div>
-                    </div>
-                    
-                    <!-- Status Footer -->
-                    <div style="margin-top: auto; padding-top: 4px; display: flex; justify-content: flex-end;">
-                        <div style="color: ${statusBg}; font-size: 0.8rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;">
-                            ${statusText}
-                        </div>
-                    </div>
-                </div>
-            `;
+            // Two spellings per name; CSS picks one, the same way it picks
+            // between the two time spans. abbrev() runs on the raw value and
+            // esc() after it, not the other way round — abbreviating an
+            // already-escaped string would slice through entities like &amp;.
+            // esc() also escapes quotes, so the values are safe in an
+            // attribute, which is where the full name is kept when the short
+            // one is displayed.
+            var doctorRaw = props.doctorName || 'Bilinmiyor';
+            var patientRaw = props.patientName || 'Bilinmiyor';
+            var doctor = esc(doctorRaw);
+            var patient = esc(patientRaw);
 
-            var wrapper = document.createElement('div');
-            wrapper.innerHTML = html.trim();
-            return { domNodes: [wrapper.firstChild] };
+            var proc = props.procedureName
+                ? '<span class="cal-proc"><i class="bi bi-bandaid" aria-hidden="true"></i><span>' + esc(props.procedureName) + '</span></span>'
+                : '<span class="cal-proc cal-proc--none"><i class="bi bi-dash-circle" aria-hidden="true"></i><span>İşlem Planlanmadı</span></span>';
+
+            // Names come from operator-entered records, so they are escaped
+            // rather than interpolated straight into markup.
+            card.innerHTML =
+                '<div class="cal-event-time">' +
+                    '<i class="bi bi-clock" aria-hidden="true"></i>' +
+                    '<span class="cal-time--full">' + esc(props.timeString) + ' - ' + esc(props.endTimeString || '?') + '</span>' +
+                    '<span class="cal-time--short">' + esc(props.timeString) + '</span>' +
+                '</div>' +
+                '<div class="cal-event-body">' +
+                    '<p class="cal-event-row cal-event-doctor" title="Hekim: ' + doctor + '">' +
+                        '<i class="bi bi-person-badge" aria-hidden="true"></i>' +
+                        '<span class="cal-name--full">' + doctor + '</span>' +
+                        '<span class="cal-name--short">' + esc(abbrev(doctorRaw)) + '</span>' +
+                    '</p>' +
+                    '<p class="cal-event-row cal-event-patient" title="Hasta: ' + patient + '">' +
+                        '<i class="bi bi-person-hearts" aria-hidden="true"></i>' +
+                        '<span class="cal-name--full">' + patient + '</span>' +
+                        '<span class="cal-name--short">' + esc(abbrev(patientRaw)) + '</span>' +
+                    '</p>' +
+                    '<p class="cal-event-proc">' + proc + '</p>' +
+                '</div>' +
+                '<div class="cal-event-status">' + esc(st.text) + '</div>';
+
+            return { domNodes: [card] };
         },
         eventClick: function(info) {
             info.jsEvent.preventDefault(); // Don't navigate immediately

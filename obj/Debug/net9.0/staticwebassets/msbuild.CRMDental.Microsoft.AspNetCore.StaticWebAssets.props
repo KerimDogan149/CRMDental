@@ -48,8 +48,8 @@
       <RelatedAsset></RelatedAsset>
       <AssetTraitName></AssetTraitName>
       <AssetTraitValue></AssetTraitValue>
-      <Fingerprint>pwngm058rn</Fingerprint>
-      <Integrity>CQPkBtn4kL4zT1HmBsfkR/LFwnwVXklqhnRfiDKaAkI=</Integrity>
+      <Fingerprint>bb59xxbpoh</Fingerprint>
+      <Integrity>J1gpEx2ydmd3Kp0Hg5UXhGgjO62Cj1xx6SpH5JZKQMM=</Integrity>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\admin-calendar.css'))</OriginalItemSpec>
@@ -102,8 +102,8 @@
       <RelatedAsset></RelatedAsset>
       <AssetTraitName></AssetTraitName>
       <AssetTraitValue></AssetTraitValue>
-      <Fingerprint>v6htxhyn9g</Fingerprint>
-      <Integrity>uX4HlsK3/kuM+Cq2oNNyi9U5PXueVM7p+fhlb9OBmOk=</Integrity>
+      <Fingerprint>f21atf0qzs</Fingerprint>
+      <Integrity>53yDT20Tuzc3mKkWcqRHl7ZHsvm/K4QU4OLQJzx1t5A=</Integrity>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\admin-responsive.css'))</OriginalItemSpec>
@@ -120,8 +120,8 @@
       <RelatedAsset></RelatedAsset>
       <AssetTraitName></AssetTraitName>
       <AssetTraitValue></AssetTraitValue>
-      <Fingerprint>4w5unf5h4v</Fingerprint>
-      <Integrity>rONPWMLXJQWEnubEhJAPxliKawMot2jvH/NMyypjmXI=</Integrity>
+      <Fingerprint>fylze42dbe</Fingerprint>
+      <Integrity>5xfFW8jZGOh+8zOfyU3f3D8bj7f5CIBO6n87FQYxBYI=</Integrity>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\css\site.css'))</OriginalItemSpec>
@@ -174,8 +174,8 @@
       <RelatedAsset></RelatedAsset>
       <AssetTraitName></AssetTraitName>
       <AssetTraitValue></AssetTraitValue>
-      <Fingerprint>btfpeirie7</Fingerprint>
-      <Integrity>T6LJaVbRQS9KUsOsMl4f9b6DNcg2JNUsDJXAsySGrI8=</Integrity>
+      <Fingerprint>kfunokdboa</Fingerprint>
+      <Integrity>0HEth7X83PJz/9mc7mS7lGg7YcBK//lDJBHU6a35m5I=</Integrity>
       <CopyToOutputDirectory>Never</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
       <OriginalItemSpec>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\staticwebassets\js\admin-calendar.js'))</OriginalItemSpec>
